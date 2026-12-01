@@ -20,7 +20,7 @@ export default async function Beranda() {
 
   return (
     <>
-      <Preloader label={s.labelGerakan} />
+      <Preloader judul={s.judul} label={s.labelGerakan} />
       <Header />
       <Reveal />
 
