@@ -21,7 +21,7 @@ export function Galeri({ foto }: { foto: Foto[] }) {
               <img src={f.kecil} srcSet={`${f.kecil} 800w, ${f.src} 1600w`} sizes="(max-width: 700px) 90vw, 60vw"
                 alt={f.keterangan} width={f.lebar} height={f.tinggi} loading="lazy" decoding="async" />
               <figcaption>
-                <span className="mono">{String(i + 1).padStart(2, "0")} / {String(foto.length).padStart(2, "0")}</span>
+                <span className="mono galeri__no">{String(i + 1).padStart(2, "0")} / {String(foto.length).padStart(2, "0")}</span>
                 <span>{f.keterangan}</span>
               </figcaption>
             </figure>

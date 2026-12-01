@@ -121,7 +121,7 @@ export function HeroTeaser({ pengantar, tagline, kredit, teaser }: {
     <section id="top" ref={root} className={`hx${hidup ? " hx--hidup" : ""}`}>
       <div className="hx__stage">
         <div className="hx__cracks" aria-hidden="true" />
-        <p className="hx__kicker mono">{pengantar}</p>
+        <p className="hx__kicker">{pengantar}</p>
 
         <h1 className="hx__title" aria-label="Ketika Ingatan Mengering">
           <span className="hx__row" aria-hidden="true">
@@ -141,8 +141,8 @@ export function HeroTeaser({ pengantar, tagline, kredit, teaser }: {
         <div className="hx__credits">
           {kredit.map((k) => (
             <div className="hx__cr" key={k.peran}>
-              <span className="hx__role mono">{k.peran}</span>
-              <span className="hx__names">{k.nama.join(" · ")}</span>
+              <span className="hx__role">{k.peran}</span>
+              <span className="hx__names">{k.nama.join(", ")}</span>
             </div>
           ))}
         </div>
@@ -173,7 +173,7 @@ export function HeroTeaser({ pengantar, tagline, kredit, teaser }: {
         <div className="teaser__frame" style={teaser.poster ? { backgroundImage: `url(${teaser.poster})` } : undefined}>
           <TeaserPlayer t={teaser} />
         </div>
-        <p className="mono muted" style={{ margin: 0 }}>{teaser.keterangan}</p>
+        <p className="label" style={{ margin: 0 }}>{teaser.keterangan}</p>
       </div>
 
       {layar && (

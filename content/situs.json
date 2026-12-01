@@ -5,13 +5,13 @@
   "labelGerakan": "Arsip warga untuk merawat ingatan",
   "inisiator": { "nama": "HUMANSIGHT", "instagram": "https://www.instagram.com/humansight.id" },
   "tagline": "Air surut. Ingatan jangan mengering. Perhatian jangan surut.",
-  "info": "Dokumenter pendek · 20–30 menit · Aceh",
+  "info": "Dokumenter pendek, 20–30 menit, Aceh",
   "email": "filmketikaingatanmengering2026@gmail.com",
   "instagram": "https://www.instagram.com/filmketikaingatanmengering",
   "pressKit": "https://drive.google.com/drive/folders/1QrJusiptu4IC82gVseo5QoK21OIWxfT-?usp=sharing",
   "teaser": {
     "driveId": "1UQWleAfiYj5qltlN6GRt2ChUbZanIIc2",
-    "keterangan": "Teaser resmi · Trailer penuh menyusul",
+    "keterangan": "Teaser resmi. Trailer penuh menyusul.",
     "mp4": "/video/teaser.mp4",
     "webm": "/video/teaser.webm",
     "poster": "/video/poster.webp"
@@ -45,10 +45,10 @@
       { "nama": "Muhammad Chandra Rizqi", "foto": "/assets/tim/muhammad-chandra-rizqi.webp" },
       { "nama": "Muhammad Maulana", "foto": "/assets/tim/muhammad-maulana.webp" }
     ] },
-    { "peran": "Ko-kreasi", "orang": [
-      { "nama": "Muhammad Habibi", "foto": "/assets/tim/muhammad-habibi.webp" },
-      { "nama": "Shafira Maulizar", "foto": "/assets/tim/shafira-maulizar.webp" },
-      { "nama": "Arifa Safura", "foto": "/assets/tim/arifa-safura.webp" }
+    { "peran": "Ko-kreasi", "keterangan": "Tiga warga yang ingatannya menjadi tulang punggung film.", "orang": [
+      { "nama": "Muhammad Habibi", "foto": "/assets/tim/muhammad-habibi.webp", "baris": "Dosen yang pulang kampung." },
+      { "nama": "Shafira Maulizar", "foto": "/assets/tim/shafira-maulizar.webp", "baris": "Psikolog dan pemandu yang bergerak swadaya." },
+      { "nama": "Arifa Safura", "foto": "/assets/tim/arifa-safura.webp", "baris": "Budayawan yang menolak untuk tidak peduli." }
     ] }
   ],
   "galeri": {
