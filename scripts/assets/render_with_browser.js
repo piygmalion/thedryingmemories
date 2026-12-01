@@ -33,12 +33,12 @@ h1 span{display:block}h1 .dim{color:${variant === 'dark' ? '#8E9283' : '#8C8270'
 </style></head><body><div class="wrap"><div class="shade"></div>
 <div class="z meta"><span>Dokumenter · Aceh</span><img src="${fileUrl(`brand/mark-${variant === 'dark' ? 'paper' : 'ink'}.svg`)}"></div>
 <div class="z"><h1><span>Ketika Ingatan</span><span class="dim">Mengering</span></h1>
-<div class="sub" style="margin-top:18px">The Drying of Memory</div></div>
+<div class="sub" style="margin-top:18px">The Drying Memory</div></div>
 <div class="z foot"><span>Gerakan menolak lupa</span><span>thedryingmemories.id</span></div>
 </div></body></html>`;
 
 const icons = fs.readdirSync(path.join(A, 'icons')).filter((f) => f !== 'sprite.svg').sort();
-const tex = ['cracked-earth-light', 'cracked-earth-dark', 'cracked-earth-clay', 'damp-paper', 'murky-water'];
+const tex = ['cracked-earth-light', 'cracked-earth-dark', 'cracked-earth-clay', 'damp-paper', 'murky-water', 'flood-line-wall'];
 const pats = ['cracks-on-light', 'cracks-on-dark', 'cracks-fine-on-light', 'cracks-fine-on-dark'];
 const preview = `<!doctype html><html><head><style>${fonts}
 body{background:#E9E4D8;color:#1F1D1A;font-family:Plex;padding:40px;width:1400px}
