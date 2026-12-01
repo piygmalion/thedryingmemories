@@ -274,5 +274,55 @@
         "M. Sadikun"
       ]
     }
-  ]
+  ],
+  "pendukung": {
+    "label": "Pendukung",
+    "judul": [
+      "Pendukung",
+      "& mitra"
+    ],
+    "catatan": "Logo mitra dapat diganti dengan berkas aslinya: isi kolom \"logo\" dengan path SVG/PNG.",
+    "mitra": [
+      {
+        "nama": "Muhammad Hendri Films",
+        "gaya": "display",
+        "logo": ""
+      },
+      {
+        "nama": "Aceh Menonton Films",
+        "gaya": "serif",
+        "logo": ""
+      },
+      {
+        "nama": "Laelangge Lab",
+        "gaya": "mono",
+        "logo": ""
+      },
+      {
+        "nama": "Cangkee",
+        "gaya": "display",
+        "logo": ""
+      },
+      {
+        "nama": "Kundang Institute",
+        "gaya": "serif",
+        "logo": ""
+      },
+      {
+        "nama": "Gerakan Surah Buku",
+        "gaya": "display",
+        "logo": ""
+      },
+      {
+        "nama": "Scoring Lab Studio",
+        "gaya": "mono",
+        "logo": ""
+      },
+      {
+        "nama": "Jomjul Travel Sabang",
+        "gaya": "serif",
+        "logo": ""
+      }
+    ]
+  }
 }

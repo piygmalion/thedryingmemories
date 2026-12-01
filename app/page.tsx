@@ -153,6 +153,40 @@ export default async function Beranda() {
           </div>
         </section>
 
+        <section id="pendukung" className="section pendukung" aria-labelledby="pendukung-judul">
+          <div className="wrap pendukung__kepala">
+            <div className="pendukung__judul-wrap">
+              <span className="pendukung__bidang" aria-hidden="true" />
+              <h2 id="pendukung-judul" className="display pendukung__judul">
+                {s.pendukung.judul.map((b) => <span key={b}>{b}</span>)}
+              </h2>
+            </div>
+            <a className="pendukung__inisiator" href={s.inisiator.instagram} target="_blank" rel="noopener">
+              <span className="mono">Inisiator</span>
+              <img src="/assets/humansight/humansight-logo-ink.svg" alt={s.inisiator.nama} />
+            </a>
+          </div>
+          <ul className="sr-only">{s.pendukung.mitra.map((m) => <li key={m.nama}>{m.nama}</li>)}</ul>
+          <div className="pendukung__rel" aria-hidden="true">
+            {[0, 1].map((r) => {
+              const baris = r === 0 ? s.pendukung.mitra : [...s.pendukung.mitra.slice(4), ...s.pendukung.mitra.slice(0, 4)];
+              return (
+                <div className={`pendukung__jalur${r ? " pendukung__jalur--balik" : ""}`} key={r}>
+                  {[0, 1].map((k) => (
+                    <ul key={k}>
+                      {baris.map((m) => (
+                        <li className="pendukung__kartu" key={m.nama}>
+                          {m.logo ? <img src={m.logo} alt="" /> : <span className={`merek merek--${m.gaya}`}>{m.nama}</span>}
+                        </li>
+                      ))}
+                    </ul>
+                  ))}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
         <section id="bergerak" className="section bergerak">
           <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 40 }}>
             <p className="label" style={{ margin: 0 }}>Ikut bergerak</p>
