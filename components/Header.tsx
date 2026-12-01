@@ -6,6 +6,7 @@ const TAUTAN = [
   ["#teaser", "Teaser"],
   ["#tentang", "Tentang"],
   ["#tim", "Tim"],
+  ["#pendukung", "Pendukung"],
   ["#bergerak", "Ikut bergerak"],
   ["#tonton", "Tonton"],
   ["#kontak", "Kontak"],
@@ -18,6 +19,26 @@ export function Header() {
   const [buka, setBuka] = useState(false);
   const tombol = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+
+  // Di luar hero, header bersembunyi saat menggulir ke bawah supaya tidak menimpa isi,
+  // lalu kembali dengan latar kertas saat menggulir ke atas.
+  const [gaya, setGaya] = useState<"" | "sembunyi" | "latar">("");
+  useEffect(() => {
+    let lalu = window.scrollY;
+    let jalan = false;
+    const cek = () => {
+      jalan = false;
+      const y = window.scrollY;
+      const diHero = document.documentElement.hasAttribute("data-gelap");
+      if (diHero || y < 80) setGaya("");
+      else if (y > lalu + 4) setGaya("sembunyi");
+      else if (y < lalu - 4) setGaya("latar");
+      lalu = y;
+    };
+    const gulir = () => { if (!jalan) { jalan = true; requestAnimationFrame(cek); } };
+    window.addEventListener("scroll", gulir, { passive: true });
+    return () => window.removeEventListener("scroll", gulir);
+  }, []);
 
   useEffect(() => {
     if (!buka) return;
@@ -39,7 +60,7 @@ export function Header() {
 
   return (
     <>
-      <header className="header">
+      <header className={`header${gaya ? ` header--${gaya}` : ""}`} onFocus={() => setGaya((g) => (g === "sembunyi" ? "latar" : g))}>
         <a href="#top" className="header__logo" aria-label="Ketika Ingatan Mengering, ke atas">
           <img src="/assets/brand/ikon-paper.svg" alt="" width={40} height={40} />
         </a>

@@ -1,10 +1,12 @@
 import { Header } from "@/components/Header";
 import { HeroTeaser } from "@/components/HeroTeaser";
 import { Preloader } from "@/components/Preloader";
+import { TutupPernyataan } from "@/components/TutupPernyataan";
 import { KirimVideo } from "@/components/KirimVideo";
 import { Ikon } from "@/components/Ikon";
 import { GarisAir } from "@/components/GarisAir";
 import { Reveal } from "@/components/Reveal";
+import { SalinSurel } from "@/components/SalinSurel";
 import { ambilArsipWarga, ambilJadwal, situs, tanggalPanjang } from "@/lib/content";
 import { supabaseAktif } from "@/lib/supabase";
 
@@ -57,14 +59,14 @@ export default async function Beranda() {
                 <p className="lede">{p1}</p>
                 <p>{p2}</p>
                 {p3 && <p>{p3}</p>}
-              </div>
-              <div className="tentang__panel tentang__panel--bawah">
                 {sisa.length > 0 && (
                   <details className="more">
                     <summary className="btn">Baca selengkapnya <Ikon nama="arrow-down" ukuran={16} /></summary>
                     <div className="prose">{sisa.map((p, i) => <p key={i}>{p}</p>)}</div>
                   </details>
                 )}
+              </div>
+              <div className="tentang__panel tentang__panel--bawah">
                 <div className="benang">
                   <p className="label">Tiga benang cerita</p>
                   <ul>{s.tentang.benang.map((b) => <li key={b}>{b}</li>)}</ul>
@@ -84,7 +86,7 @@ export default async function Beranda() {
                 {q.lengkap && (
                   <details className="pernyataan__lengkap">
                     <summary className="btn">Baca pernyataan lengkap <Ikon nama="arrow-down" ukuran={16} /></summary>
-                    <div className="pernyataan__isi">{q.lengkap.map((t, j) => <p key={j}>{t}</p>)}</div>
+                    <div className="pernyataan__isi">{q.lengkap.map((t, j) => <p key={j}>{t}</p>)}<TutupPernyataan /></div>
                   </details>
                 )}
               </div>
@@ -100,7 +102,7 @@ export default async function Beranda() {
             <p className="label tim__label">Tim film</p>
             <div className="tim__kepala">
               <span className="tim__bidang" aria-hidden="true" />
-              <h2 className="display tim__judul">Co-creation</h2>
+              <h2 className="display tim__judul">Ko-kreasi</h2>
             </div>
             <p className="tim__pengantar">{s.proses}</p>
 
@@ -110,8 +112,9 @@ export default async function Beranda() {
                 return (
                   <li className="tim__kartu" key={o.nama} tabIndex={0}>
                     <div className="tim__foto"><img src={o.foto} alt={o.nama} loading="lazy" width={400} height={500} /></div>
+                    <p className="tim__nama-datar">{o.nama}</p>
                     <p className="tim__peran">{o.peran}</p>
-                    <p className="tim__nama display">
+                    <p className="tim__nama display" aria-hidden="true">
                       <span>{belakang.length ? depan : ""}</span>
                       <span>{belakang.length ? belakang.join(" ") : depan}</span>
                     </p>
@@ -182,7 +185,7 @@ export default async function Beranda() {
               <p className="ingatan__catatan">{s.pernyataan.catatan}</p>
               <div className="btn-row">
                 <a className="btn btn--solid" href="#bergerak">Ikut bergerak</a>
-                <a className="btn" href="#tonton">Lihat jadwal pemutaran</a>
+                {jadwal.length > 0 && <a className="btn" href="#tonton">Lihat jadwal pemutaran</a>}
               </div>
             </div>
           </div>
@@ -283,8 +286,9 @@ export default async function Beranda() {
           <div className="kaki__tengah">
             <p className="kaki__ajak">Tulis kepada kami</p>
             <a className="display kaki__surel" href={`mailto:${s.email}`}>
-              <span>{s.email.split("@")[0]}@</span><span>{s.email.split("@")[1]}</span>
+              <span>{s.email.split("@")[0]}</span><span>@{s.email.split("@")[1]}</span>
             </a>
+            <SalinSurel surel={s.email} />
           </div>
           <div className="kaki__bawah">
             <span>© 2026 {s.judul}. {s.labelGerakan}.</span>
