@@ -4,7 +4,6 @@ import { Preloader } from "@/components/Preloader";
 import { TutupPernyataan } from "@/components/TutupPernyataan";
 import { KirimVideo } from "@/components/KirimVideo";
 import { Ikon } from "@/components/Ikon";
-import { GarisAir } from "@/components/GarisAir";
 import { Reveal } from "@/components/Reveal";
 import { SalinSurel } from "@/components/SalinSurel";
 import { ambilArsipWarga, ambilJadwal, situs, tanggalPanjang } from "@/lib/content";
@@ -21,7 +20,7 @@ export default async function Beranda() {
 
   return (
     <>
-      <Preloader label={s.labelGerakan} />
+      <Preloader judul={s.judul} label={s.labelGerakan} />
       <Header />
       <Reveal />
 
@@ -101,10 +100,9 @@ export default async function Beranda() {
           <div className="wrap">
             <p className="label tim__label">Tim film</p>
             <div className="tim__kepala">
-              <span className="tim__bidang" aria-hidden="true" />
               <h2 className="display tim__judul">Ko-kreasi</h2>
+              <p className="tim__pengantar">{s.proses}</p>
             </div>
-            <p className="tim__pengantar">{s.proses}</p>
 
             <ul className="tim__baris">
               {s.timUtama.map((o) => {
@@ -140,13 +138,11 @@ export default async function Beranda() {
         <section id="pendukung" className="section pendukung" aria-labelledby="pendukung-judul">
           <div className="wrap pendukung__kepala">
             <div className="pendukung__judul-wrap">
-              <span className="pendukung__bidang" aria-hidden="true" />
               <h2 id="pendukung-judul" className="display pendukung__judul">
                 {s.pendukung.judul.map((b) => <span key={b}>{b}</span>)}
               </h2>
             </div>
             <a className="pendukung__inisiator" href={s.inisiator.instagram} target="_blank" rel="noopener">
-              <span className="pendukung__peran">Inisiator</span>
               <span className="logo-mask pendukung__hs" style={{ "--logo": "url(/assets/mitra/humansight.png)" } as React.CSSProperties} role="img" aria-label={s.inisiator.nama} />
             </a>
           </div>
@@ -191,12 +187,17 @@ export default async function Beranda() {
           </div>
         </section>
 
-        <section id="bergerak" className="section bergerak">
-          <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 40 }}>
-            <p className="label" style={{ margin: 0 }}>Ikut bergerak</p>
-            <h2 className="display cta__title" data-reveal>{s.ikutBergerak.judul}</h2>
-            <div className="prose"><p className="lede">{s.ikutBergerak.ajakan}</p></div>
-            <KirimVideo aktif={supabaseAktif()} email={s.email} batasMB={s.ikutBergerak.batasUkuranMB} batasDetik={s.ikutBergerak.batasDurasiDetik} />
+        <section id="bergerak" className="section bergerak on-dark">
+          <div className="bergerak__tanah" aria-hidden="true" />
+          <div className="wrap bergerak__in">
+            <div className="bergerak__kepala tumpuk">
+              <p className="label">Ikut bergerak</p>
+              <h2 className="display cta__title" data-reveal>{s.ikutBergerak.judul}</h2>
+              <p className="bergerak__ajakan">{s.ikutBergerak.ajakan}</p>
+            </div>
+            <div className="bergerak__isian">
+              <KirimVideo aktif={supabaseAktif()} email={s.email} batasMB={s.ikutBergerak.batasUkuranMB} batasDetik={s.ikutBergerak.batasDurasiDetik} />
+            </div>
             {arsip.length > 0 && (
               <div className="archive">
                 <h3 className="display h3">Arsip warga</h3>
@@ -215,9 +216,9 @@ export default async function Beranda() {
         </section>
 
         <section id="tonton" className="section">
-          <div className="wrap row">
-            <p className="row__label label">Pemutaran</p>
-            <div className="row__body" data-reveal>
+          <div className="wrap tumpuk">
+            <p className="label">Pemutaran</p>
+            <div className="tumpuk" data-reveal>
               <h2 className="display h2">Tonton bersama.</h2>
               {jadwal.length === 0 ? (
                 <p className="empty">
@@ -246,10 +247,10 @@ export default async function Beranda() {
         </section>
 
         {(s.mitra.length > 0 || s.pers.length > 0) && (
-          <section className="section" style={{ paddingTop: 0 }}>
-            <div className="wrap row">
-              <p className="row__label label">Mitra & liputan</p>
-              <div className="row__body" data-reveal>
+          <section className="section section--sambung">
+            <div className="wrap tumpuk">
+              <p className="label">Mitra & liputan</p>
+              <div className="tumpuk" data-reveal>
                 <ul className="threads">
                   {[...s.mitra, ...s.pers].map((m: { nama: string; tautan?: string }) => (
                     <li key={m.nama}>{m.tautan ? <a href={m.tautan} target="_blank" rel="noopener">{m.nama}</a> : m.nama}</li>
