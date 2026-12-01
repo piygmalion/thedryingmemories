@@ -274,14 +274,14 @@ def lockup_compact(variant):
     return svg(70 + w1 + w2 + 4, 60, sym + f'<path d="{d1}" fill="{fg}"/><path d="{d2}" fill="{acc}"/>', defs)
 
 # =========================================================
-# 4. STAMP / SEAL: 'gerakan menolak lupa'
+# 4. STAMP / SEAL: 'arsip warga untuk merawat ingatan'
 # =========================================================
 def stamp(variant):
     fg, acc = {"ink": (PAL["ink"], PAL["clay"]), "paper": (PAL["paper"], PAL["sage"])}[variant]
     R = 200
     cx = cy = R
-    text = "GERAKAN MENOLAK LUPA · 26.11.2025 · ACEH-SUMATRA · "
-    size = 21
+    text = "ARSIP WARGA UNTUK MERAWAT INGATAN · 26.11.2025 · ACEH-SUMATRA · "
+    size = 19
     r_text = R - 40
     circ = 2 * math.pi * r_text
     tw = MONO.width(text, size, 0)
@@ -305,7 +305,7 @@ def stamp(variant):
     body_sym, defs = drop_symbol("ink" if variant == "ink" else "paper")
     sym = f'<g transform="translate({cx-60} {cy-92}) scale(1.2)">{body_sym}</g>'
     # small KIM under symbol
-    d, w = ANTON.path("MENOLAK LUPA", 0, 0, 30, .06)
+    d, w = ANTON.path("ARSIP WARGA", 0, 0, 30, .06)
     lbl = f'<path transform="translate({cx - w/2:.1f} {cy+82})" d="{d}" fill="{acc}"/>'
     body = rings + f'<g fill="{fg}">{"".join(parts)}</g>' + sym + lbl
     return svg(2 * R, 2 * R, body, defs)
@@ -315,7 +315,7 @@ if __name__ == "__main__":
         s, _ = title_logo(v); write(f"logo-judul-{v}.svg", s)
         write(f"logo-horizontal-{v}.svg", lockup(v))
         write(f"logo-nav-{v}.svg", lockup_compact(v))
-        write(f"stempel-menolak-lupa-{v}.svg", stamp(v))
+        write(f"stempel-arsip-warga-{v}.svg", stamp(v))
     for v in ("ink", "clay", "paper"):
         write(f"simbol-{v}.svg", symbol_file(v))
     write("simbol-app-icon.svg", symbol_file("paper", bg=PAL["charcoal"], rounded=True))
