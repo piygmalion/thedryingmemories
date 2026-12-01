@@ -32,6 +32,7 @@ export default async function Beranda() {
             <h1 className="hero__title">
               <img src="/assets/logo/logo-judul-ink.svg" alt={`${s.judul} — ${s.judulInternasional}`} width={1200} height={567} fetchPriority="high" />
             </h1>
+            <p className="hero__line">{s.tagline}</p>
             <dl className="credits mono">
               {s.tim.map((g) => (
                 <div key={g.peran}>

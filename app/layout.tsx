@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     locale: "id_ID",
     siteName: "The Drying Memories",
     title: "Ketika Ingatan Mengering · The Drying Memory",
-    description: "Air sudah surut. Hidup belum pulih. Dokumenter pendek tentang banjir ekologis Aceh–Sumatra 2025.",
+    description: "Air surut. Ingatan jangan mengering. Perhatian jangan surut. Dokumenter pendek tentang banjir ekologis Aceh–Sumatra 2025.",
     images: [{ url: "/assets/og/og-dark.png", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image", images: ["/assets/og/og-dark.png"] },
