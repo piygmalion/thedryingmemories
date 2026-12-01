@@ -100,7 +100,7 @@ export default async function Beranda() {
             <p className="label tim__label">Tim film</p>
             <div className="tim__kepala">
               <span className="tim__bidang" aria-hidden="true" />
-              <h2 className="display tim__judul">Co-creation</h2>
+              <h2 className="display tim__judul">Ko-kreasi</h2>
             </div>
             <p className="tim__pengantar">{s.proses}</p>
 

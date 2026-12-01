@@ -6,6 +6,7 @@ const TAUTAN = [
   ["#teaser", "Teaser"],
   ["#tentang", "Tentang"],
   ["#tim", "Tim"],
+  ["#pendukung", "Pendukung"],
   ["#bergerak", "Ikut bergerak"],
   ["#tonton", "Tonton"],
   ["#kontak", "Kontak"],
