@@ -113,31 +113,42 @@ export default async function Beranda() {
           </div>
         </section>
 
-        <section id="tim" className="section">
-          <div className="wrap row">
-            <p className="row__label label">Tim</p>
-            <div className="row__body" data-reveal>
-              <h2 className="display h2">Orang-orang di balik ingatan ini.</h2>
-              <div className="prose"><p>{s.proses}</p></div>
-              <div className="team">
-                {s.tim.map((g) => (
-                  <div className={`team__group${g.orang.some((o) => "baris" in o) ? " team__group--besar" : ""}`} key={g.peran}>
-                    <div className="team__head">
-                      <h3>{g.peran}</h3>
-                      {"keterangan" in g && g.keterangan ? <p>{g.keterangan}</p> : null}
-                    </div>
-                    <ul className="people">
-                      {g.orang.map((o) => (
-                        <li className="person" key={o.nama}>
-                          <img src={o.foto} alt={o.nama} loading="lazy" width={400} height={500} />
-                          <p className="person__nama">{o.nama}</p>
-                          {"baris" in o && o.baris ? <p className="person__baris">{o.baris as string}</p> : null}
-                        </li>
-                      ))}
-                    </ul>
+        <section id="tim" className="section tim">
+          <div className="wrap">
+            <p className="label tim__label">Tim produksi</p>
+            <div className="tim__kepala">
+              <span className="tim__bidang" aria-hidden="true" />
+              <h2 className="display tim__judul">Tim kreatif</h2>
+            </div>
+            <p className="tim__pengantar">{s.proses}</p>
+
+            <ul className="tim__baris">
+              {s.timUtama.map((o) => {
+                const [depan, ...belakang] = o.nama.split(" ");
+                return (
+                  <li className="tim__kartu" key={o.nama} tabIndex={0}>
+                    <div className="tim__foto"><img src={o.foto} alt={o.nama} loading="lazy" width={400} height={500} /></div>
+                    <p className="tim__peran">{o.peran}</p>
+                    <p className="tim__nama display">
+                      <span>{belakang.length ? depan : ""}</span>
+                      <span>{belakang.length ? belakang.join(" ") : depan}</span>
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="kru">
+              <h3 className="kru__judul mono">Kru lengkap · Ketika Ingatan Mengering</h3>
+              <dl className="kru__daftar">
+                {s.kru.map((k) => (
+                  <div className="kru__grup" key={k.peran}>
+                    <dt className="mono">{k.peran}</dt>
+                    <dd><ul>{k.nama.map((n) => <li key={n}>{n}</li>)}</ul></dd>
                   </div>
                 ))}
-              </div>
+              </dl>
+              <p className="kru__inisiator mono">Sebuah inisiatif {s.inisiator.nama}</p>
             </div>
           </div>
         </section>
