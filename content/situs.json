@@ -1,0 +1,58 @@
+{
+  "judul": "Ketika Ingatan Mengering",
+  "judulInternasional": "The Drying Memory",
+  "namaGerakan": "The Drying Memories",
+  "labelGerakan": "Arsip warga untuk merawat ingatan",
+  "inisiator": { "nama": "HUMANSIGHT", "instagram": "https://www.instagram.com/humansight.id" },
+  "info": "Dokumenter pendek · 20–30 menit · Aceh",
+  "email": "filmketikaingatanmengering2026@gmail.com",
+  "instagram": "https://www.instagram.com/filmketikaingatanmengering",
+  "pressKit": "",
+  "teaser": {
+    "driveId": "1UQWleAfiYj5qltlN6GRt2ChUbZanIIc2",
+    "keterangan": "Teaser resmi · Trailer penuh menyusul"
+  },
+  "pitaBerjalan": "Bencana tidak berakhir ketika ia berhenti diberitakan, tetapi ketika ia berhenti dipikirkan",
+  "tentang": {
+    "judul": "Air sudah surut. Hidup belum pulih.",
+    "paragraf": [
+      "Hampir satu tahun sejak banjir ekologis melanda Sumatra pada 26 November 2025, banyak warga masih berhadapan dengan kehidupan yang belum pulih. Rumah, tanah, pekerjaan, ingatan, dan rasa aman tidak selalu kembali bersama surutnya air. Sementara perhatian publik perlahan berpindah, pertanyaan tentang pemulihan dan keadilan masih tertinggal.",
+      "Pada November 2026, banjir kembali datang ke Aceh. Ingatan tentang bencana sebelumnya seakan kembali basah, memperlihatkan bahwa sesuatu dalam hubungan kita dengan alam, kampung, dan kehidupan telah mengalami kerusakan yang lebih dalam.",
+      "Film ini berangkat dari ingatan tiga karakter: Muhammad Habibi, Shafira Maulizar, dan Arifa Safura. Mereka bukan sekadar saksi yang berada di luar peristiwa. Mereka terlibat, bergerak, merawat, menyelidiki, membantu, dan mengalami.",
+      "Dari kerja-kerja solidaritas #WargaBantuWarga, suara tentang luka ekologis kampung halaman, hingga penyelidikan dan praktik penciptaan seni Menunda Karam, film ini merajut pengalaman personal menjadi catatan bersama.",
+      "Melalui arsip pribadi, wawancara, partisipasi, dan ko-kreasi, Ketika Ingatan Mengering tidak berusaha mengunci bencana ke dalam satu kesimpulan. Ia memberi ruang bagi cerita-cerita yang mungkin tidak tercatat dalam laporan resmi, tidak masuk ke dalam statistik, dan tidak selalu hadir dalam ingatan kolektif bangsa."
+    ],
+    "benang": ["#WargaBantuWarga", "Luka ekologis kampung halaman", "Menunda Karam"]
+  },
+  "pernyataan": {
+    "kutipan": [
+      { "teks": "Angka harus dikembalikan menjadi manusia. Data tentang pengungsi, rumah rusak, sumur tertimbun, dan desa terdampak tidak boleh berhenti sebagai tabel.", "sumber": "Pernyataan produser" },
+      { "teks": "Apa yang memungkinkan kita percaya bahwa sesuatu sudah selesai, ketika bagi sebagian orang ia belum pernah selesai sama sekali?", "sumber": "Pernyataan sutradara" }
+    ],
+    "pembuka": "Kami ingin film ini menjadi arsip alternatif.",
+    "penutup": "Bukan sejarah dari mereka yang memenangkan narasi, tetapi sejarah dari mereka yang masih hidup di dalam akibatnya.",
+    "catatan": "Sebuah catatan tentang kemanusiaan, ketimpangan, luka ekologis, dan keadilan yang belum selesai."
+  },
+  "proses": "Film ini kami kerjakan melalui jaringan pertemanan dan solidaritas, dengan komitmen untuk terus bekerja bersama di tengah kondisi sosial-ekonomi yang tidak mudah.",
+  "tim": [
+    { "peran": "Ditulis & disutradarai", "orang": [{ "nama": "Muhammad Hendri", "foto": "/assets/tim/muhammad-hendri.webp" }] },
+    { "peran": "Produser", "keterangan": "Diproduseri dan dikawal secara moral dan ideologis", "orang": [
+      { "nama": "Hafid Akbar", "foto": "/assets/tim/hafid-akbar.webp" },
+      { "nama": "Muhammad Chandra Rizqi", "foto": "/assets/tim/muhammad-chandra-rizqi.webp" },
+      { "nama": "Muhammad Maulana", "foto": "/assets/tim/muhammad-maulana.webp" }
+    ] },
+    { "peran": "Ko-kreasi", "orang": [
+      { "nama": "Muhammad Habibi", "foto": "/assets/tim/muhammad-habibi.webp" },
+      { "nama": "Shafira Maulizar", "foto": "/assets/tim/shafira-maulizar.webp" },
+      { "nama": "Arifa Safura", "foto": "/assets/tim/arifa-safura.webp" }
+    ] }
+  ],
+  "ikutBergerak": {
+    "judul": "Ingatan hanya bertahan jika dirawat bersama.",
+    "ajakan": "Kirim video pendek tentang mereka di sekitarmu yang belum pulih dari banjir. Setiap kiriman kami baca dulu sebelum tampil di arsip warga.",
+    "batasUkuranMB": 200
+  },
+  "penutup": "Air akan surut lagi. Kita yang memutuskan apakah ingatan ikut kering.",
+  "mitra": [],
+  "pers": []
+}
