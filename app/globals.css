@@ -548,3 +548,10 @@ details.more[open] summary { display: none; }
   .kaki__atas { grid-template-columns: 1fr 1fr; max-width: none; }
   .kaki__unduh { grid-column: 1 / -1; }
 }
+.pernyataan__lengkap { margin-top: 8px; }
+.pernyataan__lengkap summary { list-style: none; cursor: pointer; display: inline-flex; color: var(--paper); border-color: var(--sage); }
+.pernyataan__lengkap summary::-webkit-details-marker { display: none; }
+.pernyataan__lengkap summary svg { transition: transform .25s ease; }
+.pernyataan__lengkap[open] summary svg { transform: rotate(180deg); }
+.pernyataan__isi { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(219, 227, 189, .25); max-width: 36em; }
+.pernyataan__isi p { margin: 0 0 1.1em; font-size: 18px; line-height: 1.65; color: var(--sage-light); }

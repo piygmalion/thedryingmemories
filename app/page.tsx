@@ -81,6 +81,12 @@ export default async function Beranda() {
                 <h2 className="display pernyataan__judul">{q.judul}</h2>
                 <blockquote className="pernyataan__kutip"><p>“{q.teks}”</p></blockquote>
                 <p className="pernyataan__nama">{q.nama}</p>
+                {q.lengkap && (
+                  <details className="pernyataan__lengkap">
+                    <summary className="btn">Baca pernyataan lengkap <Ikon nama="arrow-down" ukuran={16} /></summary>
+                    <div className="pernyataan__isi">{q.lengkap.map((t, j) => <p key={j}>{t}</p>)}</div>
+                  </details>
+                )}
               </div>
               <figure className="pernyataan__foto">
                 <img src={q.foto.src} srcSet={`${q.foto.kecil} 800w, ${q.foto.src} 1600w`} sizes="(max-width: 900px) 100vw, 50vw" alt={q.foto.keterangan} loading="lazy" width={q.foto.lebar} height={q.foto.tinggi} />
