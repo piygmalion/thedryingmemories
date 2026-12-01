@@ -1,0 +1,210 @@
+"use server";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { buatSesi, cekSandi, hapusSesi, wajibAdmin } from "@/lib/auth";
+import { supabaseAdmin } from "@/lib/supabase";
+import { buatDraf } from "@/lib/agen";
+import { terbitkanPosting } from "@/lib/terbit";
+import type { Kampanye, Pemutaran, Posting, RencanaKonten } from "@/lib/types";
+
+const t = (f: FormData, k: string) => {
+  const v = f.get(k);
+  return typeof v === "string" && v.trim() ? v.trim() : null;
+};
+const wibKeIso = (v: string | null) => (v ? new Date(`${v}:00+07:00`).toISOString() : null);
+
+function selesai(path: string, pesan?: string): never {
+  revalidatePath(path);
+  redirect(pesan ? `${path}?pesan=${encodeURIComponent(pesan)}` : path);
+}
+
+// ---------- Masuk / keluar ----------
+export async function masuk(form: FormData) {
+  if (!cekSandi(String(form.get("sandi") ?? ""))) redirect("/admin/masuk?galat=1");
+  await buatSesi();
+  redirect("/admin");
+}
+
+export async function keluar() {
+  await hapusSesi();
+  redirect("/admin/masuk");
+}
+
+// ---------- Jadwal pemutaran ----------
+export async function simpanJadwal(form: FormData) {
+  await wajibAdmin();
+  const baris = {
+    tanggal: t(form, "tanggal"),
+    jam: t(form, "jam"),
+    kota: t(form, "kota"),
+    tempat: t(form, "tempat"),
+    penyelenggara: t(form, "penyelenggara"),
+    tautan: t(form, "tautan"),
+    catatan: t(form, "catatan"),
+    terbit: form.get("terbit") === "on",
+  };
+  if (!baris.tanggal || !baris.kota || !baris.tempat) selesai("/admin/jadwal", "Tanggal, kota, dan tempat wajib diisi.");
+  const id = t(form, "id");
+  const sb = supabaseAdmin();
+  const { error } = id ? await sb.from("jadwal").update(baris).eq("id", id) : await sb.from("jadwal").insert(baris);
+  revalidatePath("/");
+  selesai("/admin/jadwal", error ? `Gagal: ${error.message}` : "Jadwal tersimpan.");
+}
+
+export async function hapusJadwal(form: FormData) {
+  await wajibAdmin();
+  await supabaseAdmin().from("jadwal").delete().eq("id", t(form, "id"));
+  revalidatePath("/");
+  selesai("/admin/jadwal", "Jadwal dihapus.");
+}
+
+// ---------- Kampanye ----------
+export async function simpanKampanye(form: FormData) {
+  await wajibAdmin();
+  const baris = {
+    nama: t(form, "nama"),
+    tujuan: t(form, "tujuan"),
+    audiens: t(form, "audiens"),
+    pesan_kunci: t(form, "pesan_kunci"),
+    nada: t(form, "nada"),
+    mulai: t(form, "mulai"),
+    selesai: t(form, "selesai"),
+    catatan: t(form, "catatan"),
+    aktif: form.get("aktif") === "on",
+  };
+  if (!baris.nama) selesai("/admin/kampanye", "Nama kampanye wajib diisi.");
+  const id = t(form, "id");
+  const sb = supabaseAdmin();
+  const { error } = id ? await sb.from("kampanye").update(baris).eq("id", id) : await sb.from("kampanye").insert(baris);
+  selesai("/admin/kampanye", error ? `Gagal: ${error.message}` : "Kampanye tersimpan.");
+}
+
+export async function hapusKampanye(form: FormData) {
+  await wajibAdmin();
+  await supabaseAdmin().from("kampanye").delete().eq("id", t(form, "id"));
+  selesai("/admin/kampanye", "Kampanye dihapus.");
+}
+
+// ---------- Rencana konten ----------
+export async function simpanKonten(form: FormData) {
+  await wajibAdmin();
+  const baris = {
+    tanggal: t(form, "tanggal"),
+    platform: t(form, "platform") ?? "instagram",
+    format: t(form, "format"),
+    pilar: t(form, "pilar"),
+    judul: t(form, "judul"),
+    ringkasan: t(form, "ringkasan"),
+    status: t(form, "status") ?? "ide",
+    kampanye_id: t(form, "kampanye_id"),
+  };
+  if (!baris.judul) selesai("/admin/konten", "Judul wajib diisi.");
+  const id = t(form, "id");
+  const sb = supabaseAdmin();
+  const { error } = id ? await sb.from("rencana_konten").update(baris).eq("id", id) : await sb.from("rencana_konten").insert(baris);
+  selesai("/admin/konten", error ? `Gagal: ${error.message}` : "Rencana konten tersimpan.");
+}
+
+export async function hapusKonten(form: FormData) {
+  await wajibAdmin();
+  await supabaseAdmin().from("rencana_konten").delete().eq("id", t(form, "id"));
+  selesai("/admin/konten", "Rencana konten dihapus.");
+}
+
+// ---------- Kiriman video warga ----------
+export async function kurasiKiriman(form: FormData) {
+  await wajibAdmin();
+  const status = t(form, "status");
+  if (status !== "disetujui" && status !== "ditolak" && status !== "menunggu") selesai("/admin/kiriman");
+  await supabaseAdmin()
+    .from("kiriman")
+    .update({ status, catatan_kurator: t(form, "catatan_kurator") })
+    .eq("id", t(form, "id"));
+  revalidatePath("/");
+  selesai("/admin/kiriman", status === "disetujui" ? "Kiriman tampil di arsip warga." : "Status kiriman diperbarui.");
+}
+
+// ---------- Agen draf posting ----------
+export async function mintaDraf(form: FormData) {
+  await wajibAdmin();
+  const sb = supabaseAdmin();
+  const kampanyeId = t(form, "kampanye_id");
+  const kontenId = t(form, "konten_id");
+  const jadwalId = t(form, "jadwal_id");
+  const jumlah = Math.min(Math.max(Number(t(form, "jumlah") ?? 3) || 3, 1), 5);
+
+  const [kampanye, konten, pemutaran] = await Promise.all([
+    kampanyeId ? sb.from("kampanye").select("*").eq("id", kampanyeId).single().then((r) => r.data as Kampanye | null) : null,
+    kontenId ? sb.from("rencana_konten").select("*").eq("id", kontenId).single().then((r) => r.data as RencanaKonten | null) : null,
+    jadwalId ? sb.from("jadwal").select("*").eq("id", jadwalId).single().then((r) => r.data as Pemutaran | null) : null,
+  ]);
+
+  let pesan: string;
+  try {
+    const draf = await buatDraf({ permintaan: t(form, "permintaan") ?? "", jumlah, kampanye, konten, pemutaran });
+    const sumber = [kampanye && `Kampanye: ${kampanye.nama}`, konten && `Konten: ${konten.judul}`, pemutaran && `Pemutaran: ${pemutaran.kota}`]
+      .filter(Boolean)
+      .join(" · ") || "Permintaan bebas";
+    const { error } = await sb.from("posting").insert(
+      draf.map((d) => ({
+        caption: d.caption,
+        saran_visual: `${d.saran_visual}\n\nAlasan: ${d.alasan}`,
+        sumber,
+        kampanye_id: kampanye?.id ?? null,
+        status: "draf",
+      })),
+    );
+    if (error) throw new Error(error.message);
+    if (konten && konten.status === "ide") await sb.from("rencana_konten").update({ status: "draf" }).eq("id", konten.id);
+    pesan = `${draf.length} draf baru siap ditinjau.`;
+  } catch (e) {
+    pesan = `Agen gagal membuat draf: ${e instanceof Error ? e.message : "kesalahan tidak dikenal"}`;
+  }
+  selesai("/admin/posting", pesan);
+}
+
+export async function simpanPosting(form: FormData) {
+  await wajibAdmin();
+  const id = t(form, "id");
+  const aksi = t(form, "aksi");
+  const sb = supabaseAdmin();
+  const { data: lama } = await sb.from("posting").select("*").eq("id", id).single<Posting>();
+  if (!lama) selesai("/admin/posting", "Posting tidak ditemukan.");
+  if (lama.status === "terbit") selesai("/admin/posting", "Posting yang sudah terbit tidak bisa diubah.");
+
+  const ubah: Partial<Posting> = {
+    caption: t(form, "caption") ?? lama.caption,
+    gambar_url: t(form, "gambar_url"),
+    jadwal_terbit: wibKeIso(t(form, "jadwal_terbit")),
+  };
+  // Mengubah isi posting yang sudah disetujui mengembalikannya ke draf.
+  const isiBerubah = ubah.caption !== lama.caption || ubah.gambar_url !== lama.gambar_url;
+  if (aksi === "setujui") {
+    ubah.status = "disetujui";
+    ubah.disetujui_at = new Date().toISOString();
+  } else if (aksi === "draf" || (lama.status === "disetujui" && isiBerubah)) {
+    ubah.status = "draf";
+    ubah.disetujui_at = null;
+  }
+  const { error } = await sb.from("posting").update(ubah).eq("id", id);
+  selesai(
+    "/admin/posting",
+    error ? `Gagal: ${error.message}` : aksi === "setujui" ? "Disetujui. Posting siap terbit." : "Tersimpan.",
+  );
+}
+
+export async function hapusPosting(form: FormData) {
+  await wajibAdmin();
+  await supabaseAdmin().from("posting").delete().eq("id", t(form, "id")).neq("status", "terbit");
+  selesai("/admin/posting", "Draf dihapus.");
+}
+
+/** Terbitkan sekarang. Hanya untuk posting yang sudah disetujui. */
+export async function terbitkanSekarang(form: FormData) {
+  await wajibAdmin();
+  const sb = supabaseAdmin();
+  const { data: p } = await sb.from("posting").select("*").eq("id", t(form, "id")).single<Posting>();
+  if (!p || p.status !== "disetujui") selesai("/admin/posting", "Hanya posting yang sudah disetujui yang bisa diterbitkan.");
+  const hasil = await terbitkanPosting(p);
+  selesai("/admin/posting", hasil);
+}
