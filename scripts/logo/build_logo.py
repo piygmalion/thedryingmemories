@@ -160,7 +160,7 @@ def title_logo(variant):
     d1, _ = ANTON.path("KETIKA INGATAN", 0, b1, s1, 0.01)
     d2, _ = ANTON.path("MENGERING", 0, b2, s2, 0.01)
     # subtitle
-    sub = "THE DRYING OF MEMORY"
+    sub = "THE DRYING MEMORY"
     ss = cap1 * 0.42
     base_w = MONO.width(sub, ss, 0)
     trk = (W - base_w) / (len(sub) - 1) / ss
@@ -252,7 +252,7 @@ def lockup(variant):
     total_h = 14 + cap + 8 + cap2 + 14
     # mono tagline right of a rule
     tx = x + w1 + 34
-    t1, tw1 = MONO.path("THE DRYING OF MEMORY", tx + 22, total_h / 2 - 8, 17, .18)
+    t1, tw1 = MONO.path("THE DRYING MEMORY", tx + 22, total_h / 2 - 8, 17, .18)
     t2, tw2 = MONO.path("FILM DOKUMENTER · ACEH", tx + 22, total_h / 2 + 22, 17, .18)
     rule = f'<rect x="{tx}" y="{total_h/2-30}" width="2.5" height="60" fill="{acc}"/>'
     W = tx + 22 + max(tw1, tw2) + 4

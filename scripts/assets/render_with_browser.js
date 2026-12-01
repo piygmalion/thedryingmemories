@@ -33,7 +33,7 @@ h1 span{display:block}h1 .dim{color:${variant === 'dark' ? '#8E9283' : '#8C8270'
 </style></head><body><div class="wrap"><div class="shade"></div>
 <div class="z meta"><span>Dokumenter · Aceh</span><img src="${fileUrl(`brand/mark-${variant === 'dark' ? 'paper' : 'ink'}.svg`)}"></div>
 <div class="z"><h1><span>Ketika Ingatan</span><span class="dim">Mengering</span></h1>
-<div class="sub" style="margin-top:18px">The Drying of Memory</div></div>
+<div class="sub" style="margin-top:18px">The Drying Memory</div></div>
 <div class="z foot"><span>Gerakan menolak lupa</span><span>thedryingmemories.id</span></div>
 </div></body></html>`;
 
