@@ -38,7 +38,7 @@ h1 span{display:block}h1 .dim{color:${variant === 'dark' ? '#8E9283' : '#8C8270'
 </div></body></html>`;
 
 const icons = fs.readdirSync(path.join(A, 'icons')).filter((f) => f !== 'sprite.svg').sort();
-const tex = ['cracked-earth-light', 'cracked-earth-dark', 'cracked-earth-clay', 'damp-paper', 'murky-water'];
+const tex = ['cracked-earth-light', 'cracked-earth-dark', 'cracked-earth-clay', 'damp-paper', 'murky-water', 'flood-line-wall'];
 const pats = ['cracks-on-light', 'cracks-on-dark', 'cracks-fine-on-light', 'cracks-fine-on-dark'];
 const preview = `<!doctype html><html><head><style>${fonts}
 body{background:#E9E4D8;color:#1F1D1A;font-family:Plex;padding:40px;width:1400px}
