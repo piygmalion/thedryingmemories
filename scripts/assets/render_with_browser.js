@@ -31,7 +31,7 @@ h1 span{display:block}h1 .dim{color:${variant === 'dark' ? '#8E9283' : '#8C8270'
 .sub{font-family:Anton;font-size:34px;letter-spacing:.04em;text-transform:uppercase;color:${variant === 'dark' ? '#B9BDAE' : '#6B4F33'}}
 .foot{font-family:Plex;font-size:18px;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between}
 </style></head><body><div class="wrap"><div class="shade"></div>
-<div class="z meta"><span>Dokumenter · Pidie Jaya, Aceh</span><img src="${fileUrl(`brand/mark-${variant === 'dark' ? 'paper' : 'ink'}.svg`)}"></div>
+<div class="z meta"><span>Dokumenter · Aceh</span><img src="${fileUrl(`brand/mark-${variant === 'dark' ? 'paper' : 'ink'}.svg`)}"></div>
 <div class="z"><h1><span>Ketika Ingatan</span><span class="dim">Mengering</span></h1>
 <div class="sub" style="margin-top:18px">The Drying of Memory</div></div>
 <div class="z foot"><span>Gerakan menolak lupa</span><span>thedryingmemories.id</span></div>
