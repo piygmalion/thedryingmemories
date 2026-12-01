@@ -41,7 +41,7 @@ export function Header() {
     <>
       <header className="header">
         <a href="#top" className="header__logo" aria-label="Ketika Ingatan Mengering, ke atas">
-          <img src="/assets/brand/mark-paper.svg" alt="" width={40} height={40} />
+          <img src="/assets/brand/ikon-paper.svg" alt="" width={40} height={40} />
         </a>
         <nav className="nav" aria-label="Navigasi utama">
           {TAUTAN.map(([href, label]) => (

@@ -1,5 +1,6 @@
 import { Header } from "@/components/Header";
 import { HeroTeaser } from "@/components/HeroTeaser";
+import { Preloader } from "@/components/Preloader";
 import { Galeri } from "@/components/Galeri";
 import { KirimVideo } from "@/components/KirimVideo";
 import { Ikon } from "@/components/Ikon";
@@ -15,14 +16,11 @@ export default async function Beranda() {
   const [jadwal, arsip] = await Promise.all([ambilJadwal(), ambilArsipWarga()]);
   const s = situs;
   const pita = [s.pitaBerjalan, s.labelGerakan];
-  const [p1, p2, ...sisa] = s.tentang.paragraf;
+  const [p1, p2, p3, ...sisa] = s.tentang.paragraf;
 
   return (
     <>
-      <div className="preloader" aria-hidden="true">
-        <img src="/assets/logo/simbol-paper.svg" alt="" />
-        <p className="label" style={{ margin: 0 }}>{s.labelGerakan}</p>
-      </div>
+      <Preloader label={s.labelGerakan} />
       <Header />
       <Reveal />
 
@@ -42,22 +40,36 @@ export default async function Beranda() {
           </div>
         </div>
 
-        <section id="tentang" className="section">
-          <div className="wrap row">
-            <p className="row__label label">Tentang film</p>
-            <div className="row__body" data-reveal>
-              <h2 className="display h2">{s.tentang.judul}</h2>
-              <div className="prose">
+        <section id="tentang" className="section tentang">
+          <div className="wrap tentang__grid">
+            <div className="tentang__kiri" data-reveal>
+              <p className="label">Tentang film</p>
+              <div className="tentang__judulwrap">
+                <div className="tentang__bidang" aria-hidden="true" />
+                <h2 className="display tentang__judul" aria-label={s.tentang.judul}>
+                  {s.tentang.judulBaris.map((b) => (
+                    <span key={b} className="tentang__pita" aria-hidden="true">{b}</span>
+                  ))}
+                </h2>
+              </div>
+            </div>
+            <div className="tentang__kanan" data-reveal>
+              <div className="tentang__panel prose">
                 <p className="lede">{p1}</p>
                 <p>{p2}</p>
+                {p3 && <p>{p3}</p>}
               </div>
-              <details className="more">
-                <summary className="btn">Baca selengkapnya <Ikon nama="arrow-down" ukuran={16} /></summary>
-                <div className="prose">{sisa.map((p, i) => <p key={i}>{p}</p>)}</div>
-              </details>
-              <div className="benang">
-                <p className="label">Tiga benang cerita</p>
-                <ul>{s.tentang.benang.map((b) => <li key={b}>{b}</li>)}</ul>
+              <div className="tentang__panel tentang__panel--bawah">
+                {sisa.length > 0 && (
+                  <details className="more">
+                    <summary className="btn">Baca selengkapnya <Ikon nama="arrow-down" ukuran={16} /></summary>
+                    <div className="prose">{sisa.map((p, i) => <p key={i}>{p}</p>)}</div>
+                  </details>
+                )}
+                <div className="benang">
+                  <p className="label">Tiga benang cerita</p>
+                  <ul>{s.tentang.benang.map((b) => <li key={b}>{b}</li>)}</ul>
+                </div>
               </div>
             </div>
           </div>
@@ -101,32 +113,77 @@ export default async function Beranda() {
           </div>
         </section>
 
-        <section id="tim" className="section">
-          <div className="wrap row">
-            <p className="row__label label">Tim</p>
-            <div className="row__body" data-reveal>
-              <h2 className="display h2">Orang-orang di balik ingatan ini.</h2>
-              <div className="prose"><p>{s.proses}</p></div>
-              <div className="team">
-                {s.tim.map((g) => (
-                  <div className={`team__group${g.orang.some((o) => "baris" in o) ? " team__group--besar" : ""}`} key={g.peran}>
-                    <div className="team__head">
-                      <h3>{g.peran}</h3>
-                      {"keterangan" in g && g.keterangan ? <p>{g.keterangan}</p> : null}
-                    </div>
-                    <ul className="people">
-                      {g.orang.map((o) => (
-                        <li className="person" key={o.nama}>
-                          <img src={o.foto} alt={o.nama} loading="lazy" width={400} height={500} />
-                          <p className="person__nama">{o.nama}</p>
-                          {"baris" in o && o.baris ? <p className="person__baris">{o.baris as string}</p> : null}
+        <section id="tim" className="section tim">
+          <div className="wrap">
+            <p className="label tim__label">Tim produksi</p>
+            <div className="tim__kepala">
+              <span className="tim__bidang" aria-hidden="true" />
+              <h2 className="display tim__judul">Tim kreatif</h2>
+            </div>
+            <p className="tim__pengantar">{s.proses}</p>
+
+            <ul className="tim__baris">
+              {s.timUtama.map((o) => {
+                const [depan, ...belakang] = o.nama.split(" ");
+                return (
+                  <li className="tim__kartu" key={o.nama} tabIndex={0}>
+                    <div className="tim__foto"><img src={o.foto} alt={o.nama} loading="lazy" width={400} height={500} /></div>
+                    <p className="tim__peran">{o.peran}</p>
+                    <p className="tim__nama display">
+                      <span>{belakang.length ? depan : ""}</span>
+                      <span>{belakang.length ? belakang.join(" ") : depan}</span>
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="kru">
+              <h3 className="kru__judul mono">Kru lengkap · Ketika Ingatan Mengering</h3>
+              <dl className="kru__daftar">
+                {s.kru.map((k) => (
+                  <div className="kru__grup" key={k.peran}>
+                    <dt className="mono">{k.peran}</dt>
+                    <dd><ul>{k.nama.map((n) => <li key={n}>{n}</li>)}</ul></dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="kru__inisiator mono">Sebuah inisiatif {s.inisiator.nama}</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="pendukung" className="section pendukung" aria-labelledby="pendukung-judul">
+          <div className="wrap pendukung__kepala">
+            <div className="pendukung__judul-wrap">
+              <span className="pendukung__bidang" aria-hidden="true" />
+              <h2 id="pendukung-judul" className="display pendukung__judul">
+                {s.pendukung.judul.map((b) => <span key={b}>{b}</span>)}
+              </h2>
+            </div>
+            <a className="pendukung__inisiator" href={s.inisiator.instagram} target="_blank" rel="noopener">
+              <span className="mono">Inisiator</span>
+              <img src="/assets/humansight/humansight-logo-ink.svg" alt={s.inisiator.nama} />
+            </a>
+          </div>
+          <ul className="sr-only">{s.pendukung.mitra.map((m) => <li key={m.nama}>{m.nama}</li>)}</ul>
+          <div className="pendukung__rel" aria-hidden="true">
+            {[0, 1].map((r) => {
+              const baris = r === 0 ? s.pendukung.mitra : [...s.pendukung.mitra.slice(4), ...s.pendukung.mitra.slice(0, 4)];
+              return (
+                <div className={`pendukung__jalur${r ? " pendukung__jalur--balik" : ""}`} key={r}>
+                  {[0, 1].map((k) => (
+                    <ul key={k}>
+                      {baris.map((m) => (
+                        <li className="pendukung__kartu" key={m.nama}>
+                          {m.logo ? <img src={m.logo} alt="" /> : <span className={`merek merek--${m.gaya}`}>{m.nama}</span>}
                         </li>
                       ))}
                     </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
+                  ))}
+                </div>
+              );
+            })}
           </div>
         </section>
 
