@@ -1,5 +1,6 @@
 import { Header } from "@/components/Header";
 import { HeroTeaser } from "@/components/HeroTeaser";
+import { Preloader } from "@/components/Preloader";
 import { Galeri } from "@/components/Galeri";
 import { KirimVideo } from "@/components/KirimVideo";
 import { Ikon } from "@/components/Ikon";
@@ -19,10 +20,7 @@ export default async function Beranda() {
 
   return (
     <>
-      <div className="preloader" aria-hidden="true">
-        <img src="/assets/logo/simbol-paper.svg" alt="" />
-        <p className="label" style={{ margin: 0 }}>{s.labelGerakan}</p>
-      </div>
+      <Preloader label={s.labelGerakan} />
       <Header />
       <Reveal />
 

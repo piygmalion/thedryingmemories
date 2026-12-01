@@ -67,15 +67,27 @@ export function HeroTeaser({ pengantar, tagline, kredit, teaser }: {
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       const el = root.current!;
       const stage = el.querySelector<HTMLElement>(".hx__stage")!;
-      const oval = el.querySelector<HTMLElement>(".hx__tittle")!;
+      const kataA = el.querySelector<HTMLElement>(".hx__w--a")!;
+      const kataB = el.querySelector<HTMLElement>(".hx__w--b")!;
+      const judul = el.querySelector<HTMLElement>(".hx__title")!;
 
-      // Posisi oval relatif ke panggung, tanpa terpengaruh transformasi animasi.
-      const klipOval = () => {
+      // Posisi relatif ke panggung, tanpa terpengaruh transformasi animasi.
+      const posisi = (e: HTMLElement) => {
         let x = 0, y = 0;
-        let n: HTMLElement | null = oval;
+        let n: HTMLElement | null = e;
         while (n && n !== stage) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent as HTMLElement | null; }
-        // Mulai dari satu titik di tengah tetes air, lalu membesar ke layar penuh.
-        const cx = x /* left:50% + translateX(-50%) */, cy = y + oval.offsetHeight * 0.6;
+        return { x, y, w: e.offsetWidth, h: e.offsetHeight };
+      };
+      // Teaser terbuka dari celah di antara KETIKA dan INGATAN, lalu membesar ke layar penuh.
+      // Di ponsel (judul tiga baris) titik awalnya di tengah judul.
+      const klipAwal = () => {
+        let cx: number, cy: number;
+        if (judul.dataset.baris === "3") {
+          const j = posisi(judul); cx = j.x + j.w / 2; cy = j.y + j.h / 2;
+        } else {
+          const a = posisi(kataA), b = posisi(kataB);
+          cx = (a.x + a.w + b.x) / 2; cy = a.y + a.h / 2;
+        }
         return `inset(${cy}px ${stage.clientWidth - cx}px ${stage.clientHeight - cy}px ${cx}px round 480px / 480px)`;
       };
 
@@ -90,8 +102,7 @@ export function HeroTeaser({ pengantar, tagline, kredit, teaser }: {
           defaults: { ease: "none" },
           scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.6, invalidateOnRefresh: true },
         });
-        tl.to(".hx__tittle", { autoAlpha: 0, duration: 0.08 }, 0.02)
-          .fromTo(".hx__media", { clipPath: klipOval }, { clipPath: "inset(0px 0px 0px 0px round 0px / 0px)", duration: 0.6, ease: "power2.inOut" }, 0)
+        tl.fromTo(".hx__media", { clipPath: klipAwal }, { clipPath: "inset(0px 0px 0px 0px round 0px / 0px)", duration: 0.6, ease: "power2.inOut" }, 0)
           .to(".hx__w--a", { x: () => -window.innerWidth * 0.5, autoAlpha: 0, duration: 0.45 }, 0.04)
           .to(".hx__w--b", { x: () => window.innerWidth * 0.5, autoAlpha: 0, duration: 0.45 }, 0.04)
           .to(".hx__line--2", { yPercent: 40, autoAlpha: 0, duration: 0.4 }, 0.02)
@@ -128,12 +139,7 @@ export function HeroTeaser({ pengantar, tagline, kredit, teaser }: {
           <span className="hx__row" aria-hidden="true">
             <span className="hx__line hx__w hx__w--a">Ketika</span>
             <span className="hx__line hx__w hx__w--b">
-              {/* Huruf I dengan simbol tetes air film sebagai titiknya. */}
-              <span className="hx__i">
-                <span className="hx__stem">I</span>
-                <img className="hx__tittle" src="/assets/brand/mark-ink.svg" alt="" width={64} height={64} />
-              </span>
-              ngatan
+              Ingatan
             </span>
           </span>
           <span className="hx__line hx__line--2" aria-hidden="true">Mengering</span>
