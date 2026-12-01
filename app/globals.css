@@ -569,4 +569,6 @@ details.more[open] summary { display: none; }
 .pernyataan__lengkap summary svg { transition: transform .25s ease; }
 .pernyataan__lengkap[open] summary svg { transform: rotate(180deg); }
 .pernyataan__isi { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(219, 227, 189, .25); max-width: 36em; }
+.pernyataan__tutup { margin-top: 12px; color: var(--paper); border-color: var(--sage); background: none; cursor: pointer; font: inherit; display: inline-flex; align-items: center; gap: 10px; }
+.pernyataan__tutup svg { transform: rotate(180deg); }
 .pernyataan__isi p { margin: 0 0 1.1em; font-size: 18px; line-height: 1.65; color: var(--sage-light); }

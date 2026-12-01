@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header";
 import { HeroTeaser } from "@/components/HeroTeaser";
 import { Preloader } from "@/components/Preloader";
+import { TutupPernyataan } from "@/components/TutupPernyataan";
 import { KirimVideo } from "@/components/KirimVideo";
 import { Ikon } from "@/components/Ikon";
 import { GarisAir } from "@/components/GarisAir";
@@ -85,7 +86,7 @@ export default async function Beranda() {
                 {q.lengkap && (
                   <details className="pernyataan__lengkap">
                     <summary className="btn">Baca pernyataan lengkap <Ikon nama="arrow-down" ukuran={16} /></summary>
-                    <div className="pernyataan__isi">{q.lengkap.map((t, j) => <p key={j}>{t}</p>)}</div>
+                    <div className="pernyataan__isi">{q.lengkap.map((t, j) => <p key={j}>{t}</p>)}<TutupPernyataan /></div>
                   </details>
                 )}
               </div>
