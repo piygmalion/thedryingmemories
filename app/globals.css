@@ -255,6 +255,31 @@ details.more summary { list-style: none; cursor: pointer; }
 details.more summary::-webkit-details-marker { display: none; }
 details.more[open] summary { display: none; }
 
+/* Tentang: judul di atas pita kertas dan bidang hijau pudar miring; sinopsis di panel */
+.tentang { --hijau: #dbe3bd; --panel: #e1dbcc; overflow: hidden; }
+.tentang__grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.tentang__kiri { display: flex; flex-direction: column; gap: clamp(40px, 7vw, 96px); padding-top: 8px; }
+.tentang__judulwrap { position: relative; isolation: isolate; }
+.tentang__bidang {
+  position: absolute; z-index: -1; inset: -22% -10% -26% -40%; background: var(--hijau);
+  clip-path: polygon(0 66%, 86% 0, 100% 34%, 93% 74%, 96% 79%, 6% 100%, 0 96%);
+}
+.tentang__judul { display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; font-size: clamp(40px, 6.8vw, 116px); line-height: .9; letter-spacing: -.004em; }
+.tentang__pita { display: block; background: var(--paper); padding: .05em .12em .02em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.tentang__pita + .tentang__pita { margin-top: .04em; }
+.tentang__pita:nth-child(3) { margin-left: -.08em; }
+.tentang__kanan { display: flex; flex-direction: column; gap: 14px; }
+.tentang__panel { background: var(--panel); padding: clamp(20px, 2.4vw, 32px); }
+.tentang__panel.prose p { font-size: 18px; max-width: 36em; }
+.tentang__panel.prose .lede { font-size: clamp(21px, 1.7vw, 25px); }
+.tentang__panel--bawah { display: flex; flex-direction: column; gap: 24px; }
+.tentang__panel--bawah .btn { align-self: flex-start; }
+@media (max-width: 900px) {
+  .tentang__grid { grid-template-columns: 1fr; }
+  .tentang__bidang { inset: -18% -12% -22% -30%; }
+  .tentang__judul { font-size: 13vw; }
+}
+
 /* Galeri foto: pita geser ke samping */
 .galeri { margin: 40px calc(-1 * var(--gutter)) 0; display: flex; flex-direction: column; gap: 20px; }
 .galeri__pita {

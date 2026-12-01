@@ -16,7 +16,7 @@ export default async function Beranda() {
   const [jadwal, arsip] = await Promise.all([ambilJadwal(), ambilArsipWarga()]);
   const s = situs;
   const pita = [s.pitaBerjalan, s.labelGerakan];
-  const [p1, p2, ...sisa] = s.tentang.paragraf;
+  const [p1, p2, p3, ...sisa] = s.tentang.paragraf;
 
   return (
     <>
@@ -40,22 +40,36 @@ export default async function Beranda() {
           </div>
         </div>
 
-        <section id="tentang" className="section">
-          <div className="wrap row">
-            <p className="row__label label">Tentang film</p>
-            <div className="row__body" data-reveal>
-              <h2 className="display h2">{s.tentang.judul}</h2>
-              <div className="prose">
+        <section id="tentang" className="section tentang">
+          <div className="wrap tentang__grid">
+            <div className="tentang__kiri" data-reveal>
+              <p className="label">Tentang film</p>
+              <div className="tentang__judulwrap">
+                <div className="tentang__bidang" aria-hidden="true" />
+                <h2 className="display tentang__judul" aria-label={s.tentang.judul}>
+                  {s.tentang.judulBaris.map((b) => (
+                    <span key={b} className="tentang__pita" aria-hidden="true">{b}</span>
+                  ))}
+                </h2>
+              </div>
+            </div>
+            <div className="tentang__kanan" data-reveal>
+              <div className="tentang__panel prose">
                 <p className="lede">{p1}</p>
                 <p>{p2}</p>
+                {p3 && <p>{p3}</p>}
               </div>
-              <details className="more">
-                <summary className="btn">Baca selengkapnya <Ikon nama="arrow-down" ukuran={16} /></summary>
-                <div className="prose">{sisa.map((p, i) => <p key={i}>{p}</p>)}</div>
-              </details>
-              <div className="benang">
-                <p className="label">Tiga benang cerita</p>
-                <ul>{s.tentang.benang.map((b) => <li key={b}>{b}</li>)}</ul>
+              <div className="tentang__panel tentang__panel--bawah">
+                {sisa.length > 0 && (
+                  <details className="more">
+                    <summary className="btn">Baca selengkapnya <Ikon nama="arrow-down" ukuran={16} /></summary>
+                    <div className="prose">{sisa.map((p, i) => <p key={i}>{p}</p>)}</div>
+                  </details>
+                )}
+                <div className="benang">
+                  <p className="label">Tiga benang cerita</p>
+                  <ul>{s.tentang.benang.map((b) => <li key={b}>{b}</li>)}</ul>
+                </div>
               </div>
             </div>
           </div>
