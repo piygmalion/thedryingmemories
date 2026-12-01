@@ -5,7 +5,7 @@ import { TutupPernyataan } from "@/components/TutupPernyataan";
 import { KirimVideo } from "@/components/KirimVideo";
 import { Ikon } from "@/components/Ikon";
 import { Reveal } from "@/components/Reveal";
-import { SalinSurel } from "@/components/SalinSurel";
+import { Kaki } from "@/components/Kaki";
 import { ambilArsipWarga, ambilJadwal, situs, tanggalPanjang } from "@/lib/content";
 import { supabaseAktif } from "@/lib/supabase";
 
@@ -262,43 +262,7 @@ export default async function Beranda() {
         )}
       </main>
 
-      <footer id="kontak" className="kaki on-dark">
-        <span className="kaki__hantu display" aria-hidden="true">Ingatan</span>
-        <div className="wrap kaki__in">
-          <div className="kaki__atas">
-            {s.pressKit ? (
-              <a className="kaki__unduh" href={s.pressKit} target="_blank" rel="noopener">
-                <Ikon nama="download" ukuran={18} /> Unduh press kit, foto, dan poster
-              </a>
-            ) : <span />}
-            <ul className="kaki__daftar">
-              <li><a href={s.instagram} target="_blank" rel="noopener">Instagram film</a></li>
-              <li><a href={s.inisiator.instagram} target="_blank" rel="noopener">Instagram {s.inisiator.nama}</a></li>
-            </ul>
-            <ul className="kaki__daftar kaki__daftar--kanan">
-              <li><a href="#teaser">Teaser</a></li>
-              <li><a href="#tentang">Tentang</a></li>
-              <li><a href="#tim">Tim</a></li>
-              <li><a href="#pendukung">Pendukung</a></li>
-              <li><a href="#bergerak">Ikut bergerak</a></li>
-              <li><a href="#tonton">Tonton</a></li>
-            </ul>
-          </div>
-          <div className="kaki__tengah">
-            <p className="kaki__ajak">Tulis kepada kami</p>
-            <a className="display kaki__surel" href={`mailto:${s.email}`}>
-              <span>{s.email.split("@")[0]}</span><span>@{s.email.split("@")[1]}</span>
-            </a>
-            <SalinSurel surel={s.email} />
-          </div>
-          <div className="kaki__bawah">
-            <span>© 2026 {s.judul}. {s.labelGerakan}.</span>
-            <a className="kaki__hs" href={s.inisiator.instagram} target="_blank" rel="noopener">
-              Sebuah inisiatif <span className="logo-mask kaki__hs-logo" style={{ "--logo": "url(/assets/mitra/humansight.png)", aspectRatio: "1000 / 107" } as React.CSSProperties} role="img" aria-label={s.inisiator.nama} />
-            </a>
-          </div>
-        </div>
-      </footer>
+      <Kaki />
     </>
   );
 }

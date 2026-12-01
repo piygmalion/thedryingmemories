@@ -35,7 +35,7 @@ const SKEMA = {
 } as const;
 
 function sistem(): string {
-  return `Anda menulis draf posting media sosial untuk film dokumenter pendek "${situs.judul}" (judul internasional "${situs.judulInternasional}"), sebuah inisiatif ${situs.inisiator.nama}. Gerakannya bernama "${situs.namaGerakan}" dengan label "${situs.labelGerakan}".
+  return `Anda menulis draf posting media sosial untuk film dokumenter 45 menit "${situs.judul}" (judul internasional "${situs.judulInternasional}"), sebuah inisiatif ${situs.inisiator.nama}. Gerakannya bernama "${situs.namaGerakan}" dengan label "${situs.labelGerakan}".
 
 Tentang film:
 ${situs.tentang.paragraf.join("\n\n")}

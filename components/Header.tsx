@@ -3,19 +3,20 @@ import { useEffect, useRef, useState } from "react";
 import { Ikon } from "./Ikon";
 
 const TAUTAN = [
-  ["#teaser", "Teaser"],
-  ["#tentang", "Tentang"],
-  ["#tim", "Tim"],
-  ["#pendukung", "Pendukung"],
-  ["#bergerak", "Ikut bergerak"],
-  ["#tonton", "Tonton"],
+  ["/#teaser", "Teaser"],
+  ["/#tentang", "Tentang"],
+  ["/#tim", "Tim"],
+  ["/#pendukung", "Pendukung"],
+  ["/#bergerak", "Ikut bergerak"],
+  ["/#tonton", "Tonton"],
+  ["/press-kit", "Press kit"],
   ["#kontak", "Kontak"],
 ] as const;
 
 /** Navigasi melayang: simbol di kiri atas, daftar tautan bertumpuk di kanan atas.
  *  Di layar sempit daftar itu menjadi tombol "Menu" yang membuka panel layar penuh.
  *  mix-blend-mode membuatnya tetap terbaca di atas kertas terang maupun video gelap. */
-export function Header() {
+export function Header({ aktif }: { aktif?: string } = {}) {
   const [buka, setBuka] = useState(false);
   const tombol = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -61,12 +62,12 @@ export function Header() {
   return (
     <>
       <header className={`header${gaya ? ` header--${gaya}` : ""}`} onFocus={() => setGaya((g) => (g === "sembunyi" ? "latar" : g))}>
-        <a href="#top" className="header__logo" aria-label="Ketika Ingatan Mengering, ke atas">
+        <a href="/#top" className="header__logo" aria-label="Ketika Ingatan Mengering, ke beranda">
           <img src="/assets/brand/ikon-paper.svg" alt="" width={40} height={40} />
         </a>
         <nav className="nav" aria-label="Navigasi utama">
           {TAUTAN.map(([href, label]) => (
-            <a key={href} href={href}>{label}</a>
+            <a key={href} href={href} aria-current={aktif === href ? "page" : undefined}>{label}</a>
           ))}
         </nav>
         <button
