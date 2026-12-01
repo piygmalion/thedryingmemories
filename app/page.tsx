@@ -187,12 +187,17 @@ export default async function Beranda() {
           </div>
         </section>
 
-        <section id="bergerak" className="section bergerak">
-          <div className="wrap tumpuk">
-            <p className="label">Ikut bergerak</p>
-            <h2 className="display cta__title" data-reveal>{s.ikutBergerak.judul}</h2>
-            <div className="prose"><p className="lede">{s.ikutBergerak.ajakan}</p></div>
-            <KirimVideo aktif={supabaseAktif()} email={s.email} batasMB={s.ikutBergerak.batasUkuranMB} batasDetik={s.ikutBergerak.batasDurasiDetik} />
+        <section id="bergerak" className="section bergerak on-dark">
+          <div className="bergerak__tanah" aria-hidden="true" />
+          <div className="wrap bergerak__in">
+            <div className="bergerak__kepala tumpuk">
+              <p className="label">Ikut bergerak</p>
+              <h2 className="display cta__title" data-reveal>{s.ikutBergerak.judul}</h2>
+              <p className="bergerak__ajakan">{s.ikutBergerak.ajakan}</p>
+            </div>
+            <div className="bergerak__isian">
+              <KirimVideo aktif={supabaseAktif()} email={s.email} batasMB={s.ikutBergerak.batasUkuranMB} batasDetik={s.ikutBergerak.batasDurasiDetik} />
+            </div>
             {arsip.length > 0 && (
               <div className="archive">
                 <h3 className="display h3">Arsip warga</h3>
