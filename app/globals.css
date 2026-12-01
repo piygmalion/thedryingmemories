@@ -108,12 +108,15 @@ html.lenis { scroll-behavior: auto; }
 .hx__line { display: flex; align-items: center; white-space: nowrap; width: max-content; }
 .hx__line--2 { font-size: 15vw; }
 .hx__title[data-baris="3"] .hx__row { display: flex; flex-direction: column; align-items: flex-start; width: auto; }
-.hx__oval {
-  position: relative; display: inline-flex; align-items: center; justify-content: center;
-  width: 1.5em; height: .76em; margin: 0 .07em; border-radius: 50%;
-  background: var(--charcoal) var(--poster, none) center / cover; box-shadow: inset 0 0 0 1px rgba(31,29,26,.25);
+.hx__w--b { margin-left: .22em; }
+.hx__title[data-baris="3"] .hx__w--b { margin-left: 0; }
+.hx__i { position: relative; display: inline-block; }
+/* Batang I dipotong dari atas; ruang yang tersisa diisi simbol tetes air sebagai titik. */
+.hx__stem { display: inline-block; clip-path: inset(var(--potong, .38em) 0 0 0); }
+.hx__tittle {
+  position: absolute; left: 50%; top: var(--atas, -.01em); width: .32em; height: .32em;
+  transform: translateX(-50%); display: block; max-width: none;
 }
-.hx__gulir { position: relative; z-index: 3; color: var(--paper); text-shadow: 0 1px 8px rgba(0,0,0,.7); font-size: 12px; letter-spacing: .14em; line-height: 1; }
 .hx__credits {
   position: relative; margin: 0 auto; width: 100%; max-width: var(--max);
   display: flex; flex-wrap: wrap; gap: 14px clamp(24px, 3vw, 48px);
@@ -139,7 +142,6 @@ html.lenis { scroll-behavior: auto; }
 .hx__tagline { font-size: clamp(32px, 5vw, 76px); line-height: .95; max-width: 14ch; }
 .hx__end .btn--solid { background: var(--paper); color: var(--ink); border-color: var(--paper); display: inline-flex; gap: 10px; align-items: center; }
 .hx--hidup .hx__title { z-index: 3; }
-.hx--hidup .hx__oval { background: none; box-shadow: none; }
 html[data-gelap] .header { mix-blend-mode: normal; }
 
 /* Pemutar layar penuh */

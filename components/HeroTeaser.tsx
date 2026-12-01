@@ -66,16 +66,16 @@ export function HeroTeaser({ pengantar, tagline, kredit, teaser }: {
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       const el = root.current!;
       const stage = el.querySelector<HTMLElement>(".hx__stage")!;
-      const oval = el.querySelector<HTMLElement>(".hx__oval")!;
+      const oval = el.querySelector<HTMLElement>(".hx__tittle")!;
 
       // Posisi oval relatif ke panggung, tanpa terpengaruh transformasi animasi.
       const klipOval = () => {
         let x = 0, y = 0;
         let n: HTMLElement | null = oval;
         while (n && n !== stage) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent as HTMLElement | null; }
-        const w = oval.offsetWidth, h = oval.offsetHeight;
-        const r = stage.clientWidth - x - w, b = stage.clientHeight - y - h;
-        return `inset(${y}px ${r}px ${b}px ${x}px round ${w / 2}px / ${h / 2}px)`;
+        // Mulai dari satu titik di tengah tetes air, lalu membesar ke layar penuh.
+        const cx = x /* left:50% + translateX(-50%) */, cy = y + oval.offsetHeight * 0.6;
+        return `inset(${cy}px ${stage.clientWidth - cx}px ${stage.clientHeight - cy}px ${cx}px round 480px / 480px)`;
       };
 
       const lenis = new Lenis({ anchors: true, autoRaf: false });
@@ -89,7 +89,7 @@ export function HeroTeaser({ pengantar, tagline, kredit, teaser }: {
           defaults: { ease: "none" },
           scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.6, invalidateOnRefresh: true },
         });
-        tl.to(".hx__gulir", { autoAlpha: 0, duration: 0.06 }, 0)
+        tl.to(".hx__tittle", { autoAlpha: 0, duration: 0.08 }, 0.02)
           .fromTo(".hx__media", { clipPath: klipOval }, { clipPath: "inset(0px 0px 0px 0px round 0px / 0px)", duration: 0.6, ease: "power2.inOut" }, 0)
           .to(".hx__w--a", { x: () => -window.innerWidth * 0.5, autoAlpha: 0, duration: 0.45 }, 0.04)
           .to(".hx__w--b", { x: () => window.innerWidth * 0.5, autoAlpha: 0, duration: 0.45 }, 0.04)
@@ -125,13 +125,15 @@ export function HeroTeaser({ pengantar, tagline, kredit, teaser }: {
 
         <h1 className="hx__title" aria-label="Ketika Ingatan Mengering">
           <span className="hx__row" aria-hidden="true">
-            <span className="hx__line hx__w hx__w--a">
-              Ketika
-              <span className="hx__oval" style={{ ["--poster" as string]: teaser.poster ? `url(${teaser.poster})` : "none" }}>
-                <span className="hx__gulir mono">Gulir</span>
+            <span className="hx__line hx__w hx__w--a">Ketika</span>
+            <span className="hx__line hx__w hx__w--b">
+              {/* Huruf I dengan simbol tetes air film sebagai titiknya. */}
+              <span className="hx__i">
+                <span className="hx__stem">I</span>
+                <img className="hx__tittle" src="/assets/brand/mark-ink.svg" alt="" width={64} height={64} />
               </span>
+              ngatan
             </span>
-            <span className="hx__line hx__w hx__w--b">Ingatan</span>
           </span>
           <span className="hx__line hx__line--2" aria-hidden="true">Mengering</span>
         </h1>
