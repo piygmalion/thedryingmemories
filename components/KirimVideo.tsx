@@ -7,14 +7,28 @@ type Keadaan =
   | { tahap: "selesai" }
   | { tahap: "galat"; pesan: string };
 
-export function KirimVideo({ aktif, email, batasMB }: { aktif: boolean; email: string; batasMB: number }) {
+/** Durasi video dalam detik, dibaca dari metadata di browser (null jika tidak terbaca). */
+function bacaDurasi(file: File): Promise<number | null> {
+  return new Promise((ok) => {
+    const url = URL.createObjectURL(file);
+    const v = document.createElement("video");
+    v.preload = "metadata";
+    const selesai = (d: number | null) => { URL.revokeObjectURL(url); ok(d); };
+    v.onloadedmetadata = () => selesai(Number.isFinite(v.duration) ? v.duration : null);
+    v.onerror = () => selesai(null);
+    setTimeout(() => selesai(null), 8000);
+    v.src = url;
+  });
+}
+
+export function KirimVideo({ aktif, email, batasMB, batasDetik }: { aktif: boolean; email: string; batasMB: number; batasDetik: number }) {
   const [k, setK] = useState<Keadaan>({ tahap: "isi" });
 
   if (!aktif) {
     return (
       <p className="empty">
         Formulir unggah sedang disiapkan. Sementara itu, kirim video dan ceritamu ke{" "}
-        <a href={`mailto:${email}?subject=Arsip%20warga`}>{email}</a>. Sertakan nama, lokasi, dan izin dari orang di dalam video.
+        <a href={`mailto:${email}?subject=Arsip%20warga`}>{email}</a>. Sertakan nama, lokasi, dan izin dari orang di dalam video. Durasi maksimal {Math.round(batasDetik / 60)} menit.
       </p>
     );
   }
@@ -33,6 +47,9 @@ export function KirimVideo({ aktif, email, batasMB }: { aktif: boolean; email: s
     const file = form.get("video") as File | null;
     if (!file || file.size === 0) return setK({ tahap: "galat", pesan: "Pilih video dulu." });
     if (file.size > batasMB * 1024 * 1024) return setK({ tahap: "galat", pesan: `Ukuran video maksimal ${batasMB} MB.` });
+    const durasi = await bacaDurasi(file);
+    if (durasi !== null && durasi > batasDetik + 1)
+      return setK({ tahap: "galat", pesan: `Durasi video maksimal ${Math.round(batasDetik / 60)} menit. Videomu ${Math.floor(durasi / 60)}:${String(Math.round(durasi % 60)).padStart(2, "0")}.` });
     setK({ tahap: "kirim", persen: 0 });
     try {
       const res = await fetch("/api/kiriman", {
@@ -50,6 +67,7 @@ export function KirimVideo({ aktif, email, batasMB }: { aktif: boolean; email: s
           namaFile: file.name,
           tipe: file.type,
           ukuran: file.size,
+          durasi,
         }),
       });
       const json = (await res.json()) as { uploadUrl?: string; error?: string };
@@ -93,7 +111,7 @@ export function KirimVideo({ aktif, email, batasMB }: { aktif: boolean; email: s
         <textarea name="cerita" maxLength={2000} placeholder="Apa yang belum pulih sejak banjir?" />
       </label>
       <label className="field full">
-        <span className="mono">Video (maks. {batasMB} MB, sebaiknya vertikal, di bawah 3 menit)</span>
+        <span className="mono">Video (maks. {Math.round(batasDetik / 60)} menit, {batasMB} MB, sebaiknya vertikal)</span>
         <input name="video" type="file" accept="video/*" required />
       </label>
       {/* Jebakan bot: dibiarkan kosong oleh manusia */}

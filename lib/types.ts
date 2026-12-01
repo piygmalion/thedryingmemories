@@ -29,6 +29,7 @@ export type Kiriman = {
   video_path: string | null;
   persetujuan: boolean;
   tampil_nama: boolean;
+  durasi_detik: number | null;
   status: "menunggu" | "disetujui" | "ditolak";
 };
 

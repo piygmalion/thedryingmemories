@@ -131,7 +131,7 @@ export default async function Beranda() {
             <p className="mono" style={{ margin: 0 }}>{"{ Ikut bergerak }"}</p>
             <h2 className="display cta__title">{s.ikutBergerak.judul}</h2>
             <p style={{ margin: 0, maxWidth: 720, fontSize: 19 }}>{s.ikutBergerak.ajakan}</p>
-            <KirimVideo aktif={supabaseAktif()} email={s.email} batasMB={s.ikutBergerak.batasUkuranMB} />
+            <KirimVideo aktif={supabaseAktif()} email={s.email} batasMB={s.ikutBergerak.batasUkuranMB} batasDetik={s.ikutBergerak.batasDurasiDetik} />
             {arsip.length > 0 && (
               <div style={{ display: "flex", flexDirection: "column", gap: 24, marginTop: 32 }}>
                 <h3 className="display h2" style={{ fontSize: "clamp(28px,3vw,44px)" }}>Arsip warga</h3>

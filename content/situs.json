@@ -49,8 +49,9 @@
   ],
   "ikutBergerak": {
     "judul": "Ingatan hanya bertahan jika dirawat bersama.",
-    "ajakan": "Kirim video pendek tentang mereka di sekitarmu yang belum pulih dari banjir. Setiap kiriman kami baca dulu sebelum tampil di arsip warga.",
-    "batasUkuranMB": 200
+    "ajakan": "Kirim video pendek (maksimal 3 menit) tentang mereka di sekitarmu yang belum pulih dari banjir. Setiap kiriman kami baca dulu sebelum tampil di arsip warga.",
+    "batasUkuranMB": 200,
+    "batasDurasiDetik": 180
   },
   "penutup": "Air akan surut lagi. Kita yang memutuskan apakah ingatan ikut kering.",
   "mitra": [],

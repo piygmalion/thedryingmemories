@@ -55,6 +55,7 @@ create table if not exists public.kiriman (
   video_path text,
   persetujuan boolean not null default false,
   tampil_nama boolean not null default false,
+  durasi_detik integer check (durasi_detik is null or durasi_detik <= 181),
   status text not null default 'menunggu' check (status in ('menunggu','disetujui','ditolak')),
   catatan_kurator text
 );

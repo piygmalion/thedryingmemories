@@ -34,6 +34,10 @@ export async function POST(req: Request) {
   if (!Number.isFinite(ukuran) || ukuran <= 0 || ukuran > situs.ikutBergerak.batasUkuranMB * 1024 * 1024)
     return NextResponse.json({ error: `Ukuran video maksimal ${situs.ikutBergerak.batasUkuranMB} MB.` }, { status: 400 });
 
+  const durasi = b.durasi == null ? null : Number(b.durasi);
+  if (durasi !== null && (!Number.isFinite(durasi) || durasi > situs.ikutBergerak.batasDurasiDetik + 1))
+    return NextResponse.json({ error: `Durasi video maksimal ${situs.ikutBergerak.batasDurasiDetik / 60} menit.` }, { status: 400 });
+
   const ext = (typeof b.namaFile === "string" && b.namaFile.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "")) || "mp4";
   const path = `${new Date().toISOString().slice(0, 10)}/${randomUUID()}.${ext.slice(0, 5)}`;
   const sb = supabaseAdmin();
@@ -50,6 +54,7 @@ export async function POST(req: Request) {
     video_path: path,
     persetujuan: true,
     tampil_nama: b.tampil_nama === true,
+    durasi_detik: durasi === null ? null : Math.round(durasi),
   });
   if (eIns) return NextResponse.json({ error: "Gagal menyimpan kiriman." }, { status: 500 });
 

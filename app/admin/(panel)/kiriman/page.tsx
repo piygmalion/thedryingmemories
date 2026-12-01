@@ -27,7 +27,7 @@ export default async function KirimanHalaman({ searchParams }: { searchParams: C
           const v = k.video_path ? url.get(k.video_path) : undefined;
           return (
             <article key={k.id} className={`card card--${k.status}`}>
-              <p className="mono" style={{ margin: 0 }}><span className="badge">{k.status}</span> {fmtWaktu(k.created_at)}</p>
+              <p className="mono" style={{ margin: 0 }}><span className="badge">{k.status}</span> {fmtWaktu(k.created_at)}{k.durasi_detik != null ? ` · ${Math.floor(k.durasi_detik / 60)}:${String(k.durasi_detik % 60).padStart(2, "0")}` : ""}</p>
               {v ? <video src={v} controls preload="metadata" style={{ width: "100%", maxHeight: 420, background: "#000" }} /> : <p className="muted">Video belum terunggah.</p>}
               <p style={{ margin: 0 }}><b>{k.nama}</b> {k.tampil_nama ? "(nama boleh tampil)" : "(tampil sebagai “Warga”)"} · {k.kontak}</p>
               <p style={{ margin: 0 }}>{[k.lokasi, k.tentang].filter(Boolean).join(" · ")}</p>
