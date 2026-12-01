@@ -1,24 +1,91 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { Ikon } from "./Ikon";
+
 const TAUTAN = [
   ["#teaser", "Teaser"],
   ["#tentang", "Tentang"],
   ["#tim", "Tim"],
+  ["#bergerak", "Ikut bergerak"],
   ["#tonton", "Tonton"],
   ["#kontak", "Kontak"],
 ] as const;
 
 /** Navigasi melayang: simbol di kiri atas, daftar tautan bertumpuk di kanan atas.
+ *  Di layar sempit daftar itu menjadi tombol "Menu" yang membuka panel layar penuh.
  *  mix-blend-mode membuatnya tetap terbaca di atas kertas terang maupun video gelap. */
 export function Header() {
+  const [buka, setBuka] = useState(false);
+  const tombol = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!buka) return;
+    document.documentElement.toggleAttribute("data-menu", true);
+    panel.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    const k = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setBuka(false); tombol.current?.focus(); }
+      // Jaga fokus tetap di dalam panel selama terbuka.
+      if (e.key === "Tab" && panel.current) {
+        const el = Array.from(panel.current.querySelectorAll<HTMLElement>("a, button"));
+        const [awal, akhir] = [el[0], el[el.length - 1]];
+        if (e.shiftKey && document.activeElement === awal) { e.preventDefault(); akhir.focus(); }
+        else if (!e.shiftKey && document.activeElement === akhir) { e.preventDefault(); awal.focus(); }
+      }
+    };
+    window.addEventListener("keydown", k);
+    return () => { window.removeEventListener("keydown", k); document.documentElement.removeAttribute("data-menu"); };
+  }, [buka]);
+
   return (
-    <header className="header">
-      <a href="#top" className="header__logo" aria-label="Ketika Ingatan Mengering, ke atas">
-        <img src="/assets/brand/mark-paper.svg" alt="" width={40} height={40} />
-      </a>
-      <nav className="nav" aria-label="Navigasi utama">
-        {TAUTAN.map(([href, label]) => (
-          <a key={href} href={href}>{label}</a>
-        ))}
-      </nav>
-    </header>
+    <>
+      <header className="header">
+        <a href="#top" className="header__logo" aria-label="Ketika Ingatan Mengering, ke atas">
+          <img src="/assets/brand/mark-paper.svg" alt="" width={40} height={40} />
+        </a>
+        <nav className="nav" aria-label="Navigasi utama">
+          {TAUTAN.map(([href, label]) => (
+            <a key={href} href={href}>{label}</a>
+          ))}
+        </nav>
+        <button
+          ref={tombol}
+          type="button"
+          className="header__menu mono"
+          aria-expanded={buka}
+          aria-controls="menu-ponsel"
+          onClick={() => setBuka(true)}
+        >
+          Menu <Ikon nama="menu" ukuran={20} />
+        </button>
+      </header>
+
+      <div
+        id="menu-ponsel"
+        ref={panel}
+        className={`menu${buka ? " menu--buka" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        hidden={!buka}
+      >
+        <button type="button" className="menu__tutup mono" onClick={() => { setBuka(false); tombol.current?.focus(); }}>
+          Tutup <Ikon nama="close" ukuran={20} />
+        </button>
+        <nav aria-label="Navigasi ponsel">
+          <ol className="menu__list">
+            {TAUTAN.map(([href, label], i) => (
+              <li key={href} style={{ "--i": i } as React.CSSProperties}>
+                <a href={href} onClick={() => setBuka(false)}>
+                  <span className="mono">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="display">{label}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <p className="menu__kaki mono">Arsip warga untuk merawat ingatan</p>
+      </div>
+    </>
   );
 }

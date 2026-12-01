@@ -30,8 +30,9 @@ export function HeroTeaser({ pengantar, tagline, kredit, teaser }: {
     const semua = Array.from(el.querySelectorAll<HTMLElement>(".hx__row, .hx__line"));
     const pas = () => {
       const lebar = judul.clientWidth;
-      // Ponsel: tiga baris (KETIKA + oval / INGATAN / MENGERING). Layar lebar: dua baris.
-      const sempit = window.matchMedia("(max-width: 700px)").matches;
+      // Ponsel dan tablet tegak: tiga baris (KETIKA + oval / INGATAN / MENGERING). Layar lebar: dua baris.
+      // Tablet tegak juga memakai tiga baris agar judul mengisi tinggi layar.
+      const sempit = window.matchMedia("(max-width: 700px), (max-width: 1024px) and (max-aspect-ratio: 4/5)").matches;
       judul.dataset.baris = sempit ? "3" : "2";
       const target = sempit
         ? semua.filter((b) => b.classList.contains("hx__line"))
