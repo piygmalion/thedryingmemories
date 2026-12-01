@@ -187,6 +187,12 @@
   ],
   "kru": [
     {
+      "peran": "Screenwriter and Director",
+      "nama": [
+        "Muhammad Hendri"
+      ]
+    },
+    {
       "peran": "Assistant Director",
       "nama": [
         "Muhyi Atsarissalaf"
@@ -278,40 +284,41 @@
   "pendukung": {
     "label": "Pendukung",
     "judul": [
-      "Pendukung",
-      "& mitra"
+      "Diinisiasi",
+      "dan didukung",
+      "oleh"
     ],
-    "catatan": "Logo mitra dapat diganti dengan berkas aslinya: isi kolom \"logo\" dengan path SVG/PNG.",
+    "catatan": "Logo ditampilkan satu warna lewat CSS mask. Isi kolom \"logo\" dengan PNG/SVG transparan.",
     "mitra": [
       {
         "nama": "Muhammad Hendri Films",
         "gaya": "display",
-        "logo": ""
+        "logo": "/assets/mitra/muhammad-hendri-films.png"
       },
       {
         "nama": "Aceh Menonton Films",
         "gaya": "serif",
-        "logo": ""
+        "logo": "/assets/mitra/aceh-menonton.png"
       },
       {
         "nama": "Laelangge Lab",
         "gaya": "mono",
-        "logo": ""
+        "logo": "/assets/mitra/laelangge-lab.png"
       },
       {
         "nama": "Cangkee",
         "gaya": "display",
-        "logo": ""
+        "logo": "/assets/mitra/cangkee.png"
       },
       {
         "nama": "Kundang Institute",
         "gaya": "serif",
-        "logo": ""
+        "logo": "/assets/mitra/kundang-institute.png"
       },
       {
         "nama": "Gerakan Surah Buku",
         "gaya": "display",
-        "logo": ""
+        "logo": "/assets/mitra/gerakan-surah-buku.png"
       },
       {
         "nama": "Scoring Lab Studio",
@@ -321,8 +328,38 @@
       {
         "nama": "Jomjul Travel Sabang",
         "gaya": "serif",
-        "logo": ""
+        "logo": "/assets/mitra/jom-jul-travel.png"
       }
     ]
-  }
+  },
+  "kutipanKundera": {
+    "teks": "Perjuangan melawan kuasa, adalah perjuangan ingat melawan lupa.",
+    "sumber": "Milan Kundera"
+  },
+  "pernyataanTim": [
+    {
+      "judul": "Pernyataan sutradara",
+      "nama": "Muhammad Hendri",
+      "teks": "Apa yang memungkinkan kita percaya bahwa sesuatu sudah selesai, ketika bagi sebagian orang ia belum pernah selesai sama sekali?",
+      "foto": {
+        "src": "/assets/foto/foto-06-1600.webp",
+        "kecil": "/assets/foto/foto-06-800.webp",
+        "lebar": 902,
+        "tinggi": 1318,
+        "keterangan": "Satu keluarga berjalan pulang di antara kayu yang dibawa banjir."
+      }
+    },
+    {
+      "judul": "Pernyataan produser",
+      "nama": "Hafid Akbar, Muhammad Chandra Rizqi, Muhammad Maulana",
+      "teks": "Angka harus dikembalikan menjadi manusia. Data tentang pengungsi, rumah rusak, sumur tertimbun, dan desa terdampak tidak boleh berhenti sebagai tabel.",
+      "foto": {
+        "src": "/assets/foto/foto-05-1600.webp",
+        "kecil": "/assets/foto/foto-05-800.webp",
+        "lebar": 1600,
+        "tinggi": 890,
+        "keterangan": "Relawan mengantar tangki air bersih dengan perahu karet."
+      }
+    }
+  ]
 }

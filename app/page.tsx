@@ -1,7 +1,6 @@
 import { Header } from "@/components/Header";
 import { HeroTeaser } from "@/components/HeroTeaser";
 import { Preloader } from "@/components/Preloader";
-import { Galeri } from "@/components/Galeri";
 import { KirimVideo } from "@/components/KirimVideo";
 import { Ikon } from "@/components/Ikon";
 import { GarisAir } from "@/components/GarisAir";
@@ -75,50 +74,27 @@ export default async function Beranda() {
           </div>
         </section>
 
-        <section id="galeri" className="section" style={{ paddingTop: 0 }}>
-          <div className="wrap row">
-            <p className="row__label label">{s.galeri.label}</p>
-            <div className="row__body" data-reveal>
-              <h2 className="display h2">{s.galeri.judul}</h2>
-            </div>
-          </div>
-          <Galeri foto={s.galeri.foto} />
-        </section>
-
-        <section id="pernyataan" className="section dark on-dark punya-garis">
-          <div className="dark__tex" aria-hidden="true" />
-          <GarisAir atas="var(--paper)" tanggal="26 November 2025" />
-          <div className="dark__in wrap">
-            <h2 className="display dark__title" data-reveal>
-              <span>Arsip warga<br />untuk merawat<br />ingatan</span>
-              <img className="dark__stamp" src="/assets/logo/stempel-arsip-warga-paper.svg" alt="" width={180} height={180} />
-            </h2>
-            <div className="quotes" data-reveal>
-              {s.pernyataan.kutipan.map((q) => (
-                <figure className="quote" key={q.sumber}>
-                  <blockquote>“{q.teks}”</blockquote>
-                  <figcaption className="label">{q.sumber}</figcaption>
-                </figure>
-              ))}
-            </div>
-            <div className="dark__close" data-reveal>
-              <p className="note">{s.pernyataan.pembuka}</p>
-              <p className="display closing">{s.pernyataan.penutup}</p>
-              <p className="note">{s.pernyataan.catatan}</p>
-            </div>
-            <div className="btn-row" data-reveal>
-              <a className="btn btn--solid" href="#bergerak">Ikut bergerak</a>
-              <a className="btn" href="#tonton">Lihat jadwal pemutaran</a>
-            </div>
-          </div>
+        <section id="pernyataan" className="pernyataan on-dark" aria-label="Pernyataan tim film">
+          {s.pernyataanTim.map((q, i) => (
+            <article className={`pernyataan__blok${i % 2 ? " pernyataan__blok--balik" : ""}`} key={q.judul}>
+              <div className="pernyataan__teks">
+                <h2 className="display pernyataan__judul">{q.judul}</h2>
+                <blockquote className="pernyataan__kutip"><p>“{q.teks}”</p></blockquote>
+                <p className="pernyataan__nama">{q.nama}</p>
+              </div>
+              <figure className="pernyataan__foto">
+                <img src={q.foto.src} srcSet={`${q.foto.kecil} 800w, ${q.foto.src} 1600w`} sizes="(max-width: 900px) 100vw, 50vw" alt={q.foto.keterangan} loading="lazy" width={q.foto.lebar} height={q.foto.tinggi} />
+              </figure>
+            </article>
+          ))}
         </section>
 
         <section id="tim" className="section tim">
           <div className="wrap">
-            <p className="label tim__label">Tim produksi</p>
+            <p className="label tim__label">Tim film</p>
             <div className="tim__kepala">
               <span className="tim__bidang" aria-hidden="true" />
-              <h2 className="display tim__judul">Tim kreatif</h2>
+              <h2 className="display tim__judul">Co-creation</h2>
             </div>
             <p className="tim__pengantar">{s.proses}</p>
 
@@ -139,16 +115,15 @@ export default async function Beranda() {
             </ul>
 
             <div className="kru">
-              <h3 className="kru__judul mono">Kru lengkap · Ketika Ingatan Mengering</h3>
+              <h3 className="display kru__judul">Tim produksi</h3>
               <dl className="kru__daftar">
                 {s.kru.map((k) => (
                   <div className="kru__grup" key={k.peran}>
-                    <dt className="mono">{k.peran}</dt>
+                    <dt><span>{k.peran}</span></dt>
                     <dd><ul>{k.nama.map((n) => <li key={n}>{n}</li>)}</ul></dd>
                   </div>
                 ))}
               </dl>
-              <p className="kru__inisiator mono">Sebuah inisiatif {s.inisiator.nama}</p>
             </div>
           </div>
         </section>
@@ -162,8 +137,8 @@ export default async function Beranda() {
               </h2>
             </div>
             <a className="pendukung__inisiator" href={s.inisiator.instagram} target="_blank" rel="noopener">
-              <span className="mono">Inisiator</span>
-              <img src="/assets/humansight/humansight-logo-ink.svg" alt={s.inisiator.nama} />
+              <span className="pendukung__peran">Inisiator</span>
+              <span className="logo-mask pendukung__hs" style={{ "--logo": "url(/assets/mitra/humansight.png)" } as React.CSSProperties} role="img" aria-label={s.inisiator.nama} />
             </a>
           </div>
           <ul className="sr-only">{s.pendukung.mitra.map((m) => <li key={m.nama}>{m.nama}</li>)}</ul>
@@ -176,7 +151,7 @@ export default async function Beranda() {
                     <ul key={k}>
                       {baris.map((m) => (
                         <li className="pendukung__kartu" key={m.nama}>
-                          {m.logo ? <img src={m.logo} alt="" /> : <span className={`merek merek--${m.gaya}`}>{m.nama}</span>}
+                          {m.logo ? <span className="logo-mask pendukung__logo" style={{ "--logo": `url(${m.logo})` } as React.CSSProperties} /> : <span className={`merek merek--${m.gaya}`}>{m.nama}</span>}
                         </li>
                       ))}
                     </ul>
@@ -184,6 +159,26 @@ export default async function Beranda() {
                 </div>
               );
             })}
+          </div>
+        </section>
+
+        <section id="ingatan" className="section ingatan" aria-labelledby="ingatan-kutip">
+          <div className="wrap ingatan__grid">
+            <figure className="ingatan__kiri">
+              <span className="ingatan__bidang" aria-hidden="true" />
+              <blockquote id="ingatan-kutip" className="display ingatan__kutip">{s.kutipanKundera.teks}</blockquote>
+              <figcaption className="ingatan__sumber">{s.kutipanKundera.sumber}</figcaption>
+            </figure>
+            <div className="ingatan__kanan on-dark">
+              <div className="dark__tex" aria-hidden="true" />
+              <p className="ingatan__pembuka">{s.pernyataan.pembuka}</p>
+              <p className="display ingatan__penutup">{s.pernyataan.penutup}</p>
+              <p className="ingatan__catatan">{s.pernyataan.catatan}</p>
+              <div className="btn-row">
+                <a className="btn btn--solid" href="#bergerak">Ikut bergerak</a>
+                <a className="btn" href="#tonton">Lihat jadwal pemutaran</a>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -257,32 +252,39 @@ export default async function Beranda() {
         )}
       </main>
 
-      <footer id="kontak" className="footer punya-garis">
-        <GarisAir atas="var(--paper)" tanggal="November 2026, air datang lagi" fase={2.6} />
-        <div className="wrap">
-          <p className="display footer__line" data-reveal>{s.penutup}</p>
-          <div className="footer__grid">
-            <div>
-              <h3 className="label">Kontak</h3>
-              <ul><li><a className="footer__mail" href={`mailto:${s.email}`}>{s.email}</a></li></ul>
-            </div>
-            <div>
-              <h3 className="label">Ikuti</h3>
-              <ul>
-                <li><a href={s.instagram} target="_blank" rel="noopener">Instagram @filmketikaingatanmengering</a></li>
-                {s.pressKit && <li><a href={s.pressKit} target="_blank" rel="noopener">Press kit</a></li>}
-              </ul>
-            </div>
-            <div className="footer__hs">
-              <h3 className="label">Sebuah inisiatif</h3>
-              <a href={s.inisiator.instagram} target="_blank" rel="noopener" aria-label="HUMANSIGHT di Instagram">
-                <img src="/assets/humansight/humansight-logo-paper.svg" alt="HUMANSIGHT" />
+      <footer id="kontak" className="kaki on-dark">
+        <span className="kaki__hantu display" aria-hidden="true">Ingatan</span>
+        <div className="wrap kaki__in">
+          <div className="kaki__atas">
+            {s.pressKit ? (
+              <a className="kaki__unduh" href={s.pressKit} target="_blank" rel="noopener">
+                <Ikon nama="download" ukuran={18} /> Unduh press kit, foto, dan poster
               </a>
-            </div>
+            ) : <span />}
+            <ul className="kaki__daftar">
+              <li><a href={s.instagram} target="_blank" rel="noopener">Instagram film</a></li>
+              <li><a href={s.inisiator.instagram} target="_blank" rel="noopener">Instagram {s.inisiator.nama}</a></li>
+            </ul>
+            <ul className="kaki__daftar kaki__daftar--kanan">
+              <li><a href="#teaser">Teaser</a></li>
+              <li><a href="#tentang">Tentang</a></li>
+              <li><a href="#tim">Tim</a></li>
+              <li><a href="#pendukung">Pendukung</a></li>
+              <li><a href="#bergerak">Ikut bergerak</a></li>
+              <li><a href="#tonton">Tonton</a></li>
+            </ul>
           </div>
-          <div className="footer__bottom">
-            <span>© 2026 {s.judul}, {s.namaGerakan}</span>
-            <span>{s.labelGerakan}</span>
+          <div className="kaki__tengah">
+            <p className="kaki__ajak">Tulis kepada kami</p>
+            <a className="display kaki__surel" href={`mailto:${s.email}`}>
+              <span>{s.email.split("@")[0]}@</span><span>{s.email.split("@")[1]}</span>
+            </a>
+          </div>
+          <div className="kaki__bawah">
+            <span>© 2026 {s.judul}. {s.labelGerakan}.</span>
+            <a className="kaki__hs" href={s.inisiator.instagram} target="_blank" rel="noopener">
+              Sebuah inisiatif <span className="logo-mask kaki__hs-logo" style={{ "--logo": "url(/assets/mitra/humansight.png)", aspectRatio: "1000 / 107" } as React.CSSProperties} role="img" aria-label={s.inisiator.nama} />
+            </a>
           </div>
         </div>
       </footer>
