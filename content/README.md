@@ -11,3 +11,9 @@ Situs ini adalah arsip hidup. Konten bisa ditambah dengan dua cara:
      `{ "nama": "…", "lokasi": "…", "cerita": "…", "video": "https://…" }`
 
 Jika Supabase aktif, jadwal dan arsip warga dibaca dari database; `situs.json` tetap dipakai untuk teks halaman.
+
+## Teaser di beranda
+
+Beranda memutar teaser di jendela oval judul, lalu membesarkannya jadi layar penuh saat digulir (GSAP ScrollTrigger + Lenis).
+Isi `teaser.mp4` / `teaser.webm` di `situs.json` dengan file video yang di-host sendiri (misalnya `/video/teaser.mp4` di folder `public/`).
+Selama kosong, jendela memakai `teaser.poster` dan tombol putar membuka pratinjau Google Drive (`teaser.driveId`).

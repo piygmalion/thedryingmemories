@@ -1,5 +1,5 @@
 import { Header } from "@/components/Header";
-import { Teaser } from "@/components/Teaser";
+import { HeroTeaser } from "@/components/HeroTeaser";
 import { KirimVideo } from "@/components/KirimVideo";
 import { Ikon } from "@/components/Ikon";
 import { ambilArsipWarga, ambilJadwal, situs, tanggalPanjang } from "@/lib/content";
@@ -23,36 +23,18 @@ export default async function Beranda() {
       <Header />
 
       <main>
-        <section id="top" className="hero">
-          <div className="hero__cracks" aria-hidden="true" />
-          <div className="hero__in wrap">
-            <p className="mono" style={{ margin: 0, fontSize: 14 }}>
-              Sebuah inisiatif <a href={s.inisiator.instagram} target="_blank" rel="noopener">{s.inisiator.nama}</a> · {s.info}
-            </p>
-            <h1 className="hero__title">
-              <img src="/assets/logo/logo-judul-ink.svg" alt={`${s.judul} — ${s.judulInternasional}`} width={1200} height={567} fetchPriority="high" />
-            </h1>
-            <p className="hero__line">{s.tagline}</p>
-            <dl className="credits mono">
-              {s.tim.map((g) => (
-                <div key={g.peran}>
-                  <dt>{g.peran}</dt>
-                  {g.orang.map((o) => <dd key={o.nama}>{o.nama}</dd>)}
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
+        <HeroTeaser
+          pengantar={<>Sebuah inisiatif <a href={s.inisiator.instagram} target="_blank" rel="noopener">{s.inisiator.nama}</a> · {s.info}</>}
+          tagline={s.tagline}
+          kredit={s.tim.map((g) => ({ peran: g.peran, nama: g.orang.map((o) => o.nama) }))}
+          teaser={s.teaser}
+        />
 
         <div className="marquee mono" aria-hidden="true">
           <div className="marquee__track">
             {[...pita, ...pita, ...pita, ...pita].map((t, i) => <span key={i}>{t}</span>)}
           </div>
         </div>
-
-        <section id="teaser" className="section" style={{ paddingBottom: 0 }}>
-          <Teaser driveId={s.teaser.driveId} keterangan={s.teaser.keterangan} />
-        </section>
 
         <section id="tentang" className="section">
           <div className="wrap row">
