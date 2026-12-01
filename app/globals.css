@@ -113,7 +113,7 @@ html.lenis { scroll-behavior: auto; }
   width: 1.5em; height: .76em; margin: 0 .07em; border-radius: 50%;
   background: var(--charcoal) var(--poster, none) center / cover; box-shadow: inset 0 0 0 1px rgba(31,29,26,.25);
 }
-.hx__gulir { position: relative; z-index: 3; color: var(--paper); font-size: 12px; letter-spacing: .14em; line-height: 1; }
+.hx__gulir { position: relative; z-index: 3; color: var(--paper); text-shadow: 0 1px 8px rgba(0,0,0,.7); font-size: 12px; letter-spacing: .14em; line-height: 1; }
 .hx__credits {
   position: relative; margin: 0 auto; width: 100%; max-width: var(--max);
   display: flex; flex-wrap: wrap; gap: 14px clamp(24px, 3vw, 48px);
@@ -131,7 +131,7 @@ html.lenis { scroll-behavior: auto; }
 .hx--hidup .hx__anchor { position: absolute; top: 170svh; }
 .hx__media { position: absolute; inset: 0; z-index: 2; background: var(--charcoal); will-change: clip-path; clip-path: inset(50% 50% 50% 50%); }
 .hx__media video, .hx__media img { width: 100%; height: 100%; object-fit: cover; }
-.hx__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,19,17,.75), rgba(20,19,17,0) 55%); pointer-events: none; }
+.hx__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,19,17,.85), rgba(20,19,17,.35) 45%, rgba(20,19,17,0) 70%); pointer-events: none; }
 .hx__end {
   position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: clamp(28px, 6vh, 64px);
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; color: var(--paper); visibility: hidden;

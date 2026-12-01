@@ -12,9 +12,9 @@
   "teaser": {
     "driveId": "1UQWleAfiYj5qltlN6GRt2ChUbZanIIc2",
     "keterangan": "Teaser resmi · Trailer penuh menyusul",
-    "mp4": "",
-    "webm": "",
-    "poster": "/assets/textures/murky-water.webp"
+    "mp4": "/video/teaser.mp4",
+    "webm": "/video/teaser.webm",
+    "poster": "/video/poster.webp"
   },
   "pitaBerjalan": "Bencana tidak berakhir ketika ia berhenti diberitakan, tetapi ketika ia berhenti dipikirkan",
   "tentang": {
