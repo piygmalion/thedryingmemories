@@ -7,7 +7,7 @@ const spectral = Spectral({ weight: ["400", "500"], style: ["normal", "italic"],
 const plex = IBM_Plex_Mono({ weight: ["400", "500"], subsets: ["latin"], variable: "--font-plex", display: "swap" });
 
 const deskripsi =
-  "Dokumenter pendek tentang banjir ekologis Aceh–Sumatra, November 2025, dari ingatan tiga warga yang terlibat. Arsip warga untuk merawat ingatan.";
+  "Film dokumenter 45 menit tentang banjir ekologis Aceh–Sumatra, November 2025, dari ingatan tiga warga yang terlibat. Arsip warga untuk merawat ingatan.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://thedryingmemories.id"),
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     locale: "id_ID",
     siteName: "The Drying Memories",
     title: "Ketika Ingatan Mengering · The Drying Memory",
-    description: "Air surut. Ingatan jangan mengering. Perhatian jangan surut. Dokumenter pendek tentang banjir ekologis Aceh–Sumatra 2025.",
+    description: "Air surut. Ingatan jangan mengering. Perhatian jangan surut. Film dokumenter tentang banjir ekologis Aceh–Sumatra 2025.",
     images: [{ url: "/assets/og/og-dark.png", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image", images: ["/assets/og/og-dark.png"] },
