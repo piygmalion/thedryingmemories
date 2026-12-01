@@ -91,27 +91,27 @@ export function KirimVideo({ aktif, email, batasMB, batasDetik }: { aktif: boole
   return (
     <form className="form" onSubmit={kirim}>
       <label className="field">
-        <span className="mono">Namamu</span>
+        <span className="lbl">Namamu</span>
         <input name="nama" required maxLength={120} autoComplete="name" />
       </label>
       <label className="field">
-        <span className="mono">Email atau nomor WhatsApp</span>
+        <span className="lbl">Email atau nomor WhatsApp</span>
         <input name="kontak" required maxLength={160} />
       </label>
       <label className="field">
-        <span className="mono">Lokasi (desa / kecamatan / kabupaten)</span>
+        <span className="lbl">Lokasi (desa / kecamatan / kabupaten)</span>
         <input name="lokasi" maxLength={160} />
       </label>
       <label className="field">
-        <span className="mono">Tentang siapa video ini?</span>
+        <span className="lbl">Tentang siapa video ini?</span>
         <input name="tentang" maxLength={160} placeholder="mis. tetangga, keluarga, diri sendiri" />
       </label>
       <label className="field full">
-        <span className="mono">Ceritakan singkat</span>
+        <span className="lbl">Ceritakan singkat</span>
         <textarea name="cerita" maxLength={2000} placeholder="Apa yang belum pulih sejak banjir?" />
       </label>
       <label className="field full">
-        <span className="mono">Video (maks. {Math.round(batasDetik / 60)} menit, {batasMB} MB, sebaiknya vertikal)</span>
+        <span className="lbl">Video (maks. {Math.round(batasDetik / 60)} menit, {batasMB} MB, sebaiknya vertikal)</span>
         <input name="video" type="file" accept="video/*" required />
       </label>
       {/* Jebakan bot: dibiarkan kosong oleh manusia */}

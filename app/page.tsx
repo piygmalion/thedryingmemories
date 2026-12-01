@@ -3,6 +3,7 @@ import { HeroTeaser } from "@/components/HeroTeaser";
 import { Galeri } from "@/components/Galeri";
 import { KirimVideo } from "@/components/KirimVideo";
 import { Ikon } from "@/components/Ikon";
+import { GarisAir } from "@/components/GarisAir";
 import { Reveal } from "@/components/Reveal";
 import { ambilArsipWarga, ambilJadwal, situs, tanggalPanjang } from "@/lib/content";
 import { supabaseAktif } from "@/lib/supabase";
@@ -13,64 +14,68 @@ export const revalidate = 600;
 export default async function Beranda() {
   const [jadwal, arsip] = await Promise.all([ambilJadwal(), ambilArsipWarga()]);
   const s = situs;
-  const pita = [s.pitaBerjalan, `✕ ${s.labelGerakan}`];
+  const pita = [s.pitaBerjalan, s.labelGerakan];
   const [p1, p2, ...sisa] = s.tentang.paragraf;
 
   return (
     <>
       <div className="preloader" aria-hidden="true">
         <img src="/assets/logo/simbol-paper.svg" alt="" />
-        <p className="mono" style={{ margin: 0 }}>{s.labelGerakan}</p>
+        <p className="label" style={{ margin: 0 }}>{s.labelGerakan}</p>
       </div>
       <Header />
       <Reveal />
 
       <main>
         <HeroTeaser
-          pengantar={<>Sebuah inisiatif <a href={s.inisiator.instagram} target="_blank" rel="noopener">{s.inisiator.nama}</a> · {s.info}</>}
+          pengantar={<>Sebuah inisiatif <a href={s.inisiator.instagram} target="_blank" rel="noopener">{s.inisiator.nama}</a>. {s.info}.</>}
           tagline={s.tagline}
           kredit={s.tim.map((g) => ({ peran: g.peran, nama: g.orang.map((o) => o.nama) }))}
           teaser={s.teaser}
         />
 
-        <div className="marquee mono" aria-hidden="true">
+        <div className="marquee" aria-hidden="true">
           <div className="marquee__track">
-            {[...pita, ...pita, ...pita, ...pita].map((t, i) => <span key={i}>{t}</span>)}
+            {[...pita, ...pita, ...pita, ...pita].map((t, i) => (
+              <span key={i}>{t}<img src="/assets/brand/mark-clay.svg" alt="" width={18} height={18} /></span>
+            ))}
           </div>
         </div>
 
         <section id="tentang" className="section">
           <div className="wrap row">
-            <p className="row__label mono">{"{ Tentang film }"}</p>
+            <p className="row__label label">Tentang film</p>
             <div className="row__body" data-reveal>
               <h2 className="display h2">{s.tentang.judul}</h2>
               <div className="prose">
-                <p>{p1}</p>
+                <p className="lede">{p1}</p>
                 <p>{p2}</p>
               </div>
               <details className="more">
                 <summary className="btn">Baca selengkapnya <Ikon nama="arrow-down" ukuran={16} /></summary>
                 <div className="prose">{sisa.map((p, i) => <p key={i}>{p}</p>)}</div>
               </details>
-              <ul className="threads mono" aria-label="Benang cerita">
-                {s.tentang.benang.map((b) => <li key={b}>{b}</li>)}
-              </ul>
+              <div className="benang">
+                <p className="label">Tiga benang cerita</p>
+                <ul>{s.tentang.benang.map((b) => <li key={b}>{b}</li>)}</ul>
+              </div>
             </div>
           </div>
         </section>
 
         <section id="galeri" className="section" style={{ paddingTop: 0 }}>
           <div className="wrap row">
-            <p className="row__label mono">{`{ ${s.galeri.label} }`}</p>
-            <div className="row__body">
+            <p className="row__label label">{s.galeri.label}</p>
+            <div className="row__body" data-reveal>
               <h2 className="display h2">{s.galeri.judul}</h2>
             </div>
           </div>
           <Galeri foto={s.galeri.foto} />
         </section>
 
-        <section id="pernyataan" className="section dark on-dark">
+        <section id="pernyataan" className="section dark on-dark punya-garis">
           <div className="dark__tex" aria-hidden="true" />
+          <GarisAir atas="var(--paper)" tanggal="26 November 2025" />
           <div className="dark__in wrap">
             <h2 className="display dark__title" data-reveal>
               <span>Arsip warga<br />untuk merawat<br />ingatan</span>
@@ -80,7 +85,7 @@ export default async function Beranda() {
               {s.pernyataan.kutipan.map((q) => (
                 <figure className="quote" key={q.sumber}>
                   <blockquote>“{q.teks}”</blockquote>
-                  <figcaption className="mono">{q.sumber}</figcaption>
+                  <figcaption className="label">{q.sumber}</figcaption>
                 </figure>
               ))}
             </div>
@@ -98,37 +103,38 @@ export default async function Beranda() {
 
         <section id="tim" className="section">
           <div className="wrap row">
-            <p className="row__label mono">{"{ Tim }"}</p>
+            <p className="row__label label">Tim</p>
             <div className="row__body" data-reveal>
               <h2 className="display h2">Orang-orang di balik ingatan ini.</h2>
-              <p className="lead">{s.proses}</p>
-              <ul className="people">
-                {s.tim.flatMap((g) =>
-                  g.orang.map((o) => (
-                    <li className="person" key={o.nama}>
-                      <div className="person__foto">
-                        <img src={o.foto} alt={o.nama} loading="lazy" width={400} height={500} />
-                      </div>
-                      <p className="person__nama">{o.nama}</p>
-                      <p className="person__peran mono">{g.peran}</p>
-                    </li>
-                  )),
-                )}
-              </ul>
-              {s.tim.filter((g) => "keterangan" in g && g.keterangan).map((g) => (
-                <p className="team__note" key={g.peran}>
-                  <span className="mono">{g.peran}</span> {"keterangan" in g ? g.keterangan : ""}
-                </p>
-              ))}
+              <div className="prose"><p>{s.proses}</p></div>
+              <div className="team">
+                {s.tim.map((g) => (
+                  <div className={`team__group${g.orang.some((o) => "baris" in o) ? " team__group--besar" : ""}`} key={g.peran}>
+                    <div className="team__head">
+                      <h3>{g.peran}</h3>
+                      {"keterangan" in g && g.keterangan ? <p>{g.keterangan}</p> : null}
+                    </div>
+                    <ul className="people">
+                      {g.orang.map((o) => (
+                        <li className="person" key={o.nama}>
+                          <img src={o.foto} alt={o.nama} loading="lazy" width={400} height={500} />
+                          <p className="person__nama">{o.nama}</p>
+                          {"baris" in o && o.baris ? <p className="person__baris">{o.baris as string}</p> : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        <section id="bergerak" className="section cta">
-          <div className="wrap cta__in">
-            <p className="mono" style={{ margin: 0 }}>{"{ Ikut bergerak }"}</p>
+        <section id="bergerak" className="section bergerak">
+          <div className="wrap" style={{ display: "flex", flexDirection: "column", gap: 40 }}>
+            <p className="label" style={{ margin: 0 }}>Ikut bergerak</p>
             <h2 className="display cta__title" data-reveal>{s.ikutBergerak.judul}</h2>
-            <p className="lead" data-reveal>{s.ikutBergerak.ajakan}</p>
+            <div className="prose"><p className="lede">{s.ikutBergerak.ajakan}</p></div>
             <KirimVideo aktif={supabaseAktif()} email={s.email} batasMB={s.ikutBergerak.batasUkuranMB} batasDetik={s.ikutBergerak.batasDurasiDetik} />
             {arsip.length > 0 && (
               <div className="archive">
@@ -137,7 +143,7 @@ export default async function Beranda() {
                   {arsip.map((a, i) => (
                     <li key={a.id ?? i}>
                       <video src={a.video} controls preload="metadata" playsInline />
-                      <p><strong>{a.nama}</strong>{a.lokasi ? ` · ${a.lokasi}` : ""}</p>
+                      <p><strong>{a.nama}</strong>{a.lokasi ? `, ${a.lokasi}` : ""}</p>
                       {a.cerita && <p className="muted">{a.cerita}</p>}
                     </li>
                   ))}
@@ -149,7 +155,7 @@ export default async function Beranda() {
 
         <section id="tonton" className="section">
           <div className="wrap row">
-            <p className="row__label mono">{"{ Pemutaran }"}</p>
+            <p className="row__label label">Pemutaran</p>
             <div className="row__body" data-reveal>
               <h2 className="display h2">Tonton bersama.</h2>
               {jadwal.length === 0 ? (
@@ -161,9 +167,9 @@ export default async function Beranda() {
                 <ul className="schedule">
                   {jadwal.map((p, i) => (
                     <li key={p.id ?? i}>
-                      <span className="mono">{tanggalPanjang(p.tanggal)}{p.jam ? ` · ${p.jam}` : ""}</span>
+                      <span className="mono">{tanggalPanjang(p.tanggal)}{p.jam ? `, ${p.jam}` : ""}</span>
                       <strong>{p.kota}</strong>
-                      <span>{p.tempat}{p.penyelenggara ? ` · ${p.penyelenggara}` : ""}</span>
+                      <span>{p.tempat}{p.penyelenggara ? `, ${p.penyelenggara}` : ""}</span>
                       {p.tautan ? (
                         <a className="btn" href={p.tautan} target="_blank" rel="noopener">Info <Ikon nama="arrow-up-right" ukuran={14} /></a>
                       ) : <span />}
@@ -181,9 +187,9 @@ export default async function Beranda() {
         {(s.mitra.length > 0 || s.pers.length > 0) && (
           <section className="section" style={{ paddingTop: 0 }}>
             <div className="wrap row">
-              <p className="row__label mono">{"{ Mitra & liputan }"}</p>
+              <p className="row__label label">Mitra & liputan</p>
               <div className="row__body" data-reveal>
-                <ul className="threads mono">
+                <ul className="threads">
                   {[...s.mitra, ...s.pers].map((m: { nama: string; tautan?: string }) => (
                     <li key={m.nama}>{m.tautan ? <a href={m.tautan} target="_blank" rel="noopener">{m.nama}</a> : m.nama}</li>
                   ))}
@@ -194,30 +200,31 @@ export default async function Beranda() {
         )}
       </main>
 
-      <footer id="kontak" className="footer">
+      <footer id="kontak" className="footer punya-garis">
+        <GarisAir atas="var(--paper)" tanggal="November 2026, air datang lagi" fase={2.6} />
         <div className="wrap">
           <p className="display footer__line" data-reveal>{s.penutup}</p>
           <div className="footer__grid">
             <div>
-              <h3 className="mono">Kontak</h3>
+              <h3 className="label">Kontak</h3>
               <ul><li><a className="footer__mail" href={`mailto:${s.email}`}>{s.email}</a></li></ul>
             </div>
             <div>
-              <h3 className="mono">Ikuti</h3>
+              <h3 className="label">Ikuti</h3>
               <ul>
                 <li><a href={s.instagram} target="_blank" rel="noopener">Instagram @filmketikaingatanmengering</a></li>
                 {s.pressKit && <li><a href={s.pressKit} target="_blank" rel="noopener">Press kit</a></li>}
               </ul>
             </div>
             <div className="footer__hs">
-              <h3 className="mono">Sebuah inisiatif</h3>
+              <h3 className="label">Sebuah inisiatif</h3>
               <a href={s.inisiator.instagram} target="_blank" rel="noopener" aria-label="HUMANSIGHT di Instagram">
                 <img src="/assets/humansight/humansight-logo-paper.svg" alt="HUMANSIGHT" />
               </a>
             </div>
           </div>
-          <div className="footer__bottom mono">
-            <span>© 2026 {s.judul} · {s.namaGerakan}</span>
+          <div className="footer__bottom">
+            <span>© 2026 {s.judul}, {s.namaGerakan}</span>
             <span>{s.labelGerakan}</span>
           </div>
         </div>
