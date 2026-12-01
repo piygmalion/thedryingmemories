@@ -143,7 +143,6 @@ export default async function Beranda() {
               </h2>
             </div>
             <a className="pendukung__inisiator" href={s.inisiator.instagram} target="_blank" rel="noopener">
-              <span className="pendukung__peran">Inisiator</span>
               <span className="logo-mask pendukung__hs" style={{ "--logo": "url(/assets/mitra/humansight.png)" } as React.CSSProperties} role="img" aria-label={s.inisiator.nama} />
             </a>
           </div>
