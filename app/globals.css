@@ -190,6 +190,23 @@ details.more summary { list-style: none; cursor: pointer; }
 details.more summary::-webkit-details-marker { display: none; }
 details.more[open] summary { display: none; }
 
+/* Galeri foto: pita geser ke samping */
+.galeri { margin: 40px calc(-1 * var(--gutter)) 0; display: flex; flex-direction: column; gap: 20px; }
+.galeri__pita {
+  list-style: none; margin: 0; padding: 0 var(--gutter); display: flex; gap: clamp(12px, 2vw, 24px);
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.galeri__pita::-webkit-scrollbar { display: none; }
+.galeri__pita:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.galeri__item { flex: 0 0 auto; height: clamp(300px, 62vh, 640px); scroll-snap-align: start; }
+.galeri__item figure { margin: 0; height: 100%; display: flex; flex-direction: column; gap: 12px; }
+.galeri__item img { flex: 1 1 auto; min-height: 0; width: 100%; height: 100%; object-fit: cover; background: var(--crack); filter: saturate(.85) contrast(1.03); }
+.galeri__item figcaption { display: flex; gap: 16px; align-items: baseline; font-size: 15px; line-height: 1.5; max-width: 46ch; min-height: 4.5em; }
+.galeri__item figcaption .mono { flex: none; color: var(--muted); }
+.galeri__nav { display: flex; gap: 12px; padding: 0 var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter)); width: 100%; margin: 0 auto; justify-content: flex-end; }
+.galeri__nav .btn { width: 52px; height: 52px; padding: 0; justify-content: center; border-radius: 50%; }
+@media (max-width: 700px) { .galeri__item { height: clamp(260px, 50vh, 420px); max-width: 88vw; } }
+
 /* Pernyataan (blok gelap) */
 .dark { background: var(--charcoal); color: var(--paper); position: relative; overflow: hidden; }
 .dark a:hover { color: var(--crack); }

@@ -1,5 +1,6 @@
 import { Header } from "@/components/Header";
 import { HeroTeaser } from "@/components/HeroTeaser";
+import { Galeri } from "@/components/Galeri";
 import { KirimVideo } from "@/components/KirimVideo";
 import { Ikon } from "@/components/Ikon";
 import { ambilArsipWarga, ambilJadwal, situs, tanggalPanjang } from "@/lib/content";
@@ -54,6 +55,16 @@ export default async function Beranda() {
               </ul>
             </div>
           </div>
+        </section>
+
+        <section id="galeri" className="section" style={{ paddingTop: 0 }}>
+          <div className="wrap row">
+            <p className="row__label mono">{`{ ${s.galeri.label} }`}</p>
+            <div className="row__body">
+              <h2 className="display h2">{s.galeri.judul}</h2>
+            </div>
+          </div>
+          <Galeri foto={s.galeri.foto} />
         </section>
 
         <section id="pernyataan" className="section dark on-dark">

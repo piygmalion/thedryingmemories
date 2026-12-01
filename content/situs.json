@@ -51,6 +51,18 @@
       { "nama": "Arifa Safura", "foto": "/assets/tim/arifa-safura.webp" }
     ] }
   ],
+  "galeri": {
+    "label": "Dari lapangan",
+    "judul": "Yang ditinggalkan air.",
+    "foto": [
+    { "src": "/assets/foto/foto-01-1600.webp", "kecil": "/assets/foto/foto-01-800.webp", "lebar": 1600, "tinggi": 898, "keterangan": "Arus cokelat memutus jembatan. Yang tersisa hanya rangkanya, terdampar di tengah sungai." },
+    { "src": "/assets/foto/foto-02-1600.webp", "kecil": "/assets/foto/foto-02-800.webp", "lebar": 1600, "tinggi": 892, "keterangan": "Lumpur dan kayu gelondongan menutup lembah, tepat di antara rumah dan sawah yang masih hijau." },
+    { "src": "/assets/foto/foto-03-1600.webp", "kecil": "/assets/foto/foto-03-800.webp", "lebar": 1600, "tinggi": 894, "keterangan": "Tebing sungai runtuh sampai ke bibir halaman rumah." },
+    { "src": "/assets/foto/foto-04-1600.webp", "kecil": "/assets/foto/foto-04-800.webp", "lebar": 1600, "tinggi": 896, "keterangan": "Warga menyeberang lewat sisa jembatan, memikul apa yang masih bisa dibawa." },
+    { "src": "/assets/foto/foto-05-1600.webp", "kecil": "/assets/foto/foto-05-800.webp", "lebar": 1600, "tinggi": 890, "keterangan": "Relawan mengantar tangki air bersih dengan perahu karet." },
+    { "src": "/assets/foto/foto-06-1600.webp", "kecil": "/assets/foto/foto-06-800.webp", "lebar": 902, "tinggi": 1318, "keterangan": "Satu keluarga berjalan pulang di antara kayu yang dibawa banjir." }
+    ]
+  },
   "ikutBergerak": {
     "judul": "Ingatan hanya bertahan jika dirawat bersama.",
     "ajakan": "Kirim video pendek (maksimal 3 menit) tentang mereka di sekitarmu yang belum pulih dari banjir. Setiap kiriman kami baca dulu sebelum tampil di arsip warga.",
