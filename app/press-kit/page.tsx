@@ -3,6 +3,7 @@ import { Header } from "@/components/Header";
 import { Kaki } from "@/components/Kaki";
 import { Ikon } from "@/components/Ikon";
 import { SalinSurel } from "@/components/SalinSurel";
+import { adaCatatan } from "@/lib/catatan";
 import { situs as s } from "@/lib/content";
 import "./press-kit.css";
 
@@ -110,7 +111,7 @@ export default function PressKit() {
 
   return (
     <>
-      <Header aktif="/press-kit" />
+      <Header aktif="/press-kit" catatan={adaCatatan()} />
 
       <main className="pk">
         <header className="section pk-hero">

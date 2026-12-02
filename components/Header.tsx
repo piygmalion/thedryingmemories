@@ -8,13 +8,16 @@ const TAUTAN = [
   ["/#tim", "Tim"],
   ["/#bergerak", "Ikut bergerak"],
   ["/#tonton", "Tonton"],
+  ["/catatan", "Catatan"],
   ["/press-kit", "Press kit"],
 ] as const;
 
 /** Navigasi melayang: simbol di kiri atas, daftar tautan bertumpuk di kanan atas.
  *  Di layar sempit daftar itu menjadi tombol "Menu" yang membuka panel layar penuh.
  *  mix-blend-mode membuatnya tetap terbaca di atas kertas terang maupun video gelap. */
-export function Header({ aktif }: { aktif?: string } = {}) {
+export function Header({ aktif, catatan = false }: { aktif?: string; catatan?: boolean } = {}) {
+  // "Catatan" baru muncul di menu setelah ada tulisan yang terbit.
+  const tautan = TAUTAN.filter(([href]) => catatan || href !== "/catatan");
   const [buka, setBuka] = useState(false);
   const tombol = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -64,7 +67,7 @@ export function Header({ aktif }: { aktif?: string } = {}) {
           <img src="/assets/brand/ikon-paper.svg" alt="" width={40} height={40} />
         </a>
         <nav className="nav" aria-label="Navigasi utama">
-          {TAUTAN.map(([href, label]) => (
+          {tautan.map(([href, label]) => (
             <a key={href} href={href} aria-current={aktif === href ? "page" : undefined}>{label}</a>
           ))}
         </nav>
@@ -94,7 +97,7 @@ export function Header({ aktif }: { aktif?: string } = {}) {
         </button>
         <nav aria-label="Navigasi ponsel">
           <ol className="menu__list">
-            {TAUTAN.map(([href, label], i) => (
+            {tautan.map(([href, label], i) => (
               <li key={href} style={{ "--i": i } as React.CSSProperties}>
                 <a href={href} onClick={() => setBuka(false)}>
                   <span className="mono">{String(i + 1).padStart(2, "0")}</span>

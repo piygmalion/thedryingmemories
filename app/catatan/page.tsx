@@ -1,0 +1,135 @@
+import type { Metadata } from "next";
+import { Header } from "@/components/Header";
+import { Kaki } from "@/components/Kaki";
+import { Ajakan } from "@/components/catatan/Ajakan";
+import { adaCatatan, daftarCatatan, kategoriBerisi, kelompokBulan, slugKategori, tanggalTitik, waktuBaca } from "@/lib/catatan";
+import "./catatan.css";
+
+export const metadata: Metadata = {
+  title: "Catatan",
+  description:
+    "Tulisan dari lapangan, dari ruang sunting, dan dari warga yang masih hidup di dalam akibat banjir ekologis 26 November 2025. Arsip yang terus tumbuh.",
+  alternates: { canonical: "/catatan" },
+};
+
+type Props = { searchParams: Promise<{ kategori?: string }> };
+
+export default async function Catatan({ searchParams }: Props) {
+  const { kategori } = await searchParams;
+  const semua = daftarCatatan();
+  const daftarKategori = kategoriBerisi();
+  const aktif = daftarKategori.find((k) => slugKategori(k) === kategori);
+  const tersaring = aktif ? semua.filter((t) => t.kategori === aktif) : semua;
+  const sorotan = aktif ? undefined : semua.find((t) => t.sorotan) ?? semua[0];
+  const arsip = tersaring.filter((t) => t !== sorotan);
+  const terakhir = semua[0]?.tanggal;
+
+  return (
+    <>
+      <Header aktif="/catatan" catatan={adaCatatan()} />
+
+      <main className="ct">
+        <header className="ct-kepala wrap">
+          <div className="ct-kepala__kiri">
+            <p className="label">Arsip yang terus tumbuh</p>
+            <h1 className="judul ct-kepala__judul">Catatan</h1>
+          </div>
+          <div className="ct-kepala__kanan">
+            <p className="ct-kepala__lede">
+              Tulisan dari lapangan, dari ruang sunting, dan dari warga yang masih hidup di dalam akibat banjir 26 November 2025.
+            </p>
+            {terakhir && (
+              <p className="label">
+                Diperbarui setiap kali ada cerita baru. Terakhir <time className="mono" dateTime={terakhir}>{tanggalTitik(terakhir)}</time>
+              </p>
+            )}
+          </div>
+        </header>
+
+        {semua.length === 0 ? (
+          <div className="wrap ct-kosong">
+            <p className="empty">
+              Catatan pertama sedang ditulis. Sementara itu, kamu bisa ikut mengisi arsip warga dengan <a href="/kirim">mengirim video</a>.
+            </p>
+          </div>
+        ) : (
+          <>
+            {daftarKategori.length > 1 && (
+              <div className="wrap">
+                <nav className="ct-kat" aria-label="Saring menurut kategori">
+                  <a href="/catatan" aria-current={!aktif ? "page" : undefined}>Semua</a>
+                  {daftarKategori.map((k) => (
+                    <a key={k} href={`/catatan?kategori=${slugKategori(k)}`} aria-current={aktif === k ? "page" : undefined}>{k}</a>
+                  ))}
+                </nav>
+              </div>
+            )}
+
+            {sorotan && (
+              <section className="wrap ct-sorot" aria-label="Sorotan">
+                <a className="ct-sorot__kartu ct-baris" href={`/catatan/${sorotan.slug}`}>
+                  <span className="ct-foto ct-sorot__foto">
+                    <img src={sorotan.sampul.kecil ?? sorotan.sampul.src} srcSet={sorotan.sampul.kecil ? `${sorotan.sampul.kecil} 800w, ${sorotan.sampul.src} 1600w` : undefined} sizes="(min-width: 1000px) 58vw, 100vw" alt="" />
+                    {sorotan.sampul.garisAir && (
+                      <>
+                        <span className="ct-garis" aria-hidden="true" />
+                        <span className="ct-garis__tanggal mono">garis air, {sorotan.sampul.garisAir}</span>
+                      </>
+                    )}
+                  </span>
+                  <span className="ct-sorot__teks">
+                    <span className="ct-sorot__atas">
+                      <span className="label">Sorotan, {sorotan.kategori.toLowerCase()}</span>
+                      <span className="judul ct-sorot__judul ct-judul-tautan">{sorotan.judul}</span>
+                      <span className="ct-sorot__ringkas">{sorotan.ringkas}</span>
+                    </span>
+                    <span className="ct-meta">
+                      <span>{sorotan.penulis}</span>
+                      <span className="mono"><time dateTime={sorotan.tanggal}>{tanggalTitik(sorotan.tanggal)}</time>, {waktuBaca(sorotan)} menit baca</span>
+                    </span>
+                  </span>
+                </a>
+              </section>
+            )}
+
+            {arsip.length > 0 && (
+              <section className="wrap ct-arsip" aria-labelledby="judul-arsip">
+                <h2 id="judul-arsip" className="judul h3">{aktif ?? "Arsip"}</h2>
+                {kelompokBulan(arsip).map(({ bulan, isi }) => (
+                  <div className="ct-bulan" key={bulan}>
+                    <div className="ct-bulan__kepala">
+                      <p className="ct-bulan__nama">{bulan}</p>
+                      <p className="mono muted">{isi.length} catatan</p>
+                    </div>
+                    <ol className="ct-daftar">
+                      {isi.map((t) => (
+                        <li key={t.slug}>
+                          <a className="ct-baris ct-item" href={`/catatan/${t.slug}`}>
+                            <span className="ct-foto ct-item__foto"><img src={t.sampul.kecil ?? t.sampul.src} alt="" loading="lazy" /></span>
+                            <span className="ct-item__teks">
+                              <span className="label">{t.kategori}</span>
+                              <span className="ct-item__judul ct-judul-tautan">{t.judul}</span>
+                              <span className="ct-item__ringkas">{t.ringkas}</span>
+                            </span>
+                            <span className="ct-item__meta">
+                              <time className="mono" dateTime={t.tanggal}>{tanggalTitik(t.tanggal)}</time>
+                              <span className="muted">{waktuBaca(t)} menit baca</span>
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ))}
+              </section>
+            )}
+          </>
+        )}
+
+        <Ajakan />
+      </main>
+
+      <Kaki />
+    </>
+  );
+}

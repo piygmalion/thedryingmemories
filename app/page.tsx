@@ -8,6 +8,7 @@ import { Reveal } from "@/components/Reveal";
 import { Kaki } from "@/components/Kaki";
 import { ambilArsipWarga, ambilJadwal, situs, tanggalPanjang } from "@/lib/content";
 import { supabaseAktif } from "@/lib/supabase";
+import { adaCatatan } from "@/lib/catatan";
 
 // Arsip hidup: data jadwal dan arsip warga diperbarui tiap 10 menit.
 export const revalidate = 600;
@@ -21,7 +22,7 @@ export default async function Beranda() {
   return (
     <>
       <Preloader judul={s.judul} label={s.labelGerakan} />
-      <Header />
+      <Header catatan={adaCatatan()} />
       <Reveal />
 
       <main>
