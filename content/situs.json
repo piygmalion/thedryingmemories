@@ -332,6 +332,41 @@
         "nama": "Jomjul Travel Sabang",
         "gaya": "serif",
         "logo": "/assets/mitra/jom-jul-travel.png"
+      },
+      {
+        "nama": "Gaudium Law Firm",
+        "gaya": "serif",
+        "logo": "/assets/mitra/gaudium-law-firm.png"
+      },
+      {
+        "nama": "Patabolin Vintage Store",
+        "gaya": "serif",
+        "logo": "/assets/mitra/patabolin.png"
+      },
+      {
+        "nama": "Perempuan Berbicara",
+        "gaya": "display",
+        "logo": "/assets/mitra/perempuan-berbicara.png"
+      },
+      {
+        "nama": "Beurikat",
+        "gaya": "display",
+        "logo": "/assets/mitra/beurikat.png"
+      },
+      {
+        "nama": "Sakarupa",
+        "gaya": "display",
+        "logo": "/assets/mitra/sakarupa.png"
+      },
+      {
+        "nama": "Laboratorium Seni Aceh Rakitan",
+        "gaya": "display",
+        "logo": "/assets/mitra/laboratorium-seni-aceh-rakitan.png"
+      },
+      {
+        "nama": "Mc Bull Apparel",
+        "gaya": "display",
+        "logo": "/assets/mitra/mc-bull-apparel.png"
       }
     ]
   },

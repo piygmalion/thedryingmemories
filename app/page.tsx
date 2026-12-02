@@ -156,6 +156,10 @@ export default async function Beranda() {
                   : <span className="merek merek--serif">{m.nama}</span>}
               </li>
             ))}
+            {/* Sel kosong melengkapi baris terakhir agar garis grid tetap utuh: untuk 4 kolom, dan di ponsel hanya yang dibutuhkan 2 kolom. */}
+            {Array.from({ length: (4 - (s.pendukung.mitra.length % 4)) % 4 }, (_, i) => (
+              <li className={`pendukung__kartu pendukung__kartu--kosong${i >= s.pendukung.mitra.length % 2 ? " pendukung__kartu--lebar" : ""}`} key={`kosong-${i}`} aria-hidden="true" />
+            ))}
           </ul>
         </section>
 

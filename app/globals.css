@@ -658,7 +658,7 @@ details.more[open] summary { display: none; }
 .pendukung__grid .pendukung__kartu:hover { background: transparent; color: inherit; }
 .pendukung__grid .pendukung__logo { width: 70%; height: 62%; }
 .pendukung__grid .merek { max-width: 11ch; text-align: center; }
-@media (max-width: 700px) { .pendukung__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .pendukung__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pendukung__kartu--lebar { display: none; } }
 
 /* Pilihan kirim video atau tulisan */
 .kirim-arsip { display: flex; flex-direction: column; gap: var(--s-4); }
