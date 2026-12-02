@@ -65,6 +65,23 @@ const STORY: Berkas[] = [
   { judul: "Story: Arsip alternatif", file: "instagram/story-02-arsip-alternatif.jpg", pratinjau: "story-02-arsip-alternatif", ukuran: "1080 × 1920 px", rasio: "9 / 16" },
 ];
 
+const STORY_ESAI: Berkas[] = [1, 2, 3, 4, 5].map((n) => {
+  const f = `story-menggugat-kepastian-${String(n).padStart(2, "0")}`;
+  return { judul: `Story ${String(n).padStart(2, "0")}`, file: `instagram/${f}.jpg`, pratinjau: f, ukuran: "1080 × 1920 px", rasio: "9 / 16" };
+});
+
+/** Carousel 10 slide dari tulisan di Catatan. */
+const CAROUSEL: { judul: string; asal: string; folder: string }[] = [
+  { judul: "Daur Ulang Wacana Tentang Bencana", asal: "Pernyataan produser", folder: "carousel-daur-ulang-wacana" },
+  { judul: "Ketidaknormalan Menjadi Keseharian", asal: "Pernyataan sutradara", folder: "carousel-ketidaknormalan" },
+  { judul: "Menggugat Kepastian", asal: "Esai", folder: "carousel-menggugat-kepastian" },
+];
+const slide = (folder: string): Berkas[] =>
+  Array.from({ length: 10 }, (_, i) => {
+    const n = String(i + 1).padStart(2, "0");
+    return { judul: `Slide ${n}`, file: `instagram/${folder}/${n}.jpg`, pratinjau: `${folder}-${n}`, ukuran: "1080 × 1350 px", rasio: "4 / 5" };
+  });
+
 const BANNER: Berkas[] = [
   { judul: "Thumbnail atau slide", file: "banner/thumbnail-16x9-1920x1080.jpg", pratinjau: "thumbnail-16x9-1920x1080", ukuran: "1920 × 1080 px", rasio: "16 / 9" },
   { judul: "Banner YouTube", file: "banner/youtube-channel-2560x1440.jpg", pratinjau: "youtube-channel-2560x1440", ukuran: "2560 × 1440 px", rasio: "16 / 9" },
@@ -235,6 +252,15 @@ export default async function PressKit() {
                   <div className="pk-grid">{FEED.map((b) => <Kartu key={b.file} b={b} />)}</div>
                   <div className="pk-grid pk-grid--story">{STORY.map((b) => <Kartu key={b.file} b={b} />)}</div>
                 </div>
+
+                {CAROUSEL.map((c) => (
+                  <div className="pk-grup" key={c.folder}>
+                    <h3 className="judul pk-grup__judul">Carousel: {c.judul}</h3>
+                    <p className="pk-catatan">{c.asal}, 10 slide.{c.folder === "carousel-menggugat-kepastian" ? " Disertai 5 frame Story. Angka di esai ini adalah kondisi menjelang Idul Fitri 1447 H." : ""}</p>
+                    <div className="pk-grid">{slide(c.folder).map((b) => <Kartu key={b.file} b={b} />)}</div>
+                    {c.folder === "carousel-menggugat-kepastian" && <div className="pk-grid pk-grid--story">{STORY_ESAI.map((b) => <Kartu key={b.file} b={b} />)}</div>}
+                  </div>
+                ))}
 
                 <div className="pk-grup">
                   <h3 className="judul pk-grup__judul">Banner dan thumbnail</h3>
