@@ -367,6 +367,16 @@
         "nama": "Mc Bull Apparel",
         "gaya": "display",
         "logo": "/assets/mitra/mc-bull-apparel.png"
+      },
+      {
+        "nama": "Elen BKL",
+        "gaya": "display",
+        "logo": "/assets/mitra/elen-bkl.png"
+      },
+      {
+        "nama": "OTKA Films",
+        "gaya": "display",
+        "logo": "/assets/mitra/otka-films.png"
       }
     ]
   },
