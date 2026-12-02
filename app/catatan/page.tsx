@@ -51,7 +51,10 @@ export default async function Catatan({ searchParams }: Props) {
             </div>
             <div className="ct-kepala__kanan">
               <p className="ct-kepala__lede">
-                Apa yang berubah setelah ratusan hari berlalu? Rumah, tanah, sawah yang selama ini jadi sumber penghidupan belum pulih sepenuhnya. Bagaimana mungkin rasa aman hadir bila pulih masih terasa jauh. Catatan ini alat bantu, kala ingatan mengering dan perhatian hilang seiring surutnya air.
+                Ada banyak cerita yang belum usai setahun setelah bencana. Catatan ini adalah kumpulan cerita tentang pulih yang tak kunjung tiba. Arsip atas pengabaian dan surutnya perhatian.
+              </p>
+              <p className="ct-kepala__ajak">
+                Ceritamu juga bagian dari arsip ini. <a href="/kirim?jenis=tulisan">Kirim tulisan</a>
               </p>
               {terakhir && (
                 <p className="label">
