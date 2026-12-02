@@ -37,8 +37,8 @@ export default async function Catatan({ searchParams }: Props) {
         <header className="ct-kepala ct-kepala--foto wrap">
           <figure className="ct-kepala__foto">
             <img
-              src="/assets/foto/foto-06-1600.webp"
-              srcSet="/assets/foto/foto-06-800.webp 800w, /assets/foto/foto-06-1600.webp 1600w"
+              src="/assets/foto/catatan-kepala-1600.webp"
+              srcSet="/assets/foto/catatan-kepala-800.webp 800w, /assets/foto/catatan-kepala-1600.webp 1600w"
               sizes="100vw"
               alt="Dua orang berjalan di atas lumpur di antara tumpukan kayu yang dibawa banjir."
               fetchPriority="high"
