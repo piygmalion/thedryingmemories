@@ -1,4 +1,5 @@
 import { Header } from "@/components/Header";
+import { TimKartu } from "@/components/TimKartu";
 import { HeroTeaser } from "@/components/HeroTeaser";
 import { Preloader } from "@/components/Preloader";
 import { TutupPernyataan } from "@/components/TutupPernyataan";
@@ -106,20 +107,7 @@ export default async function Beranda() {
             </div>
 
             <ul className="tim__baris">
-              {s.timUtama.map((o) => {
-                const [depan, ...belakang] = o.nama.split(" ");
-                return (
-                  <li className="tim__kartu" key={o.nama} tabIndex={0}>
-                    <div className="tim__foto"><img src={o.foto} alt={o.nama} loading="lazy" width={400} height={500} /></div>
-                    <p className="tim__nama-datar sr-only">{o.nama}</p>
-                    <p className="tim__peran">{o.peran}</p>
-                    <p className="tim__nama display" aria-hidden="true">
-                      <span>{belakang.length ? depan : ""}</span>
-                      <span>{belakang.length ? belakang.join(" ") : depan}</span>
-                    </p>
-                  </li>
-                );
-              })}
+              {s.timUtama.map((o) => <TimKartu key={o.nama} o={o} />)}
             </ul>
 
             <div className="kru">

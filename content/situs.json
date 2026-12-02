@@ -175,17 +175,20 @@
     {
       "peran": "Ko-kreator",
       "nama": "Muhammad Habibi",
-      "foto": "/assets/tim/muhammad-habibi.webp"
+      "foto": "/assets/tim/muhammad-habibi.webp",
+      "video": "/video/tim/muhammad-habibi.mp4"
     },
     {
       "peran": "Ko-kreator",
       "nama": "Shafira Maulizar",
-      "foto": "/assets/tim/shafira-maulizar.webp"
+      "foto": "/assets/tim/shafira-maulizar.webp",
+      "video": "/video/tim/shafira-maulizar.mp4"
     },
     {
       "peran": "Ko-kreator",
       "nama": "Arifa Safura",
-      "foto": "/assets/tim/arifa-safura.webp"
+      "foto": "/assets/tim/arifa-safura.webp",
+      "video": "/video/tim/arifa-safura.mp4"
     }
   ],
   "kru": [
