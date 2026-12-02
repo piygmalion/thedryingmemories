@@ -2,9 +2,44 @@
   "kategori": ["Proses film", "Suara warga", "Pemutaran", "Liputan"],
   "tulisan": [
     {
+      "slug": "daur-ulang-wacana-tentang-bencana",
+      "sorotan": true,
+      "judul": "Daur Ulang Wacana Tentang Bencana",
+      "kategori": "Proses film",
+      "tanggal": "2026-12-02",
+      "penulis": "Produser Ketika Ingatan Mengering",
+      "ringkas": "Algoritma menentukan sampai kapan korban dibicarakan dan bagaimana kita mengingat bencana.",
+      "sampul": {
+        "src": "/assets/foto/foto-06-1600.webp",
+        "kecil": "/assets/foto/foto-06-800.webp",
+        "alt": "Foto udara warga berjalan di antara lumpur dan kayu hanyut sisa banjir.",
+        "keterangan": "Warga berjalan di antara lumpur dan kayu hanyut yang ditinggalkan banjir.",
+        "garisAir": "26.11.2025"
+      },
+      "isi": [
+        { "t": "p", "teks": "Ada yang lebih sunyi daripada banjir: hari-hari sesudahnya." },
+        { "t": "p", "teks": "Ketika banjir tiba, semua mata menoleh. Kamera berdatangan, angka korban diperbarui dari jam ke jam, linimasa penuh doa dan tautan donasi. Banjir surut, dan perhatian ikut larut bersamanya. Yang tertinggal hanyalah lumpur dan ketidakpastian. Pelan-pelan lumpur itu mengering, mengeras, retak, lalu terangkat menjadi debu setiap kali angin lewat." },
+        { "t": "p", "teks": "Hidup mereka belum baik-baik saja. Terlalu banyak hal yang belum benar-benar berubah. Derita belum tuntas, dan cerita indah tentang pemulihan, sejauh ini, masih tinggal di atas kertas." },
+        { "t": "h", "teks": "Wajah bencana yang tak dipilih algoritma" },
+        { "t": "p", "teks": "Karena itu, Ketika Ingatan Mengering tidak merekam bencana sebagai peristiwa yang telah usai. Film ini adalah risalah pengingat. Ia menghadirkan rupa wajah bencana yang jarang lewat di layar kita, wajah yang tidak dihadirkan algoritma karena tak lagi dramatis, tak lagi baru." },
+        { "t": "p", "teks": "Film ini adalah linimasa yang lain. Bukan linimasa yang bergulir cepat lalu lupa, melainkan linimasa yang setia mengikuti orang-orang yang gamang: ke mana mereka akan pulang, kapan, dan apakah pulang masih mungkin." },
+        { "t": "h", "teks": "Mengembalikan angka menjadi manusia" },
+        { "t": "p", "teks": "Dalam laporan, bencana hadir sebagai tabel. Sekian pengungsi. Sekian rumah rusak. Sekian sumur tertimbun. Sekian desa terdampak. Angka-angka itu penting, tetapi angka tidak pernah menangis, dan angka tidak pernah menunggu." },
+        { "t": "kutip", "teks": "Angka harus dikembalikan menjadi manusia.", "sumber": "Pernyataan produser" },
+        { "t": "p", "teks": "Film ini hadir untuk menegaskan satu hal: angka harus dikembalikan menjadi manusia. Di balik setiap baris tabel ada seorang ibu yang masih memasak di pengungsian. Ada seorang ayah yang kehilangan ruang aman bagi anaknya. Ada warga lanjut usia yang menunggu tempat tidur yang layak. Ada keluarga-keluarga yang hidup terjepit di antara dua hal: janji, dan debu pemulihan." },
+        { "t": "p", "teks": "Maka film ini bukan sekadar dokumentasi duka. Ia adalah ajakan untuk tetap melihat." },
+        { "t": "p", "teks": "Kepedulian kita kerap paling lantang pada awal bencana, lalu berangsur senyap. Padahal justru setelah setahun, ketika sorotan telah padam, kegamangan para penyintas terasa paling nyata. Di situlah kami ingin berdiri, dan ke situlah kami mengajak Anda menoleh." },
+        { "t": "foto", "src": "/assets/foto/foto-02-1600.webp", "alt": "Foto udara lembah dengan sawah dan kampung yang tertimbun lumpur banjir.", "keterangan": "Lumpur menimbun sawah dan kampung di lembah. Selama sawah belum pulih, bencana belum benar-benar berlalu." },
+        { "t": "h", "teks": "Ruang sunyi bagi suara yang tenggelam" },
+        { "t": "p", "teks": "Kami berharap film ini menjadi ruang sunyi, tempat suara mereka kembali terdengar. Bukan untuk mengeksploitasi luka, melainkan untuk menjaga agar luka itu tidak dikubur oleh kebiasaan kita yang paling mudah: melupakan." },
+        { "t": "p", "teks": "Sebab selama rasa aman belum kembali dan hidup masih dalam ketidakpastian, selama sawah sebagai sumber penghidupan belum pulih, bencana itu belum benar-benar berlalu." },
+        { "t": "p", "teks": "Banjir surut meninggalkan lumpur yang perlahan mengering. Karena itu, merawat perhatian dan mencatat zaman menjadi penting, agar ingatan tak ikut mengering." }
+      ],
+      "sumber": ["Pernyataan produser film Ketika Ingatan Mengering, Desember 2026."]
+    },
+    {
       "slug": "satu-tahun-setelah-26-november",
       "draf": true,
-      "sorotan": true,
       "judul": "Satu tahun setelah 26 November",
       "kategori": "Proses film",
       "tanggal": "2026-11-26",
