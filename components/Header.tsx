@@ -6,11 +6,9 @@ const TAUTAN = [
   ["/#teaser", "Teaser"],
   ["/#tentang", "Tentang"],
   ["/#tim", "Tim"],
-  ["/#pendukung", "Pendukung"],
   ["/#bergerak", "Ikut bergerak"],
   ["/#tonton", "Tonton"],
   ["/press-kit", "Press kit"],
-  ["#kontak", "Kontak"],
 ] as const;
 
 /** Navigasi melayang: simbol di kiri atas, daftar tautan bertumpuk di kanan atas.

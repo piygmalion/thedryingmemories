@@ -46,7 +46,7 @@ export default async function Beranda() {
               <p className="label">Tentang film</p>
               <div className="tentang__judulwrap">
                 <div className="tentang__bidang" aria-hidden="true" />
-                <h2 className="display tentang__judul" aria-label={s.tentang.judul}>
+                <h2 className="judul tentang__judul" aria-label={s.tentang.judul}>
                   {s.tentang.judulBaris.map((b) => (
                     <span key={b} className="tentang__pita" aria-hidden="true">{b}</span>
                   ))}
@@ -79,7 +79,7 @@ export default async function Beranda() {
           {s.pernyataanTim.map((q, i) => (
             <article className={`pernyataan__blok${i % 2 ? " pernyataan__blok--balik" : ""}`} key={q.judul}>
               <div className="pernyataan__teks">
-                <h2 className="display pernyataan__judul">{q.judul}</h2>
+                <h2 className="judul pernyataan__judul">{q.judul}</h2>
                 <blockquote className="pernyataan__kutip"><p>“{q.teks}”</p></blockquote>
                 <p className="pernyataan__nama">{q.nama}</p>
                 {q.lengkap && (
@@ -100,7 +100,7 @@ export default async function Beranda() {
           <div className="wrap">
             <p className="label tim__label">Tim film</p>
             <div className="tim__kepala">
-              <h2 className="display tim__judul">Ko-kreasi</h2>
+              <h2 className="judul tim__judul">Ko-kreasi</h2>
               <p className="tim__pengantar">{s.proses}</p>
             </div>
 
@@ -110,7 +110,7 @@ export default async function Beranda() {
                 return (
                   <li className="tim__kartu" key={o.nama} tabIndex={0}>
                     <div className="tim__foto"><img src={o.foto} alt={o.nama} loading="lazy" width={400} height={500} /></div>
-                    <p className="tim__nama-datar">{o.nama}</p>
+                    <p className="tim__nama-datar sr-only">{o.nama}</p>
                     <p className="tim__peran">{o.peran}</p>
                     <p className="tim__nama display" aria-hidden="true">
                       <span>{belakang.length ? depan : ""}</span>
@@ -122,7 +122,7 @@ export default async function Beranda() {
             </ul>
 
             <div className="kru">
-              <h3 className="display kru__judul">Tim produksi</h3>
+              <h3 className="judul kru__judul">Tim produksi</h3>
               <dl className="kru__daftar">
                 {s.kru.map((k) => (
                   <div className="kru__grup" key={k.peran}>
@@ -138,7 +138,7 @@ export default async function Beranda() {
         <section id="pendukung" className="section pendukung" aria-labelledby="pendukung-judul">
           <div className="wrap pendukung__kepala">
             <div className="pendukung__judul-wrap">
-              <h2 id="pendukung-judul" className="display pendukung__judul">
+              <h2 id="pendukung-judul" className="judul pendukung__judul">
                 {s.pendukung.judul.map((b) => <span key={b}>{b}</span>)}
               </h2>
             </div>
@@ -146,38 +146,29 @@ export default async function Beranda() {
               <span className="logo-mask pendukung__hs" style={{ "--logo": "url(/assets/mitra/humansight.png)" } as React.CSSProperties} role="img" aria-label={s.inisiator.nama} />
             </a>
           </div>
-          <ul className="sr-only">{s.pendukung.mitra.map((m) => <li key={m.nama}>{m.nama}</li>)}</ul>
-          <div className="pendukung__rel" aria-hidden="true">
-            {[0, 1].map((r) => {
-              const baris = r === 0 ? s.pendukung.mitra : [...s.pendukung.mitra.slice(4), ...s.pendukung.mitra.slice(0, 4)];
-              return (
-                <div className={`pendukung__jalur${r ? " pendukung__jalur--balik" : ""}`} key={r}>
-                  {[0, 1].map((k) => (
-                    <ul key={k}>
-                      {baris.map((m) => (
-                        <li className="pendukung__kartu" key={m.nama}>
-                          {m.logo ? <span className="logo-mask pendukung__logo" style={{ "--logo": `url(${m.logo})` } as React.CSSProperties} /> : <span className={`merek merek--${m.gaya}`}>{m.nama}</span>}
-                        </li>
-                      ))}
-                    </ul>
-                  ))}
-                </div>
-              );
-            })}
-          </div>
+          {/* Logo mitra dalam grid diam: satu kali tiap mitra, tanpa animasi. */}
+          <ul className="wrap pendukung__grid">
+            {s.pendukung.mitra.map((m) => (
+              <li className="pendukung__kartu" key={m.nama}>
+                {m.logo
+                  ? <span className="logo-mask pendukung__logo" style={{ "--logo": `url(${m.logo})` } as React.CSSProperties} role="img" aria-label={m.nama} />
+                  : <span className="merek merek--serif">{m.nama}</span>}
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section id="ingatan" className="section ingatan" aria-labelledby="ingatan-kutip">
           <div className="wrap ingatan__grid">
             <figure className="ingatan__kiri">
               <span className="ingatan__bidang" aria-hidden="true" />
-              <blockquote id="ingatan-kutip" className="display ingatan__kutip">{s.kutipanKundera.teks}</blockquote>
+              <blockquote id="ingatan-kutip" className="judul ingatan__kutip">{s.kutipanKundera.teks}</blockquote>
               <figcaption className="ingatan__sumber">{s.kutipanKundera.sumber}</figcaption>
             </figure>
             <div className="ingatan__kanan on-dark">
               <div className="dark__tex" aria-hidden="true" />
               <p className="ingatan__pembuka">{s.pernyataan.pembuka}</p>
-              <p className="display ingatan__penutup">{s.pernyataan.penutup}</p>
+              <p className="judul ingatan__penutup">{s.pernyataan.penutup}</p>
               <p className="ingatan__catatan">{s.pernyataan.catatan}</p>
               <div className="btn-row">
                 <a className="btn btn--solid" href="#bergerak">Ikut bergerak</a>
@@ -200,7 +191,7 @@ export default async function Beranda() {
             </div>
             {arsip.length > 0 && (
               <div className="archive">
-                <h3 className="display h3">Arsip warga</h3>
+                <h3 className="judul h3">Arsip warga</h3>
                 <ul className="gallery">
                   {arsip.map((a, i) => (
                     <li key={a.id ?? i}>
@@ -215,11 +206,11 @@ export default async function Beranda() {
           </div>
         </section>
 
-        <section id="tonton" className="section">
+        <section id="tonton" className="section tonton">
           <div className="wrap tumpuk">
             <p className="label">Pemutaran</p>
-            <div className="tumpuk" data-reveal>
-              <h2 className="display h2">Tonton bersama.</h2>
+            <div className="tumpuk tonton__isi" data-reveal>
+              <h2 className="judul h2">Tonton bersama.</h2>
               {jadwal.length === 0 ? (
                 <p className="empty">
                   Jadwal pemutaran akan diumumkan di sini. Kami ingin film ini diputar di ruang-ruang tempat ingatan itu hidup: kampung, kampus,

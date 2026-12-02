@@ -122,7 +122,7 @@ export default function PressKit() {
             <div className="pk-hero__isi">
               <p className="label">Press kit untuk media dan penyelenggara pemutaran</p>
               <h1 className="display pk-hero__judul">Ketika Ingatan <span>Mengering</span></h1>
-              <p className="display pk-hero__intl">{s.judulInternasional}</p>
+              <p className="judul pk-hero__intl">{s.judulInternasional}</p>
               <p className="pk-hero__logline">{LOGLINE}</p>
               <dl className="pk-fakta">
                 {FAKTA.map(([k, v]) => (
@@ -149,13 +149,13 @@ export default function PressKit() {
             <div className="row">
               <p className="row__label label">Sinopsis</p>
               <div className="row__body">
-                <h2 className="display h2">{s.tentang.judul}</h2>
+                <h2 className="judul h2">{s.tentang.judul}</h2>
                 <div className="pk-dua">
                   <div className="prose">
                     <p className="label">Sinopsis singkat</p>
                     <p className="lede">{SINGKAT}</p>
                   </div>
-                  <blockquote className="display pk-kutip">“Rumah, tanah, pekerjaan, ingatan, dan rasa aman tidak selalu kembali bersama surutnya air.”</blockquote>
+                  <blockquote className="judul pk-kutip">“Rumah, tanah, pekerjaan, ingatan, dan rasa aman tidak selalu kembali bersama surutnya air.”</blockquote>
                 </div>
                 <details className="pk-lipat" open>
                   <summary className="btn">Sinopsis lengkap <Ikon nama="arrow-down" ukuran={16} /></summary>
@@ -180,7 +180,7 @@ export default function PressKit() {
           <div className="dark__tex" aria-hidden="true" />
           <div className="wrap dark__in">
             <p className="label">Pernyataan pembuat film</p>
-            <p className="display pk-pernyataan__teks">
+            <p className="judul pk-pernyataan__teks">
               {s.pernyataan.pembuka} <span>{s.pernyataan.penutup}</span>
             </p>
             <p className="pk-pernyataan__kecil">Film ini kami kerjakan melalui jaringan pertemanan dan solidaritas, dengan komitmen untuk terus bekerja bersama di tengah kondisi sosial-ekonomi yang tidak mudah.</p>
@@ -192,20 +192,20 @@ export default function PressKit() {
             <div className="row">
               <p className="row__label label">Ko-kreasi dan kredit</p>
               <div className="row__body">
-                <h2 className="display h2">Mereka bukan saksi dari kejauhan.</h2>
+                <h2 className="judul h2">Mereka bukan saksi dari kejauhan.</h2>
                 <ul className="pk-ko">
                   {ko.orang.map((o) => (
                     <li key={o.nama}>
                       <img src={o.foto} alt="" loading="lazy" />
-                      <div><p className="display pk-nama">{o.nama}</p><p className="muted">{"baris" in o ? o.baris : ""}</p></div>
+                      <div><p className="judul pk-nama">{o.nama}</p><p className="muted">{"baris" in o ? o.baris : ""}</p></div>
                     </li>
                   ))}
                 </ul>
                 <dl className="pk-kredit">
-                  <div><dt className="label">Sebuah inisiatif</dt><dd className="display">{s.inisiator.nama}</dd></div>
-                  <div><dt className="label">{sutradara.peran}</dt><dd className="display">{sutradara.orang.map((o) => o.nama).join("\n")}</dd></div>
-                  <div><dt className="label">{ko.peran}</dt><dd className="display">{ko.orang.map((o) => o.nama).join("\n")}</dd></div>
-                  <div><dt className="label">{produser.peran}</dt><dd className="display">{produser.orang.map((o) => o.nama).join("\n")}</dd>{produser.keterangan && <p className="muted pk-kecil">{produser.keterangan}.</p>}</div>
+                  <div><dt className="label">Sebuah inisiatif</dt><dd className="judul">{s.inisiator.nama}</dd></div>
+                  <div><dt className="label">{sutradara.peran}</dt><dd className="judul">{sutradara.orang.map((o) => o.nama).join("\n")}</dd></div>
+                  <div><dt className="label">{ko.peran}</dt><dd className="judul">{ko.orang.map((o) => o.nama).join("\n")}</dd></div>
+                  <div><dt className="label">{produser.peran}</dt><dd className="judul">{produser.orang.map((o) => o.nama).join("\n")}</dd>{produser.keterangan && <p className="muted pk-kecil">{produser.keterangan}.</p>}</div>
                 </dl>
                 <p className="pk-catatan">Cara menulis kredit: <em>Ketika Ingatan Mengering</em> (The Drying Memory, 2026). Sutradara Muhammad Hendri. Sebuah inisiatif HUMANSIGHT.</p>
               </div>
@@ -218,28 +218,28 @@ export default function PressKit() {
             <div className="row">
               <p className="row__label label">Materi unduhan</p>
               <div className="row__body">
-                <h2 className="display h2">Poster, gambar, dan logo.</h2>
+                <h2 className="judul h2">Poster, gambar, dan logo.</h2>
                 <p className="pk-catatan">Klik gambar untuk membuka file resolusi penuh, atau unduh semuanya sekaligus dalam <a href={ZIP} download>satu file ZIP</a>.</p>
 
                 <div className="pk-grup">
-                  <h3 className="display pk-grup__judul">Poster dan key art</h3>
+                  <h3 className="judul pk-grup__judul">Poster dan key art</h3>
                   <div className="pk-grid pk-grid--lebar">{POSTER.map((b) => <Kartu key={b.file} b={b} />)}</div>
                   <p className="pk-catatan">Latar poster dan key art adalah ilustrasi yang dibuat dengan AI, bukan cuplikan film. Sertakan keterangan “Ilustrasi” bila dipakai di luar desain aslinya.</p>
                 </div>
 
                 <div className="pk-grup">
-                  <h3 className="display pk-grup__judul">Instagram</h3>
+                  <h3 className="judul pk-grup__judul">Instagram</h3>
                   <div className="pk-grid">{FEED.map((b) => <Kartu key={b.file} b={b} />)}</div>
                   <div className="pk-grid pk-grid--story">{STORY.map((b) => <Kartu key={b.file} b={b} />)}</div>
                 </div>
 
                 <div className="pk-grup">
-                  <h3 className="display pk-grup__judul">Banner dan thumbnail</h3>
+                  <h3 className="judul pk-grup__judul">Banner dan thumbnail</h3>
                   <div className="pk-grid pk-grid--lebar">{BANNER.map((b) => <Kartu key={b.file} b={b} />)}</div>
                 </div>
 
                 <div className="pk-grup">
-                  <h3 className="display pk-grup__judul">Logo, SVG vektor</h3>
+                  <h3 className="judul pk-grup__judul">Logo, SVG vektor</h3>
                   <div className="pk-logo">
                     {LOGO.map((l) => (
                       <a key={l.file} className={`pk-logo__item${l.gelap ? " pk-logo__item--gelap" : ""}`} href={`${PK}/logo/${l.file}.svg`} target="_blank" rel="noopener">
@@ -251,7 +251,7 @@ export default function PressKit() {
                 </div>
 
                 <div className="pk-grup">
-                  <h3 className="display pk-grup__judul">Foto ko-kreator dan tim</h3>
+                  <h3 className="judul pk-grup__judul">Foto ko-kreator dan tim</h3>
                   <div className="pk-grid pk-grid--foto">
                     {FOTO.map((f) => (
                       <a key={f.file} className="pk-item" href={`${PK}/foto-tim/${f.file}.jpg`} target="_blank" rel="noopener">
@@ -273,7 +273,7 @@ export default function PressKit() {
               <p className="row__label label">Ketentuan dan kontak</p>
               <div className="row__body pk-dua">
                 <div>
-                  <h2 className="display h3">Untuk media dan penyelenggara.</h2>
+                  <h2 className="judul h3">Untuk media dan penyelenggara.</h2>
                   <ul className="pk-aturan">
                     <li>Materi di halaman ini boleh dipakai untuk pemberitaan, ulasan, dan promosi pemutaran film <em>Ketika Ingatan Mengering</em>.</li>
                     <li>Tulis judul sebagai <strong>Ketika Ingatan Mengering</strong> (judul internasional: <strong>The Drying Memory</strong>) dan sebut HUMANSIGHT sebagai inisiator.</li>
@@ -282,7 +282,7 @@ export default function PressKit() {
                   </ul>
                 </div>
                 <div>
-                  <h2 className="display h3">Hubungi kami.</h2>
+                  <h2 className="judul h3">Hubungi kami.</h2>
                   <dl className="pk-kontak">
                     <div><dt className="label">Email</dt><dd><a href={`mailto:${s.email}`}>{s.email}</a></dd></div>
                     <div><dt className="label">Instagram film</dt><dd><a href={s.instagram} target="_blank" rel="noopener">@filmketikaingatanmengering</a></dd></div>

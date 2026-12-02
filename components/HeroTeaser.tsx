@@ -157,15 +157,17 @@ export function HeroTeaser({ pengantar, tagline, kredit, teaser }: {
         {hidup && (
           <div className="hx__media on-dark">
             {adaVideo ? (
-              <video autoPlay muted loop playsInline preload="auto" poster={teaser.poster || undefined}>
-                {teaser.webm && <source src={teaser.webm} type="video/webm" />}
-                {teaser.mp4 && <source src={teaser.mp4} type="video/mp4" />}
+              // Latar hero memakai potongan loop ringan tanpa suara dan tanpa subtitle;
+              // teaser penuh baru dimuat saat tombol "Putar" ditekan.
+              <video autoPlay muted loop playsInline preload="auto" poster={teaser.loopPoster || teaser.poster || undefined}>
+                {teaser.loopWebm && <source src={teaser.loopWebm} type="video/webm" />}
+                {(teaser.loopMp4 || teaser.mp4) && <source src={teaser.loopMp4 || teaser.mp4} type="video/mp4" />}
               </video>
             ) : (
               <img src={teaser.poster} alt="" />
             )}
             <div className="hx__end">
-              <p className="display hx__tagline">{tagline}</p>
+              <p className="judul hx__tagline">{tagline}</p>
               <button type="button" className="btn btn--solid" onClick={() => setLayar(true)}>
                 <Ikon nama="play" ukuran={16} /> Putar teaser {adaVideo ? "dengan suara" : ""}
               </button>
