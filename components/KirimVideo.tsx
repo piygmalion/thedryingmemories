@@ -23,6 +23,7 @@ function bacaDurasi(file: File): Promise<number | null> {
 
 export function KirimVideo({ aktif, email, batasMB, batasDetik }: { aktif: boolean; email: string; batasMB: number; batasDetik: number }) {
   const [k, setK] = useState<Keadaan>({ tahap: "isi" });
+  const [namaBerkas, setNamaBerkas] = useState("");
 
   if (!aktif) {
     return (
@@ -112,10 +113,22 @@ export function KirimVideo({ aktif, email, batasMB, batasDetik }: { aktif: boole
       </label>
       <label className="field full">
         <span className="lbl">Video (maks. {Math.round(batasDetik / 60)} menit, {batasMB} MB, sebaiknya vertikal)</span>
-        <input name="video" type="file" accept="video/*" required />
+        {/* Tombol berkas bawaan browser memakai bahasa sistem ("Choose File"); ini versi berbahasa Indonesia. */}
+        <span className="berkas">
+          <input
+            className="berkas__input"
+            name="video"
+            type="file"
+            accept="video/*"
+            required
+            onChange={(e) => setNamaBerkas(e.currentTarget.files?.[0]?.name ?? "")}
+          />
+          <span className="berkas__tombol" aria-hidden="true">Pilih video</span>
+          <span className="berkas__nama" aria-hidden="true">{namaBerkas || "Belum ada video dipilih"}</span>
+        </span>
       </label>
       {/* Jebakan bot: dibiarkan kosong oleh manusia */}
-      <input name="situs" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: -9999 }} />
+      <input name="situs" tabIndex={-1} autoComplete="off" aria-hidden="true" aria-label="Biarkan kosong" style={{ position: "absolute", left: -9999 }} />
       <label className="check full">
         <input type="checkbox" name="persetujuan" required />
         <span>

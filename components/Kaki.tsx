@@ -28,7 +28,7 @@ export function Kaki() {
       </div>
       <div className="kaki__tengah">
         <p className="kaki__ajak">Tulis kepada kami</p>
-        <a className="display kaki__surel" href={`mailto:${s.email}`}>
+        <a className="judul kaki__surel" href={`mailto:${s.email}`}>
           <span>{s.email.split("@")[0]}</span><span>@{s.email.split("@")[1]}</span>
         </a>
         <SalinSurel surel={s.email} />

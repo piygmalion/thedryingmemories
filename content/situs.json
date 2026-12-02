@@ -17,7 +17,10 @@
     "keterangan": "Teaser resmi. Trailer penuh menyusul.",
     "mp4": "/video/teaser.mp4",
     "webm": "/video/teaser.webm",
-    "poster": "/video/poster.webp"
+    "poster": "/video/poster.webp",
+    "loopMp4": "/video/hero-loop.mp4",
+    "loopWebm": "/video/hero-loop.webm",
+    "loopPoster": "/video/hero-loop.webp"
   },
   "pitaBerjalan": "Bencana tidak berakhir ketika ia berhenti diberitakan, tetapi ketika ia berhenti dipikirkan",
   "tentang": {
