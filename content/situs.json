@@ -357,6 +357,11 @@
         "nama": "Sakarupa",
         "gaya": "display",
         "logo": "/assets/mitra/sakarupa.png"
+      },
+      {
+        "nama": "Laboratorium Seni Aceh Rakitan",
+        "gaya": "display",
+        "logo": "/assets/mitra/laboratorium-seni-aceh-rakitan.png"
       }
     ]
   },
