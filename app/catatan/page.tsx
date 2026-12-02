@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Kaki } from "@/components/Kaki";
 import { Ajakan } from "@/components/catatan/Ajakan";
-import { adaCatatan, daftarCatatan, kategoriBerisi, kelompokBulan, slugKategori, tanggalTitik, waktuBaca } from "@/lib/catatan";
+import { SampulTeks } from "@/components/catatan/SampulTeks";
+import { daftarCatatan, kategoriBerisi, kelompokBulan, slugKategori, tanggalTitik, waktuBaca } from "@/lib/catatan";
 import "./catatan.css";
 
 export const metadata: Metadata = {
@@ -12,12 +13,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/catatan" },
 };
 
+export const revalidate = 600;
+
 type Props = { searchParams: Promise<{ kategori?: string }> };
 
 export default async function Catatan({ searchParams }: Props) {
   const { kategori } = await searchParams;
-  const semua = daftarCatatan();
-  const daftarKategori = kategoriBerisi();
+  const semua = await daftarCatatan();
+  const daftarKategori = await kategoriBerisi();
   const aktif = daftarKategori.find((k) => slugKategori(k) === kategori);
   const tersaring = aktif ? semua.filter((t) => t.kategori === aktif) : semua;
   const sorotan = aktif ? undefined : semua.find((t) => t.sorotan) ?? semua[0];
@@ -26,7 +29,7 @@ export default async function Catatan({ searchParams }: Props) {
 
   return (
     <>
-      <Header aktif="/catatan" catatan={adaCatatan()} />
+      <Header aktif="/catatan" catatan={semua.length > 0} />
 
       <main className="ct">
         <header className="ct-kepala wrap">
@@ -68,9 +71,13 @@ export default async function Catatan({ searchParams }: Props) {
             {sorotan && (
               <section className="wrap ct-sorot" aria-label="Sorotan">
                 <a className="ct-sorot__kartu ct-baris" href={`/catatan/${sorotan.slug}`}>
-                  <span className="ct-foto ct-sorot__foto">
-                    <img src={sorotan.sampul.kecil ?? sorotan.sampul.src} srcSet={sorotan.sampul.kecil ? `${sorotan.sampul.kecil} 800w, ${sorotan.sampul.src} 1600w` : undefined} sizes="(min-width: 1000px) 58vw, 100vw" alt="" />
-                    {sorotan.sampul.garisAir && (
+                  <span className={`ct-foto ct-sorot__foto${sorotan.sampul ? "" : " ct-foto--teks"}`}>
+                    {sorotan.sampul ? (
+                      <img src={sorotan.sampul.kecil ?? sorotan.sampul.src} srcSet={sorotan.sampul.kecil ? `${sorotan.sampul.kecil} 800w, ${sorotan.sampul.src} 1600w` : undefined} sizes="(min-width: 1000px) 58vw, 100vw" alt="" />
+                    ) : (
+                      <SampulTeks t={sorotan} />
+                    )}
+                    {sorotan.sampul?.garisAir && (
                       <>
                         <span className="ct-garis" aria-hidden="true" />
                         <span className="ct-garis__tanggal mono">garis air, {sorotan.sampul.garisAir}</span>
@@ -105,7 +112,7 @@ export default async function Catatan({ searchParams }: Props) {
                       {isi.map((t) => (
                         <li key={t.slug}>
                           <a className="ct-baris ct-item" href={`/catatan/${t.slug}`}>
-                            <span className="ct-foto ct-item__foto"><img src={t.sampul.kecil ?? t.sampul.src} alt="" loading="lazy" /></span>
+                            <span className={`ct-foto ct-item__foto${t.sampul ? "" : " ct-foto--teks"}`}>{t.sampul ? <img src={t.sampul.kecil ?? t.sampul.src} alt="" loading="lazy" /> : <SampulTeks t={t} kecil />}</span>
                             <span className="ct-item__teks">
                               <span className="label">{t.kategori}</span>
                               <span className="ct-item__judul ct-judul-tautan">{t.judul}</span>

@@ -104,14 +104,16 @@ function Kartu({ b }: { b: Berkas }) {
   );
 }
 
-export default function PressKit() {
+export const revalidate = 600;
+
+export default async function PressKit() {
   const [, produser, ko] = s.tim;
   const sutradara = s.tim[0];
   const lengkap = [...s.tentang.paragraf, s.pernyataan.catatan];
 
   return (
     <>
-      <Header aktif="/press-kit" catatan={adaCatatan()} />
+      <Header aktif="/press-kit" catatan={await adaCatatan()} />
 
       <main className="pk">
         <header className="section pk-hero">

@@ -3,32 +3,35 @@ import { notFound } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Kaki } from "@/components/Kaki";
 import { Ajakan } from "@/components/catatan/Ajakan";
+import { SampulTeks } from "@/components/catatan/SampulTeks";
 import { Bagikan, BilahBaca } from "@/components/catatan/Interaksi";
-import { adaCatatan, cariCatatan, daftarCatatan, idBagian, slugKategori, tanggalTitik, waktuBaca } from "@/lib/catatan";
+import { cariCatatan, daftarCatatan, idBagian, slugKategori, tanggalTitik, waktuBaca } from "@/lib/catatan";
 import "../catatan.css";
+
+export const revalidate = 600;
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return daftarCatatan().map((t) => ({ slug: t.slug }));
+export async function generateStaticParams() {
+  return (await daftarCatatan()).map((t) => ({ slug: t.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const t = cariCatatan((await params).slug);
+  const t = await cariCatatan((await params).slug);
   if (!t) return {};
   return {
     title: t.judul,
     description: t.ringkas,
     alternates: { canonical: `/catatan/${t.slug}` },
-    openGraph: { type: "article", title: t.judul, description: t.ringkas, publishedTime: t.tanggal, images: [{ url: t.sampul.src }] },
+    openGraph: { type: "article", title: t.judul, description: t.ringkas, publishedTime: t.tanggal, images: t.sampul ? [{ url: t.sampul.src }] : undefined },
   };
 }
 
 export default async function Artikel({ params }: Props) {
-  const t = cariCatatan((await params).slug);
+  const t = await cariCatatan((await params).slug);
   if (!t) notFound();
 
-  const semua = daftarCatatan();
+  const semua = await daftarCatatan();
   const i = semua.indexOf(t);
   const lebihBaru = semua[i - 1];
   const lebihLama = semua[i + 1];
@@ -38,7 +41,7 @@ export default async function Artikel({ params }: Props) {
 
   return (
     <>
-      <Header aktif="/catatan" catatan={adaCatatan()} />
+      <Header aktif="/catatan" catatan />
       <BilahBaca />
 
       <main className="ct">
@@ -60,7 +63,7 @@ export default async function Artikel({ params }: Props) {
             </div>
           </header>
 
-          <figure className="wrap ct-art__sampul">
+          {t.sampul && <figure className="wrap ct-art__sampul">
             <span className="ct-foto">
               <img src={t.sampul.src} srcSet={t.sampul.kecil ? `${t.sampul.kecil} 800w, ${t.sampul.src} 1600w` : undefined} sizes="100vw" alt={t.sampul.alt} />
               {t.sampul.garisAir && (
@@ -71,9 +74,9 @@ export default async function Artikel({ params }: Props) {
               )}
             </span>
             {t.sampul.keterangan && <figcaption className="label">{t.sampul.keterangan}</figcaption>}
-          </figure>
+          </figure>}
 
-          <div className="wrap ct-art__badan">
+          <div className={`wrap ct-art__badan${t.sampul ? "" : " ct-art__badan--tanpa-sampul"}`}>
             <aside className="ct-art__samping">
               {daftarIsi.length > 1 && (
                 <nav aria-labelledby="daftar-isi" className="ct-isi">
@@ -156,7 +159,7 @@ export default async function Artikel({ params }: Props) {
               {lain.map((x) => (
                 <li key={x.slug}>
                   <a className="ct-baris ct-kartu" href={`/catatan/${x.slug}`}>
-                    <span className="ct-foto ct-kartu__foto"><img src={x.sampul.kecil ?? x.sampul.src} alt="" loading="lazy" /></span>
+                    <span className={`ct-foto ct-kartu__foto${x.sampul ? "" : " ct-foto--teks"}`}>{x.sampul ? <img src={x.sampul.kecil ?? x.sampul.src} alt="" loading="lazy" /> : <SampulTeks t={x} kecil />}</span>
                     <span className="label">{x.kategori}</span>
                     <span className="ct-item__judul ct-judul-tautan">{x.judul}</span>
                     <time className="mono muted" dateTime={x.tanggal}>{tanggalTitik(x.tanggal)}</time>

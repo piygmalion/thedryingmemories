@@ -124,6 +124,67 @@ export async function kurasiKiriman(form: FormData) {
   selesai("/admin/kiriman", status === "disetujui" ? "Kiriman tampil di arsip warga." : "Status kiriman diperbarui.");
 }
 
+// ---------- Tulisan untuk Catatan ----------
+function buatSlug(judul: string): string {
+  return judul.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 70) || "catatan";
+}
+
+/** Simpan suntingan, lalu jalankan aksi kurasi: setujui, terbitkan, tarik, tolak, atau kembalikan ke antrean. */
+export async function kurasiTulisan(form: FormData) {
+  await wajibAdmin();
+  const sb = supabaseAdmin();
+  const id = t(form, "id");
+  const aksi = t(form, "aksi") ?? "simpan";
+  const judul = t(form, "judul");
+  const isi = t(form, "isi");
+  if (!judul || !isi) selesai("/admin/tulisan", "Judul dan isi wajib diisi.");
+
+  const data: Record<string, unknown> = {
+    judul,
+    isi,
+    ringkas: t(form, "ringkas"),
+    kategori: t(form, "kategori") ?? "Suara warga",
+    sampul_url: t(form, "sampul_url"),
+    sampul_keterangan: t(form, "sampul_keterangan"),
+    catatan_kurator: t(form, "catatan_kurator"),
+    tampil_nama: form.get("tampil_nama") === "on",
+  };
+  if (!id) {
+    // Tulisan baru dari tim, langsung disetujui (belum terbit).
+    data.sumber = "tim";
+    data.nama = t(form, "nama") ?? "Tim Ketika Ingatan Mengering";
+    data.persetujuan = true;
+    data.tampil_nama = true;
+    data.status = aksi === "terbit" ? "terbit" : "disetujui";
+  } else {
+    const status = { setujui: "disetujui", tarik: "disetujui", tolak: "ditolak", antre: "menunggu", terbit: "terbit" }[aksi];
+    if (status) data.status = status;
+  }
+
+  if (data.status === "terbit") {
+    const lama = id ? (await sb.from("tulisan").select("slug,terbit_pada").eq("id", id).single()).data : null;
+    let slug = lama?.slug ?? buatSlug(judul!);
+    if (!lama?.slug) {
+      const { data: bentrok } = await sb.from("tulisan").select("id").eq("slug", slug).limit(1);
+      if (bentrok?.length) slug = `${slug}-${Math.random().toString(36).slice(2, 6)}`;
+    }
+    data.slug = slug;
+    data.terbit_pada = lama?.terbit_pada ?? new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10);
+  }
+
+  const { error } = id ? await sb.from("tulisan").update(data).eq("id", id) : await sb.from("tulisan").insert(data);
+  if (error) selesai("/admin/tulisan", `Gagal menyimpan: ${error.message}`);
+  revalidatePath("/", "layout");
+  const pesan = {
+    terbit: "Tulisan terbit di Catatan.",
+    tarik: "Tulisan ditarik dari Catatan.",
+    setujui: "Tulisan disetujui. Terbitkan bila sudah siap.",
+    tolak: "Tulisan ditolak.",
+    antre: "Tulisan dikembalikan ke antrean.",
+  }[aksi] ?? "Perubahan tersimpan.";
+  selesai("/admin/tulisan", pesan);
+}
+
 // ---------- Agen draf posting ----------
 export async function mintaDraf(form: FormData) {
   await wajibAdmin();

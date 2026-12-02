@@ -73,3 +73,24 @@ export type Posting = {
   galat: string | null;
   disetujui_at: string | null;
 };
+
+export type TulisanWarga = {
+  id: string;
+  created_at: string;
+  sumber: "warga" | "tim";
+  nama: string;
+  kontak: string | null;
+  lokasi: string | null;
+  judul: string;
+  isi: string;
+  ringkas: string | null;
+  kategori: string;
+  sampul_url: string | null;
+  sampul_keterangan: string | null;
+  persetujuan: boolean;
+  tampil_nama: boolean;
+  status: "menunggu" | "disetujui" | "terbit" | "ditolak";
+  slug: string | null;
+  terbit_pada: string | null;
+  catatan_kurator: string | null;
+};

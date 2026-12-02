@@ -192,3 +192,11 @@
   .ct-urut__kanan { padding: 20px 0 !important; align-items: flex-start; text-align: left; }
   .ct-urut > * { padding: 20px 0; }
 }
+
+/* Sampul tanpa foto (tulisan warga) */
+.ct-foto--teks { background: var(--charcoal); }
+.ct-sampul-teks { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-3); padding: clamp(12px, 3vw, 40px); color: var(--paper); }
+.ct-sampul-teks__garis { position: absolute; left: 0; right: 0; top: 38%; border-top: 1px solid rgba(219, 227, 189, .55); }
+.ct-sampul-teks__label { font-style: italic; font-size: clamp(13px, 1.2vw, 17px); color: #dbe3bd; position: relative; }
+.ct-sampul-teks__kutip { position: relative; font-size: clamp(20px, 2.2vw, 32px); line-height: 1.25; max-width: 22em; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.ct-art__badan--tanpa-sampul { padding-top: var(--s-7); }

@@ -2,19 +2,21 @@ import { semua } from "@/lib/admin-data";
 import { PerluSupabase, fmtTanggal } from "@/lib/admin-ui";
 import { agenAktif } from "@/lib/agen";
 import { instagramAktif } from "@/lib/instagram";
-import type { Kiriman, Pemutaran, Posting, RencanaKonten } from "@/lib/types";
+import type { Kiriman, Pemutaran, Posting, RencanaKonten, TulisanWarga } from "@/lib/types";
 
 export default async function Ringkasan() {
-  const [jadwal, kiriman, posting, konten] = await Promise.all([
+  const [jadwal, kiriman, posting, konten, tulisan] = await Promise.all([
     semua<Pemutaran>("jadwal", "tanggal", true),
     semua<Kiriman>("kiriman", "created_at"),
     semua<Posting>("posting", "created_at"),
     semua<RencanaKonten>("rencana_konten", "tanggal", true),
+    semua<TulisanWarga>("tulisan", "created_at"),
   ]);
   const hariIni = new Date().toISOString().slice(0, 10);
   const angka = [
     ["Pemutaran mendatang", jadwal.filter((j) => j.tanggal >= hariIni).length, "/admin/jadwal"],
     ["Video menunggu kurasi", kiriman.filter((k) => k.status === "menunggu").length, "/admin/kiriman"],
+    ["Tulisan menunggu kurasi", tulisan.filter((w) => w.status === "menunggu").length, "/admin/tulisan"],
     ["Draf posting perlu ditinjau", posting.filter((p) => p.status === "draf").length, "/admin/posting"],
     ["Disetujui, belum terbit", posting.filter((p) => p.status === "disetujui").length, "/admin/posting"],
   ] as const;

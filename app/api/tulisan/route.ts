@@ -1,0 +1,48 @@
+import { NextResponse } from "next/server";
+import { supabaseAdmin, supabaseAktif } from "@/lib/supabase";
+import { BATAS_TULISAN } from "@/lib/batas";
+
+function teks(v: unknown, maks: number): string | null {
+  if (typeof v !== "string") return null;
+  const t = v.trim().slice(0, maks);
+  return t || null;
+}
+
+/** Kiriman tulisan warga. Disimpan dengan status "menunggu" sampai dikurasi di /admin/tulisan. */
+export async function POST(req: Request) {
+  if (!supabaseAktif()) return NextResponse.json({ error: "Pengiriman tulisan belum aktif." }, { status: 503 });
+  let b: Record<string, unknown>;
+  try {
+    b = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Data tidak valid." }, { status: 400 });
+  }
+  if (b.situs) return NextResponse.json({ error: "Ditolak." }, { status: 400 }); // bot
+  const nama = teks(b.nama, 120);
+  const kontak = teks(b.kontak, 160);
+  const judul = teks(b.judul, 160);
+  const isi = typeof b.isi === "string" ? b.isi.replace(/\r\n/g, "\n").trim() : "";
+  if (!nama || !kontak) return NextResponse.json({ error: "Nama dan kontak wajib diisi." }, { status: 400 });
+  if (!judul) return NextResponse.json({ error: "Judul wajib diisi." }, { status: 400 });
+  if (isi.length < BATAS_TULISAN.min)
+    return NextResponse.json({ error: `Tulisan terlalu pendek. Tulis minimal ${BATAS_TULISAN.min} karakter.` }, { status: 400 });
+  if (isi.length > BATAS_TULISAN.maks)
+    return NextResponse.json({ error: `Tulisan terlalu panjang. Maksimal ${BATAS_TULISAN.maks.toLocaleString("id-ID")} karakter.` }, { status: 400 });
+  if (b.persetujuan !== true) return NextResponse.json({ error: "Persetujuan wajib dicentang." }, { status: 400 });
+
+  const { error } = await supabaseAdmin().from("tulisan").insert({
+    sumber: "warga",
+    nama,
+    kontak,
+    lokasi: teks(b.lokasi, 160),
+    judul,
+    isi,
+    persetujuan: true,
+    tampil_nama: b.tampil_nama === true,
+  });
+  if (error) {
+    console.error("tulisan:", error.message);
+    return NextResponse.json({ error: "Gagal menyimpan tulisan. Coba lagi sebentar lagi." }, { status: 500 });
+  }
+  return NextResponse.json({ ok: true });
+}
