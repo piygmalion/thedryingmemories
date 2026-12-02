@@ -659,3 +659,13 @@ details.more[open] summary { display: none; }
 .pendukung__grid .pendukung__logo { width: 70%; height: 62%; }
 .pendukung__grid .merek { max-width: 11ch; text-align: center; }
 @media (max-width: 700px) { .pendukung__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Pilihan kirim video atau tulisan */
+.kirim-arsip { display: flex; flex-direction: column; gap: var(--s-4); }
+.kirim-arsip__pilih { display: inline-flex; align-self: flex-start; border: 1px solid currentColor; border-radius: 999px; padding: 3px; gap: 2px; }
+.kirim-arsip__pilih button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; font-size: 16px; font-weight: 500; }
+.kirim-arsip__pilih button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.on-dark .kirim-arsip__pilih button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+.kirim-arsip__ket { margin: 0; font-style: italic; font-size: 16px; opacity: .85; }
+.tulisan__isi { min-height: 260px !important; line-height: 1.6; }
+.tulisan__hitung { opacity: .8; }

@@ -2,12 +2,13 @@ import { Header } from "@/components/Header";
 import { HeroTeaser } from "@/components/HeroTeaser";
 import { Preloader } from "@/components/Preloader";
 import { TutupPernyataan } from "@/components/TutupPernyataan";
-import { KirimVideo } from "@/components/KirimVideo";
+import { KirimArsip } from "@/components/KirimArsip";
 import { Ikon } from "@/components/Ikon";
 import { Reveal } from "@/components/Reveal";
 import { Kaki } from "@/components/Kaki";
 import { ambilArsipWarga, ambilJadwal, situs, tanggalPanjang } from "@/lib/content";
 import { supabaseAktif } from "@/lib/supabase";
+import { adaCatatan } from "@/lib/catatan";
 
 // Arsip hidup: data jadwal dan arsip warga diperbarui tiap 10 menit.
 export const revalidate = 600;
@@ -21,7 +22,7 @@ export default async function Beranda() {
   return (
     <>
       <Preloader judul={s.judul} label={s.labelGerakan} />
-      <Header />
+      <Header catatan={await adaCatatan()} />
       <Reveal />
 
       <main>
@@ -187,7 +188,7 @@ export default async function Beranda() {
               <p className="bergerak__ajakan">{s.ikutBergerak.ajakan}</p>
             </div>
             <div className="bergerak__isian">
-              <KirimVideo aktif={supabaseAktif()} email={s.email} batasMB={s.ikutBergerak.batasUkuranMB} batasDetik={s.ikutBergerak.batasDurasiDetik} />
+              <KirimArsip aktif={supabaseAktif()} email={s.email} batasMB={s.ikutBergerak.batasUkuranMB} batasDetik={s.ikutBergerak.batasDurasiDetik} />
             </div>
             {arsip.length > 0 && (
               <div className="archive">

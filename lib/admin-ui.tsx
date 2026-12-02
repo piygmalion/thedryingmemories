@@ -12,7 +12,7 @@ export function PerluSupabase() {
     <div className="banner">
       <strong>Database belum terhubung.</strong> Halaman ini butuh Supabase untuk menyimpan data. Isi{" "}
       <code>NEXT_PUBLIC_SUPABASE_URL</code>, <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, dan <code>SUPABASE_SERVICE_ROLE_KEY</code> di
-      Vercel, lalu jalankan <code>supabase/migrations/0001_cms.sql</code>.
+      Vercel, lalu jalankan file di <code>supabase/migrations/</code> secara berurutan.
     </div>
   );
 }

@@ -37,7 +37,7 @@ export function KirimVideo({ aktif, email, batasMB, batasDetik }: { aktif: boole
   if (k.tahap === "selesai") {
     return (
       <p className="status" role="status">
-        Terima kasih. Kirimanmu sudah kami terima dan akan kami baca dulu sebelum tampil di arsip warga.
+        Terima kasih. Videomu sudah kami terima dan akan kami tinjau sebelum masuk ke arsip warga.
       </p>
     );
   }

@@ -1,0 +1,74 @@
+{
+  "kategori": ["Proses film", "Suara warga", "Pemutaran", "Liputan"],
+  "tulisan": [
+    {
+      "slug": "satu-tahun-setelah-26-november",
+      "draf": true,
+      "sorotan": true,
+      "judul": "Satu tahun setelah 26 November",
+      "kategori": "Proses film",
+      "tanggal": "2026-11-26",
+      "penulis": "Tim Ketika Ingatan Mengering",
+      "ringkas": "Rumah, tanah, pekerjaan, ingatan, dan rasa aman tidak selalu kembali bersama surutnya air.",
+      "sampul": {
+        "src": "/assets/foto/foto-03-1600.webp",
+        "kecil": "/assets/foto/foto-03-800.webp",
+        "alt": "Tebing sungai runtuh sampai ke bibir halaman rumah.",
+        "keterangan": "Tebing sungai runtuh sampai ke bibir halaman rumah.",
+        "garisAir": "26.11.2025"
+      },
+      "isi": [
+        { "t": "p", "teks": "Hampir satu tahun sejak banjir ekologis melanda Sumatra pada 26 November 2025, banyak warga masih berhadapan dengan kehidupan yang belum pulih. Rumah, tanah, pekerjaan, ingatan, dan rasa aman tidak selalu kembali bersama surutnya air." },
+        { "t": "p", "teks": "Sementara perhatian publik perlahan berpindah, pertanyaan tentang pemulihan dan keadilan masih tertinggal." },
+        { "t": "h", "teks": "Air datang lagi" },
+        { "t": "p", "teks": "Pada November 2026, banjir kembali datang ke Aceh. Ingatan tentang bencana sebelumnya seakan kembali basah, memperlihatkan bahwa sesuatu dalam hubungan kita dengan alam, kampung, dan kehidupan telah mengalami kerusakan yang lebih dalam." },
+        { "t": "kutip", "teks": "Bukan sejarah dari mereka yang memenangkan narasi, tetapi sejarah dari mereka yang masih hidup di dalam akibatnya.", "sumber": "Dari pernyataan film" },
+        { "t": "h", "teks": "Yang tidak masuk statistik" },
+        { "t": "p", "teks": "Melalui arsip pribadi, wawancara, partisipasi, dan ko-kreasi, Ketika Ingatan Mengering tidak berusaha mengunci bencana ke dalam satu kesimpulan. Ia memberi ruang bagi cerita-cerita yang mungkin tidak tercatat dalam laporan resmi, tidak masuk ke dalam statistik, dan tidak selalu hadir dalam ingatan kolektif bangsa." },
+        { "t": "foto", "src": "/assets/foto/foto-04-1600.webp", "lebar": 1600, "tinggi": 896, "alt": "Warga menyeberang lewat sisa jembatan, memikul barang.", "keterangan": "Warga menyeberang lewat sisa jembatan, memikul apa yang masih bisa dibawa." }
+      ],
+      "sumber": ["Sinopsis film Ketika Ingatan Mengering, 2026."]
+    },
+    {
+      "slug": "bukan-saksi-dari-kejauhan",
+      "draf": true,
+      "judul": "Bukan saksi dari kejauhan",
+      "kategori": "Proses film",
+      "tanggal": "2026-11-18",
+      "penulis": "Tim Ketika Ingatan Mengering",
+      "ringkas": "Film ini berangkat dari ingatan Muhammad Habibi, Shafira Maulizar, dan Arifa Safura. Mereka terlibat, bergerak, merawat, menyelidiki, membantu, dan mengalami.",
+      "sampul": {
+        "src": "/assets/foto/foto-05-1600.webp",
+        "kecil": "/assets/foto/foto-05-800.webp",
+        "alt": "Relawan mengantar tangki air bersih dengan perahu karet.",
+        "keterangan": "Relawan mengantar tangki air bersih dengan perahu karet."
+      },
+      "isi": [
+        { "t": "p", "teks": "Film ini berangkat dari ingatan tiga karakter: Muhammad Habibi, Shafira Maulizar, dan Arifa Safura. Mereka bukan sekadar saksi yang berada di luar peristiwa. Mereka terlibat, bergerak, merawat, menyelidiki, membantu, dan mengalami." },
+        { "t": "h", "teks": "Merajut catatan bersama" },
+        { "t": "p", "teks": "Dari kerja-kerja solidaritas #WargaBantuWarga, suara tentang luka ekologis kampung halaman, hingga penyelidikan dan praktik penciptaan seni Menunda Karam, film ini merajut pengalaman personal menjadi catatan bersama." }
+      ],
+      "sumber": ["Sinopsis film Ketika Ingatan Mengering, 2026."]
+    },
+    {
+      "slug": "ingatan-dirawat-bersama",
+      "draf": true,
+      "judul": "Ingatan hanya bertahan jika dirawat bersama",
+      "kategori": "Suara warga",
+      "tanggal": "2026-10-21",
+      "penulis": "Tim Ketika Ingatan Mengering",
+      "ringkas": "Film ini hanya potret kecil. Di luar bingkainya, masih banyak warga yang hidupnya belum pulih, dan cerita mereka belum terekam.",
+      "sampul": {
+        "src": "/assets/foto/foto-06-1600.webp",
+        "kecil": "/assets/foto/foto-06-800.webp",
+        "alt": "Satu keluarga berjalan pulang di antara kayu yang dibawa banjir.",
+        "keterangan": "Satu keluarga berjalan pulang di antara kayu yang dibawa banjir."
+      },
+      "isi": [
+        { "t": "p", "teks": "Film ini hanya potret kecil. Di luar bingkainya, masih banyak warga yang hidupnya belum pulih, dan cerita mereka belum terekam." },
+        { "t": "p", "teks": "Website ini adalah arsip yang terus tumbuh. Kirimkan video pendek tentang mereka yang belum pulih di sekitarmu: rumah yang belum kembali, kebun yang belum bisa ditanami, keseharian yang masih berjuang. Setiap kiriman menjadi bagian dari arsip warga." }
+      ],
+      "sumber": []
+    }
+  ]
+}

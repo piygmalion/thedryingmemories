@@ -1,9 +1,11 @@
 import { Ikon } from "./Ikon";
 import { SalinSurel } from "./SalinSurel";
 import { situs as s } from "@/lib/content";
+import { adaCatatan } from "@/lib/catatan";
 
 /** Kaki halaman gelap, dipakai di beranda dan halaman press kit. */
-export function Kaki() {
+export async function Kaki() {
+  const ada = await adaCatatan();
   return (
   <footer id="kontak" className="kaki on-dark">
     <span className="kaki__hantu display" aria-hidden="true">Ingatan</span>
@@ -23,6 +25,7 @@ export function Kaki() {
           <li><a href="/#pendukung">Pendukung</a></li>
           <li><a href="/#bergerak">Ikut bergerak</a></li>
           <li><a href="/#tonton">Tonton</a></li>
+          {ada && <li><a href="/catatan">Catatan</a></li>}
           <li><a href="/press-kit">Press kit</a></li>
         </ul>
       </div>

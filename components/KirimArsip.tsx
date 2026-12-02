@@ -1,0 +1,34 @@
+"use client";
+import { useEffect, useState } from "react";
+import { KirimVideo } from "./KirimVideo";
+import { KirimTulisan } from "./KirimTulisan";
+
+type Jenis = "video" | "tulisan";
+
+/** Pilihan kirim video atau tulisan ke arsip warga. Tulisan yang dikurasi terbit di Catatan. */
+export function KirimArsip(p: { aktif: boolean; email: string; batasMB: number; batasDetik: number; awal?: Jenis }) {
+  const [jenis, setJenis] = useState<Jenis>(p.awal ?? "video");
+  // Tautan seperti /kirim?jenis=tulisan atau /#kirim-tulisan membuka tab tulisan.
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("jenis");
+    if (q === "tulisan" || window.location.hash === "#kirim-tulisan") setJenis("tulisan");
+  }, []);
+
+  return (
+    <div className="kirim-arsip">
+      <div className="kirim-arsip__pilih" role="group" aria-label="Apa yang ingin kamu kirim?">
+        {(["video", "tulisan"] as const).map((j) => (
+          <button key={j} type="button" aria-pressed={jenis === j} onClick={() => setJenis(j)}>
+            {j === "video" ? "Kirim video" : "Kirim tulisan"}
+          </button>
+        ))}
+      </div>
+      <p className="kirim-arsip__ket">
+        {jenis === "video"
+          ? `Video pendek, maksimal ${Math.round(p.batasDetik / 60)} menit. Yang dikurasi tampil di arsip warga.`
+          : "Cerita, kesaksian, atau catatanmu sendiri. Yang dikurasi terbit di Catatan."}
+      </p>
+      {jenis === "video" ? <KirimVideo aktif={p.aktif} email={p.email} batasMB={p.batasMB} batasDetik={p.batasDetik} /> : <KirimTulisan aktif={p.aktif} email={p.email} />}
+    </div>
+  );
+}

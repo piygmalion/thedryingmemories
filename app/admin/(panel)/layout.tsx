@@ -12,6 +12,7 @@ const MENU = [
   ["/admin/konten", "Rencana konten"],
   ["/admin/posting", "Agen posting"],
   ["/admin/kiriman", "Video warga"],
+  ["/admin/tulisan", "Tulisan warga"],
 ] as const;
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
