@@ -1,0 +1,111 @@
+import "server-only";
+import { supabaseAdmin, supabaseAktif } from "@/lib/supabase";
+
+/** Bucket publik Supabase Storage tempat semua materi press kit disimpan. */
+export const BUCKET_PRESS_KIT = "press-kit";
+
+const URL_SUPABASE = (process.env.NEXT_PUBLIC_SUPABASE_URL || "https://ckbphmhwoqpbtvjbkuow.supabase.co").replace(/\/$/, "");
+
+/** Akar URL publik bucket. Path file stabil: mengunggah ulang dengan nama sama menimpa file lama. */
+export const PK_URL = `${URL_SUPABASE}/storage/v1/object/public/${BUCKET_PRESS_KIT}`;
+
+/** URL publik satu file. `unduh` memaksa browser mengunduh (Content-Disposition: attachment). */
+export function pkUrl(path: string, unduh?: boolean | string): string {
+  const u = `${PK_URL}/${path.split("/").map(encodeURIComponent).join("/")}`;
+  if (!unduh) return u;
+  return `${u}?download=${typeof unduh === "string" ? encodeURIComponent(unduh) : ""}`;
+}
+
+export const PDF = "press-kit-ketika-ingatan-mengering.pdf";
+export const ZIP = "press-kit-ketika-ingatan-mengering.zip";
+
+export type Carousel = {
+  folder: string;
+  judul: string;
+  asal: string;
+  catatan?: string;
+  /** Awalan nama file Story pendamping di instagram/, mis. "story-menggugat-kepastian". */
+  story?: string;
+  slide: number;
+  jumlahStory: number;
+};
+
+/**
+ * Judul untuk carousel yang sudah dikenal. Folder baru di instagram/carousel-<slug>/
+ * tetap tampil otomatis dengan judul dari nama foldernya.
+ */
+const KENAL: Record<string, Pick<Carousel, "judul" | "asal" | "catatan">> = {
+  "carousel-daur-ulang-wacana": { judul: "Daur Ulang Wacana Tentang Bencana", asal: "Pernyataan produser" },
+  "carousel-ketidaknormalan": { judul: "Ketidaknormalan Menjadi Keseharian", asal: "Pernyataan sutradara" },
+  "carousel-menggugat-kepastian": {
+    judul: "Menggugat Kepastian",
+    asal: "Esai",
+    catatan: "Angka di esai ini adalah kondisi menjelang Idul Fitri 1447 H.",
+  },
+  "carousel-dua-abizar": {
+    judul: "Nama yang Dipanggil Dua Kali",
+    asal: "Feature, disadur dari Dialeksis.com",
+  },
+};
+const URUTAN = Object.keys(KENAL);
+
+/** Cadangan bila Storage tidak bisa dibaca (mis. tanpa kunci service role di lokal). */
+const CADANGAN: Carousel[] = [
+  { folder: "carousel-daur-ulang-wacana", slide: 10, jumlahStory: 0, ...KENAL["carousel-daur-ulang-wacana"] },
+  { folder: "carousel-ketidaknormalan", slide: 10, jumlahStory: 0, ...KENAL["carousel-ketidaknormalan"] },
+  { folder: "carousel-menggugat-kepastian", slide: 10, story: "story-menggugat-kepastian", jumlahStory: 5, ...KENAL["carousel-menggugat-kepastian"] },
+  { folder: "carousel-dua-abizar", slide: 10, story: "story-dua-abizar", jumlahStory: 5, ...KENAL["carousel-dua-abizar"] },
+];
+
+const judulDariSlug = (s: string) => {
+  const t = s.replace(/^carousel-/, "").replace(/-/g, " ");
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
+
+/** Baca daftar carousel dan Story langsung dari bucket. */
+export async function daftarCarousel(): Promise<Carousel[]> {
+  if (!supabaseAktif()) return CADANGAN;
+  try {
+    const st = supabaseAdmin().storage.from(BUCKET_PRESS_KIT);
+    const { data: isi, error } = await st.list("instagram", { limit: 1000, sortBy: { column: "name", order: "asc" } });
+    if (error || !isi) return CADANGAN;
+    const folder = isi.filter((e) => e.id === null && e.name.startsWith("carousel-")).map((e) => e.name);
+    const file = isi.filter((e) => e.id !== null).map((e) => e.name);
+    const hasil = await Promise.all(
+      folder.map(async (f): Promise<Carousel | null> => {
+        const { data } = await st.list(`instagram/${f}`, { limit: 100 });
+        const slide = (data ?? []).filter((e) => /^\d{2}\.jpg$/.test(e.name)).length;
+        if (!slide) return null;
+        const story = `story-${f.replace(/^carousel-/, "")}`;
+        const jumlahStory = file.filter((n) => new RegExp(`^${story}-\\d{2}\\.jpg$`).test(n)).length;
+        return {
+          folder: f,
+          slide,
+          story: jumlahStory ? story : undefined,
+          jumlahStory,
+          ...(KENAL[f] ?? { judul: judulDariSlug(f), asal: "Tulisan" }),
+        };
+      }),
+    );
+    const ada = hasil.filter((c): c is Carousel => c !== null);
+    if (!ada.length) return CADANGAN;
+    const pos = (f: string) => (URUTAN.includes(f) ? URUTAN.indexOf(f) : URUTAN.length);
+    return ada.sort((a, b) => pos(a.folder) - pos(b.folder) || a.folder.localeCompare(b.folder));
+  } catch {
+    return CADANGAN;
+  }
+}
+
+/** Info ukuran file PDF dan ZIP untuk label tombol. */
+export async function ukuranUtama(): Promise<{ pdf?: number; zip?: number }> {
+  if (!supabaseAktif()) return {};
+  try {
+    const { data } = await supabaseAdmin().storage.from(BUCKET_PRESS_KIT).list("", { limit: 100 });
+    const ukur = (n: string) => (data?.find((e) => e.name === n)?.metadata as { size?: number } | undefined)?.size;
+    return { pdf: ukur(PDF), zip: ukur(ZIP) };
+  } catch {
+    return {};
+  }
+}
+
+export const mb = (b?: number) => (b ? `${Math.max(1, Math.round(b / 1048576))} MB` : null);

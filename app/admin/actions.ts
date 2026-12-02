@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { buatSesi, cekSandi, hapusSesi, wajibAdmin } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase";
+import { BUCKET_PRESS_KIT } from "@/lib/press-kit";
 import { buatDraf } from "@/lib/agen";
 import { terbitkanPosting } from "@/lib/terbit";
 import type { Kampanye, Pemutaran, Posting, RencanaKonten } from "@/lib/types";
@@ -268,4 +269,36 @@ export async function terbitkanSekarang(form: FormData) {
   if (!p || p.status !== "disetujui") selesai("/admin/posting", "Hanya posting yang sudah disetujui yang bisa diterbitkan.");
   const hasil = await terbitkanPosting(p);
   selesai("/admin/posting", hasil);
+}
+
+// ---------- Press kit (bucket publik "press-kit") ----------
+const PATH_PK = /^(?!.*\.\.)(?!\/)[A-Za-z0-9._\-/ ]{1,200}$/;
+
+/** Signed upload URL (menimpa file lama) untuk tiap path; browser mengunggah langsung ke Storage. */
+export async function siapkanUnggahPressKit(paths: string[]): Promise<{ path: string; url?: string; galat?: string }[]> {
+  await wajibAdmin();
+  const st = supabaseAdmin().storage.from(BUCKET_PRESS_KIT);
+  return Promise.all(
+    paths.slice(0, 200).map(async (raw) => {
+      const path = raw.trim().replace(/\\/g, "/").replace(/\/{2,}/g, "/");
+      if (!PATH_PK.test(path)) return { path, galat: "Nama file tidak valid." };
+      const { data, error } = await st.createSignedUploadUrl(path, { upsert: true });
+      return error || !data ? { path, galat: error?.message ?? "Gagal." } : { path, url: data.signedUrl };
+    }),
+  );
+}
+
+export async function segarkanPressKit() {
+  await wajibAdmin();
+  revalidatePath("/press-kit");
+  revalidatePath("/admin/press-kit");
+}
+
+export async function hapusFilePressKit(form: FormData) {
+  await wajibAdmin();
+  const path = t(form, "path");
+  if (!path || !PATH_PK.test(path)) selesai("/admin/press-kit", "Gagal: path tidak valid.");
+  const { error } = await supabaseAdmin().storage.from(BUCKET_PRESS_KIT).remove([path!]);
+  revalidatePath("/press-kit");
+  selesai("/admin/press-kit", error ? `Gagal: ${error.message}` : `${path} dihapus.`);
 }
