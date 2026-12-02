@@ -3,6 +3,8 @@ import { Header } from "@/components/Header";
 import { Kaki } from "@/components/Kaki";
 import { Ajakan } from "@/components/catatan/Ajakan";
 import { SampulTeks } from "@/components/catatan/SampulTeks";
+import { Goresan } from "@/components/catatan/Goresan";
+import { hariSejakBanjir } from "@/lib/hari";
 import { daftarCatatan, kategoriBerisi, kelompokBulan, slugKategori, tanggalTitik, waktuBaca } from "@/lib/catatan";
 import "./catatan.css";
 
@@ -32,21 +34,36 @@ export default async function Catatan({ searchParams }: Props) {
       <Header aktif="/catatan" catatan={semua.length > 0} />
 
       <main className="ct">
-        <header className="ct-kepala wrap">
-          <div className="ct-kepala__kiri">
-            <p className="label">Arsip yang terus tumbuh</p>
-            <h1 className="judul ct-kepala__judul">Catatan</h1>
-          </div>
-          <div className="ct-kepala__kanan">
-            <p className="ct-kepala__lede">
-              Tulisan dari lapangan, dari ruang sunting, dan dari warga yang masih hidup di dalam akibat banjir 26 November 2025.
-            </p>
-            {terakhir && (
-              <p className="label">
-                Diperbarui setiap kali ada cerita baru. Terakhir <time className="mono" dateTime={terakhir}>{tanggalTitik(terakhir)}</time>
+        <header className="ct-kepala ct-kepala--foto wrap">
+          <figure className="ct-kepala__foto">
+            <img
+              src="/assets/foto/catatan-kepala-1600.webp"
+              srcSet="/assets/foto/catatan-kepala-800.webp 800w, /assets/foto/catatan-kepala-1600.webp 1600w"
+              sizes="100vw"
+              alt="Dua orang berjalan di atas lumpur di antara tumpukan kayu yang dibawa banjir."
+              fetchPriority="high"
+            />
+          </figure>
+          <div className="ct-kepala__isi">
+            <div className="ct-kepala__kiri">
+              <p className="label">Arsip yang terus tumbuh</p>
+              <h1 className="display ct-kepala__judul">Catatan</h1>
+            </div>
+            <div className="ct-kepala__kanan">
+              <p className="ct-kepala__lede">
+                Ada banyak cerita yang belum usai setahun setelah bencana. Catatan ini adalah kumpulan cerita tentang pulih yang tak kunjung tiba. Arsip atas pengabaian dan surutnya perhatian.
               </p>
-            )}
+              <p className="ct-kepala__ajak">
+                Ceritamu juga bagian dari arsip ini. <a href="/kirim?jenis=tulisan">Kirim tulisan</a>
+              </p>
+              {terakhir && (
+                <p className="label">
+                  Terakhir diperbarui <time className="mono" dateTime={terakhir}>{tanggalTitik(terakhir)}</time>
+                </p>
+              )}
+            </div>
           </div>
+          <Goresan hari={hariSejakBanjir()} />
         </header>
 
         {semua.length === 0 ? (
