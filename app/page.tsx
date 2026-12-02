@@ -110,7 +110,7 @@ export default async function Beranda() {
                 return (
                   <li className="tim__kartu" key={o.nama} tabIndex={0}>
                     <div className="tim__foto"><img src={o.foto} alt={o.nama} loading="lazy" width={400} height={500} /></div>
-                    <p className="tim__nama-datar">{o.nama}</p>
+                    <p className="tim__nama-datar sr-only">{o.nama}</p>
                     <p className="tim__peran">{o.peran}</p>
                     <p className="tim__nama display" aria-hidden="true">
                       <span>{belakang.length ? depan : ""}</span>
@@ -215,10 +215,10 @@ export default async function Beranda() {
           </div>
         </section>
 
-        <section id="tonton" className="section">
+        <section id="tonton" className="section tonton">
           <div className="wrap tumpuk">
             <p className="label">Pemutaran</p>
-            <div className="tumpuk" data-reveal>
+            <div className="tumpuk tonton__isi" data-reveal>
               <h2 className="display h2">Tonton bersama.</h2>
               {jadwal.length === 0 ? (
                 <p className="empty">
