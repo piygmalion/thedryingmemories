@@ -17,3 +17,12 @@ Jika Supabase aktif, jadwal dan arsip warga dibaca dari database; `situs.json` t
 Beranda memutar teaser di jendela oval judul, lalu membesarkannya jadi layar penuh saat digulir (GSAP ScrollTrigger + Lenis).
 Isi `teaser.mp4` / `teaser.webm` di `situs.json` dengan file video yang di-host sendiri (misalnya `/video/teaser.mp4` di folder `public/`).
 Selama kosong, jendela memakai `teaser.poster` dan tombol putar membuka pratinjau Google Drive (`teaser.driveId`).
+
+## Dua bahasa
+
+Bahasa Inggris adalah bahasa utama situs (`/`), Bahasa Indonesia ada di `/id` dengan jalur yang sama (`/catatan` ↔ `/id/catatan`).
+
+- `situs.en.json` hanya berisi teks Inggris. Data lain (mitra, foto, video, tautan) tetap diambil dari `situs.json`.
+  Larik dicocokkan per posisi: bila menambah baris kru atau pernyataan di `situs.json`, tambahkan teks Inggrisnya di posisi yang sama.
+- `catatan.en.json` berisi versi Inggris tiap tulisan Catatan, dikunci dengan `slug`. Blok `isi` dicocokkan per posisi.
+  Tulisan tanpa terjemahan (termasuk tulisan warga dari panel admin) tampil dalam Bahasa Indonesia di situs Inggris, dengan keterangan.
