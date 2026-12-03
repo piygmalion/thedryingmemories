@@ -1,8 +1,9 @@
 "use client";
 import { Ikon } from "./Ikon";
+import type { Bahasa } from "@/lib/i18n";
 
 /** Tombol di akhir pernyataan lengkap: menutup teks lalu membawa pembaca kembali ke kutipannya. */
-export function TutupPernyataan() {
+export function TutupPernyataan({ bahasa = "id" }: { bahasa?: Bahasa }) {
   return (
     <button
       type="button"
@@ -16,7 +17,7 @@ export function TutupPernyataan() {
         detail.querySelector("summary")?.focus({ preventScroll: true });
       }}
     >
-      Tutup pernyataan <Ikon nama="arrow-down" ukuran={16} />
+      {bahasa === "en" ? "Close statement" : "Tutup pernyataan"} <Ikon nama="arrow-down" ukuran={16} />
     </button>
   );
 }

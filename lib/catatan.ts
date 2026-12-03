@@ -1,7 +1,10 @@
 import "server-only";
 import { cache } from "react";
 import data from "@/content/catatan.json";
+import dataEn from "@/content/catatan.en.json";
 import { supabaseAdmin, supabaseAktif } from "./supabase";
+import { timpa } from "./timpa";
+import type { Bahasa } from "./i18n";
 
 export type Blok =
   | { t: "p"; teks: string }
@@ -23,6 +26,10 @@ export type Tulisan = {
   sampul?: { src: string; kecil?: string; alt: string; keterangan?: string; garisAir?: string };
   /** Tulisan kiriman warga, dari panel admin. */
   warga?: boolean;
+  /** Nama kategori untuk ditampilkan, sesuai bahasa halaman. `kategori` tetap nama aslinya (dipakai untuk saringan). */
+  kategoriTampil: string;
+  /** Diisi "id" bila tulisan ini tampil di situs Inggris tetapi belum diterjemahkan. */
+  bahasaAsli?: Bahasa;
   isi: Blok[];
   sumber: string[];
 };
@@ -66,12 +73,30 @@ function dariBaris(b: BarisTulisan): Tulisan {
     isi,
     sumber: [],
     warga: b.sumber === "warga",
+    kategoriTampil: b.kategori,
   };
 }
 
+const KATEGORI_EN: Record<string, string> = dataEn.kategori;
+const TULISAN_EN = dataEn.tulisan as Record<string, unknown>;
+
+/** Nama kategori dalam bahasa halaman. */
+export function labelKategori(k: string, bahasa: Bahasa): string {
+  return bahasa === "en" ? KATEGORI_EN[k] ?? k : k;
+}
+
+/** Versi Inggris sebuah tulisan: pakai terjemahan dari catatan.en.json bila ada; bila tidak, tandai sebagai berbahasa Indonesia. */
+function keInggris(t: Tulisan): Tulisan {
+  const terjemahan = TULISAN_EN[t.slug];
+  const dasar = { ...t, kategoriTampil: labelKategori(t.kategori, "en") };
+  if (terjemahan) return timpa(dasar, terjemahan);
+  const penulis = t.penulis.replace(/^Warga\b/, "A resident");
+  return { ...dasar, penulis, bahasaAsli: "id" };
+}
+
 /** Tulisan dari file (tim) ditambah tulisan yang diterbitkan lewat panel admin. */
-const muat = cache(async (): Promise<Tulisan[]> => {
-  const dariFile = (data.tulisan as Tulisan[]).filter((t) => tampilkanDraf || !t.draf);
+const muatId = cache(async (): Promise<Tulisan[]> => {
+  const dariFile = (data.tulisan as Omit<Tulisan, "kategoriTampil">[]).filter((t) => tampilkanDraf || !t.draf).map((t) => ({ ...t, kategoriTampil: t.kategori }));
   let dariDb: Tulisan[] = [];
   if (supabaseAktif()) {
     const { data: baris, error } = await supabaseAdmin()
@@ -86,16 +111,20 @@ const muat = cache(async (): Promise<Tulisan[]> => {
   return [...dariFile, ...dariDb.filter((t) => !slugFile.has(t.slug))].sort((a, b) => b.tanggal.localeCompare(a.tanggal));
 });
 
-export async function daftarCatatan(): Promise<Tulisan[]> {
-  return muat();
+const muatEn = cache(async (): Promise<Tulisan[]> => (await muatId()).map(keInggris));
+
+const muat = (bahasa: Bahasa = "id") => (bahasa === "en" ? muatEn() : muatId());
+
+export async function daftarCatatan(bahasa: Bahasa = "id"): Promise<Tulisan[]> {
+  return muat(bahasa);
 }
 
 export async function adaCatatan(): Promise<boolean> {
   return (await muat()).length > 0;
 }
 
-export async function cariCatatan(slug: string): Promise<Tulisan | undefined> {
-  return (await muat()).find((t) => t.slug === slug);
+export async function cariCatatan(slug: string, bahasa: Bahasa = "id"): Promise<Tulisan | undefined> {
+  return (await muat(bahasa)).find((t) => t.slug === slug);
 }
 
 /** Kategori yang punya isi saja: kategori kosong tidak ditampilkan. */
@@ -118,11 +147,14 @@ export function tanggalTitik(iso: string): string {
   return `${d}.${m}.${y}`;
 }
 
-const BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+const BULAN: Record<Bahasa, string[]> = {
+  id: ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"],
+  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+};
 
-export function namaBulan(iso: string): string {
+export function namaBulan(iso: string, bahasa: Bahasa = "id"): string {
   const [y, m] = iso.split("-");
-  return `${BULAN[Number(m) - 1]} ${y}`;
+  return `${BULAN[bahasa][Number(m) - 1]} ${y}`;
 }
 
 /** Perkiraan waktu baca, 200 kata per menit. */
@@ -135,10 +167,10 @@ export function waktuBaca(t: Tulisan): number {
   return Math.max(1, Math.round(kata / 200));
 }
 
-export function kelompokBulan(daftar: Tulisan[]): { bulan: string; isi: Tulisan[] }[] {
+export function kelompokBulan(daftar: Tulisan[], bahasa: Bahasa = "id"): { bulan: string; isi: Tulisan[] }[] {
   const peta = new Map<string, Tulisan[]>();
   for (const t of daftar) {
-    const k = namaBulan(t.tanggal);
+    const k = namaBulan(t.tanggal, bahasa);
     peta.set(k, [...(peta.get(k) ?? []), t]);
   }
   return [...peta].map(([bulan, isi]) => ({ bulan, isi }));

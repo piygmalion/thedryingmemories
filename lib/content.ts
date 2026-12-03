@@ -1,12 +1,23 @@
 import "server-only";
 import situsJson from "@/content/situs.json";
+import situsEnJson from "@/content/situs.en.json";
 import jadwalJson from "@/content/jadwal.json";
 import arsipJson from "@/content/arsip-warga.json";
 import { supabaseAktif, supabaseAdmin, BUCKET_VIDEO } from "./supabase";
 import type { ArsipWarga, Pemutaran } from "./types";
+import { LOKAL, type Bahasa } from "./i18n";
+import { timpa } from "./timpa";
 
+/** Teks situs dalam Bahasa Indonesia (sumber utama data: mitra, foto, tautan). */
 export const situs = situsJson;
 export type Situs = typeof situsJson;
+
+const situsEn: Situs = timpa(situsJson, situsEnJson);
+
+/** Teks situs untuk satu bahasa. Bahasa Inggris = situs.json ditimpa teks dari situs.en.json. */
+export function situsUntuk(bahasa: Bahasa): Situs {
+  return bahasa === "en" ? situsEn : situsJson;
+}
 
 function hariIniWIB(): string {
   return new Date(Date.now() + 7 * 3600_000).toISOString().slice(0, 10);
@@ -55,8 +66,8 @@ export async function ambilArsipWarga(): Promise<ArsipWarga[]> {
   return [...hasil, ...dariFile];
 }
 
-export function tanggalPanjang(iso: string): string {
-  return new Date(iso + "T00:00:00+07:00").toLocaleDateString("id-ID", {
+export function tanggalPanjang(iso: string, bahasa: Bahasa = "id"): string {
+  return new Date(iso + "T00:00:00+07:00").toLocaleDateString(LOKAL[bahasa], {
     weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta",
   });
 }

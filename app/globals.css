@@ -146,8 +146,22 @@ body::after {
   display: none; pointer-events: auto; align-items: center; gap: 10px; min-height: 44px; padding: 0;
   background: none; border: 0; color: inherit; cursor: pointer; font-size: 13px;
 }
+/* Pilihan bahasa EN / ID: di desktop di bawah daftar navigasi, di ponsel di samping tombol Menu. */
+.bahasa { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-display); text-transform: uppercase; letter-spacing: .04em; font-size: 15px; line-height: 1; pointer-events: auto; }
+.bahasa a { text-decoration: none; opacity: .55; padding: 2px 0; }
+.bahasa a[aria-current] { opacity: 1; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.bahasa a:hover { opacity: 1; }
+.bahasa span { opacity: .55; }
+.nav .bahasa { margin-top: 10px; }
+.header--latar .nav .bahasa { margin: 0 0 0 6px; }
+.header__kanan { display: none; align-items: center; gap: 18px; }
+.bahasa--ponsel { font-size: 13px; min-height: 44px; }
+.bahasa--ponsel a { padding: 12px 2px; }
+.bahasa--menu { font-size: 17px; margin-bottom: 20px; color: var(--paper); }
+.bahasa--menu a { padding: 10px 2px; }
 @media (max-width: 1024px) {
   .nav { display: none; }
+  .header__kanan { display: inline-flex; }
   .header__menu { display: inline-flex; }
   .header__logo img { width: 32px; height: 32px; }
 }

@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import type { Bahasa } from "@/lib/i18n";
 
 /** Tombol kecil di bawah alamat surel besar: menyalin alamat ke papan klip. */
-export function SalinSurel({ surel }: { surel: string }) {
+export function SalinSurel({ surel, bahasa = "id" }: { surel: string; bahasa?: Bahasa }) {
+  const en = bahasa === "en";
   const [tersalin, setTersalin] = useState(false);
   return (
     <button
@@ -19,7 +21,7 @@ export function SalinSurel({ surel }: { surel: string }) {
         }
       }}
     >
-      <span aria-live="polite">{tersalin ? "Alamat tersalin" : "Salin alamat surel"}</span>
+      <span aria-live="polite">{tersalin ? (en ? "Address copied" : "Alamat tersalin") : (en ? "Copy email address" : "Salin alamat surel")}</span>
     </button>
   );
 }

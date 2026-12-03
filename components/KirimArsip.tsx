@@ -2,11 +2,13 @@
 import { useEffect, useState } from "react";
 import { KirimVideo } from "./KirimVideo";
 import { KirimTulisan } from "./KirimTulisan";
+import type { Bahasa } from "@/lib/i18n";
 
 type Jenis = "video" | "tulisan";
 
 /** Pilihan kirim video atau tulisan ke arsip warga. Tulisan yang dikurasi terbit di Catatan. */
-export function KirimArsip(p: { aktif: boolean; email: string; batasMB: number; batasDetik: number; awal?: Jenis }) {
+export function KirimArsip(p: { bahasa: Bahasa; aktif: boolean; email: string; batasMB: number; batasDetik: number; awal?: Jenis }) {
+  const en = p.bahasa === "en";
   const [jenis, setJenis] = useState<Jenis>(p.awal ?? "video");
   // Tautan seperti /kirim?jenis=tulisan atau /#kirim-tulisan membuka tab tulisan.
   useEffect(() => {
@@ -16,19 +18,19 @@ export function KirimArsip(p: { aktif: boolean; email: string; batasMB: number; 
 
   return (
     <div className="kirim-arsip">
-      <div className="kirim-arsip__pilih" role="group" aria-label="Apa yang ingin kamu kirim?">
+      <div className="kirim-arsip__pilih" role="group" aria-label={en ? "What would you like to send?" : "Apa yang ingin kamu kirim?"}>
         {(["video", "tulisan"] as const).map((j) => (
           <button key={j} type="button" aria-pressed={jenis === j} onClick={() => setJenis(j)}>
-            {j === "video" ? "Kirim video" : "Kirim tulisan"}
+            {j === "video" ? (en ? "Send a video" : "Kirim video") : (en ? "Send writing" : "Kirim tulisan")}
           </button>
         ))}
       </div>
       <p className="kirim-arsip__ket">
         {jenis === "video"
-          ? `Video pendek, maksimal ${Math.round(p.batasDetik / 60)} menit. Yang dikurasi tampil di arsip warga.`
-          : "Cerita, kesaksian, atau catatanmu sendiri. Yang dikurasi terbit di Catatan."}
+          ? (en ? `A short video, up to ${Math.round(p.batasDetik / 60)} minutes. Curated videos appear in the citizen archive.` : `Video pendek, maksimal ${Math.round(p.batasDetik / 60)} menit. Yang dikurasi tampil di arsip warga.`)
+          : (en ? "Your own story, testimony or notes. Curated writing is published in Notes." : "Cerita, kesaksian, atau catatanmu sendiri. Yang dikurasi terbit di Catatan.")}
       </p>
-      {jenis === "video" ? <KirimVideo aktif={p.aktif} email={p.email} batasMB={p.batasMB} batasDetik={p.batasDetik} /> : <KirimTulisan aktif={p.aktif} email={p.email} />}
+      {jenis === "video" ? <KirimVideo bahasa={p.bahasa} aktif={p.aktif} email={p.email} batasMB={p.batasMB} batasDetik={p.batasDetik} /> : <KirimTulisan bahasa={p.bahasa} aktif={p.aktif} email={p.email} />}
     </div>
   );
 }

@@ -1,0 +1,241 @@
+{
+  "_catatan": "English versions of the Notes in catatan.json, keyed by slug. Blocks in 'isi' are matched by position, so keep the same order and count as the Indonesian post. A post without an entry here is shown in Indonesian with a note on the English site.",
+  "kategori": {
+    "Proses film": "Making the film",
+    "Suara warga": "Citizen voices",
+    "Pemutaran": "Screenings",
+    "Liputan": "Coverage"
+  },
+  "tulisan": {
+    "daur-ulang-wacana-tentang-bencana": {
+      "judul": "Recycling the Discourse on Disaster",
+      "penulis": "The producers of The Drying Memory",
+      "ringkas": "Algorithms decide how long victims are talked about, and how we remember a disaster.",
+      "sampul": {
+        "alt": "Aerial photo of residents walking among mud and driftwood left by the flood.",
+        "keterangan": "Residents walk among the mud and driftwood the flood left behind."
+      },
+      "isi": [
+        { "teks": "There is something quieter than a flood: the days that follow it." },
+        { "teks": "When the flood arrives, every eye turns towards it. Cameras pour in, casualty figures are updated hour by hour, timelines fill with prayers and donation links. The flood recedes, and attention dissolves along with it. All that is left is mud and uncertainty. Slowly the mud dries, hardens, cracks, and lifts into dust whenever the wind passes." },
+        { "teks": "Their lives are not all right. Too many things have not really changed. The suffering is not over, and the beautiful story of recovery, so far, still lives only on paper." },
+        { "teks": "The face of disaster the algorithm does not choose" },
+        { "teks": "That is why The Drying Memory does not record the disaster as an event that has ended. The film is a reminder. It brings forward a face of disaster that rarely passes across our screens, a face the algorithm does not show because it is no longer dramatic, no longer new." },
+        { "teks": "The film is a different kind of timeline. Not the kind that scrolls fast and forgets, but one that stays faithfully with people who are unsure: where they will return to, when, and whether returning is still possible." },
+        { "teks": "Turning numbers back into people" },
+        { "teks": "In reports, disaster appears as a table. So many displaced. So many homes damaged. So many wells buried. So many villages affected. Those numbers matter, but numbers never cry, and numbers never wait." },
+        { "teks": "Numbers must be turned back into people.", "sumber": "Producers' statement" },
+        { "teks": "The film exists to insist on one thing: numbers must be turned back into people. Behind every row of the table is a mother still cooking in an evacuation shelter. A father who has lost a safe space for his child. An elderly resident waiting for a decent bed. Families squeezed between two things: promises, and the dust of recovery." },
+        { "teks": "So this film is not merely a record of grief. It is an invitation to keep looking." },
+        { "teks": "Our care is often loudest at the start of a disaster, then gradually falls silent. Yet it is precisely after a year, when the spotlight has gone out, that the survivors' uncertainty is most real. That is where we want to stand, and that is where we invite you to turn your eyes." },
+        {
+          "alt": "Aerial photo of a valley with rice fields and a village buried in flood mud.",
+          "keterangan": "Mud buries the rice fields and the village in the valley. As long as the fields have not recovered, the disaster has not truly passed."
+        },
+        { "teks": "A quiet space for drowned-out voices" },
+        { "teks": "We hope this film becomes a quiet space where their voices can be heard again. Not to exploit their wounds, but to keep those wounds from being buried by our easiest habit: forgetting." },
+        { "teks": "For as long as a sense of safety has not returned and life is still uncertain, as long as the rice fields people live from have not recovered, the disaster has not truly passed." },
+        { "teks": "The receding flood leaves mud that slowly dries. That is why tending attention and recording our times matters: so that memory does not dry up too." }
+      ],
+      "sumber": ["Statement by the producers of the film The Drying Memory (Ketika Ingatan Mengering), December 2026."]
+    },
+    "ketidaknormalan-menjadi-keseharian": {
+      "judul": "When the Abnormal Becomes Everyday",
+      "penulis": "Muhammad Hendri, director",
+      "ringkas": "A disaster never really ends. It just changes its name to “everyday life”.",
+      "sampul": {
+        "alt": "A riverbank collapsed right up to the edge of a family's yard.",
+        "keterangan": "The riverbank collapsed right up to the edge of a family's yard."
+      },
+      "isi": [
+        { "teks": "There is one sentence that always comes after a disaster, and always sounds the most reassuring: everything is back to normal." },
+        { "teks": "I am suspicious of that sentence. Not because it is a lie. Precisely because it may be true, in a very narrow sense. True for the system. True for the statistics and the administrator's desk. True for the news that has already moved on to another headline. But the sentence is never true for the people still living with the consequences." },
+        { "teks": "That gap is where the paradox begins." },
+        { "teks": "The subtlest erasure" },
+        { "teks": "A disaster never really ends. It only changes form. The event becomes routine. The crisis becomes “everyday life”. Attention becomes forgetting. What we call recovery is often the subtlest way of erasing." },
+        { "teks": "This film was born right as that erasure was taking place." },
+        { "teks": "A year after the great flood in Pidie Jaya, the water has receded. But something else is drying up: collective memory. Not the memory of the survivors, for they do not have the luxury of forgetting. What is drying up is the memory of the public, of the media, of the state, even our moral memory as viewers." },
+        { "teks": "When “normal” is no longer questioned" },
+        { "teks": "Like every ideology that works effectively, forgetting does not arrive as a lie. It arrives as a reality too “normal” to be questioned." },
+        { "teks": "We are not denying the disaster. Our denial is more sophisticated than that: we acknowledge that the disaster happened, then carry on as if that acknowledgement were enough." },
+        { "teks": "At this point, “normal” is not a natural condition. It is the most successful ideological construction of all, because it makes the abnormal look like an ordinary part of life." },
+        { "teks": "Not a spectacle of suffering" },
+        { "teks": "This film does not try to “show suffering”. Suffering has been turned into spectacle far too often, and in the process it has lost its power to accuse. What I am looking for is more unsettling: the moment when suffering is no longer seen as an event, but as a background one can live inside." },
+        { "teks": "A divided person" },
+        { "teks": "Muhammad Habibi is the way into that contradiction. He is not merely a link between the camera and the residents. He is a divided subject: on one side, a life that is institutionally considered stable; on the other, a home village whose stability is still only a promise." },
+        { "teks": "Here the film does not work as documentation of “what happened”. It works as a small disturbance to a reality that looks far too tidy." },
+        {
+          "alt": "Residents cross what is left of a bridge, carrying their belongings.",
+          "keterangan": "Residents cross what is left of the bridge, carrying whatever they can still take."
+        },
+        { "teks": "Noise that changes nothing" },
+        { "teks": "Aesthetically, the film does not seek silence. Instead it moves through noise: conversations, interviews, stories piled on top of each other, explanations that are never quite finished. Because perhaps what is most frightening is not silence, but too many words that never change anything." },
+        { "teks": "The expository and participatory approach of this film is not a stylistic choice. It is a political consequence. The camera does not stand outside reality as a neutral observer. It enters the conversations, the confusion, the residents' efforts to explain something that even the system no longer knows how to listen to." },
+        { "teks": "Flood archives, viral videos, social media documentation: none of it appears as the past. It appears as proof that attention once existed. And precisely because of that, the loss of attention feels all the more brutal." },
+        { "teks": "The most dangerous thing" },
+        { "teks": "In the logic of this film, the most dangerous thing is not the disaster itself, but the process by which a disaster becomes something “already talked about”." },
+        { "teks": "Perhaps that is where the film's ethical position lies. Not to revive tragedy as spectacle, but to disturb our comfortable feeling that we have cared enough." },
+        { "teks": "A question deliberately left open" },
+        { "teks": "There is one question I keep open throughout the film. Not “what happened after the flood”, but:" },
+        { "teks": "What makes us believe that something is over, when for some people it has never been over at all?", "sumber": "Director's statement" },
+        { "teks": "In other words, this film is about how reality becomes stable precisely through a forgetting we do not notice." },
+        { "teks": "And perhaps, like every ideology that works well, forgetting does not need to shout. It only needs to feel ordinary. Everyday, yet deadly. Sweeping us away without our noticing." }
+      ],
+      "sumber": ["Statement by the director of the film The Drying Memory (Ketika Ingatan Mengering), December 2026."]
+    },
+    "menggugat-kepastian": {
+      "judul": "Demanding Certainty",
+      "penulis": "The Drying Memory team",
+      "ringkas": "Eid is always imagined as a homecoming. But for thousands of flood survivors in Aceh, North Sumatra and West Sumatra, the word “return” has lost its home.",
+      "sampul": {
+        "alt": "Aerial photo of a brown river overflowing beside a blue-domed mosque and a collapsed bridge.",
+        "keterangan": "The river overflows beside a mosque; the bridge was carried away by the current."
+      },
+      "isi": [
+        { "teks": "The night before Eid always arrives with the same sounds. Drums are beaten in turn from one prayer house to the next, children's voices crackle through the mosque loudspeakers, and in kitchens whose lights are still on, coconut milk simmers slowly in the pot. Tomorrow morning millions of hands will clasp one another. New clothes will be worn, ketupat rice cakes cut open, and front doors opened wide to anyone who comes knocking. Eid al-Fitr, the day of victory, the day of returning to one's pure nature, will arrive again across the archipelago with all its traditions and hopes." },
+        { "teks": "The same takbir reaches other places too. Rows of tents in North Sumatra, where thousands of families are still living as Ramadan 1447 Hijri draws to a close. Evacuation sites in Aceh, where thousands more are waiting for temporary housing that never seems to be finished. The grounds of the regent's office in Bireuen, where hundreds of flood victims have come not to visit and seek forgiveness, but to demand a certainty that has never arrived." },
+        { "teks": "There, the takbir sounds the same. The only difference is where it calls people home to." },
+        { "teks": "When “return” loses its home" },
+        { "teks": "Eid al-Fitr is made of two Arabic words: ’id, to return, and fitr, purity. Fitrah is the purest basic nature of a human being, the state before it is touched by the wounds of the world. So Eid al-Fitr, in its simplest sense, is the day people return to themselves after a month-long journey of purification." },
+        { "teks": "Our language gives it other names that run just as deep. In Javanese, lebaran is said to come from wisbar: finished. Finished with one's obligations, finished with holding back hunger and thirst, finished and so ready to open a new chapter. In Betawi, lebar means wide, a heart left spacious because it has been set free. There is also leburan, from lebur, to melt away: old sins dissolving, people made clean again." },
+        { "teks": "All these meanings turn on the same axis: liberation and homecoming. And all of them rest on one assumption we almost never examine: that there is a place to return to. That at the end of the journey home there is still a door standing, a kitchen with smoke rising from it, a front step where guests' sandals line up. That assumption is buried so deep in our idea of Eid that it feels like a law of nature." },
+        { "teks": "The flash floods in Aceh, North Sumatra and West Sumatra tore that assumption apart. It turns out to be not a certainty but a luxury. When Eid arrives, some survivors are still standing on muddy ruins, or sheltering under tents that cannot keep out the midday heat or the cold of the night. For them, “return” is no longer a journey home. It has become a question that demands an answer: return to where?" },
+        { "teks": "A frozen threshold" },
+        { "teks": "The Eid exodus, mudik, has never been simply a vast flow of people. Read sociologically, it is an existential ritual. Émile Durkheim believed collective ritual is the most powerful way for a society to renew its solidarity, a rite that binds individuals to their community and the community to its shared values. By that logic, mudik is when this nation repeats its acknowledgement of a common root: its attachment to belief in one God and to a just and civilised humanity." },
+        { "teks": "Soerjono Soekanto placed silaturahmi, the keeping of ties, at the heart of life together. Without meaningful social interaction, there is no whole collective life. Eid is therefore an event of reconnection. Past wounds are renegotiated through mutual forgiveness. Distances stretched by time and fate are closed again with a handshake and a single sentence: forgive me, body and soul." },
+        { "teks": "But what happens when that home village no longer exists? When the word “home” has lost its address on the map of someone's memory? When the house, the deepest point of orientation in their life, has been swept away by the current and buried in mud?" },
+        { "teks": "The anthropologist Victor Turner called such a phase liminality: the threshold in every rite of passage, when a person has left their old status but not yet entered the new one. In a healthy society, that threshold is temporary. There is a process, a resolution, a moment when the person is finally declared to have crossed over." },
+        { "teks": "The survivors now holding on in evacuation tents do not know when their temporary housing (huntara) will be finished. They do not know when the promised housing allowance (dana tunggu hunian, DTH) will arrive. They are trapped on a frozen threshold, a transition that does not move forward. Eid comes, but their rites of passage are not complete. Most painful of all, it is not the disaster that has stopped them. What holds them on that threshold is the state, which should guide them through the transition but has not yet fully shown up." },
+        { "teks": "An institutionalised grey zone" },
+        { "teks": "The figures can be read like an inventory. In Aceh Tamiang, on the eve of Eid, only 1,564 temporary housing units had been completed out of a target of 4,276. In Bireuen, construction of permanent housing (huntap) will only begin after Eid. More than 7,000 temporary units in Aceh still have no electricity. In Nagan Raya, hundreds of families are still sleeping in emergency tents because the contractor has not finished the job. In East Aceh, 2,326 people were still in evacuation on 8 March 2026, two weeks before Eid." },
+        { "teks": "But these figures are not merely a record of delays. They are a portrait of something far more serious. In December 2025, the government chose not to declare this a national disaster and refused to open the door to foreign aid, arguing that the Rp 500 billion in ready-to-use funds from the state budget was enough. That figure sounds large, until we set it beside the rehabilitation and reconstruction needs that are only planned to be completed in 2028." },
+        { "teks": "The philosopher Giorgio Agamben calls this kind of situation a state of exception, an institutionalised exception: the state does not fully acknowledge the emergency, yet does not fully deal with it either. Those trapped inside it become what Agamben calls bare life, stripped of the protection of normal law yet not placed within a crisis framework that receives full priority. They are too visible to be ignored altogether, yet not prioritised enough to receive an answer equal to the size of their suffering." },
+        { "teks": "That is where thousands of Sumatra flood survivors stand as Eid approaches. They are not victims of a national disaster, because the state did not declare it one. Nor are they, clearly, citizens living in normal conditions. They live in a grey zone. Helped, but not enough. Acknowledged, but not fully. Seen, but not truly seen." },
+        { "teks": "M Amin, one of the representatives of the displaced in Bireuen, sums it all up in a sentence far simpler than any theory." },
+        { "teks": "“We were forced to take refuge at the regent's office because our rights have not been met. I myself still have not received the DTH.”", "sumber": "M Amin, representative of the displaced in Bireuen" },
+        { "teks": "He is not arguing about the state of exception. He is simply recording what he lives through: promises spoken that never become reality in the tent where he sleeps." },
+        { "teks": "The alms not yet paid" },
+        { "teks": "Eid al-Fitr in fact carries its own answer to inequality like this. Zakat al-fitr must be paid before the Eid prayer, an obligation designed from the start so that no one enters the day of victory hungry. It is not merely a private act of worship. It is a social architecture that guarantees victory is shared: your victory is not complete while your neighbour is still defeated." },
+        { "teks": "This rite is centuries old, far older than the state budget, older than the national disaster agency, older than the term housing allowance. It was born of a simple awareness that no celebration is whole while some soul is still excluded from its joy. By the same logic, the state, as the highest guardian of the social contract, ought to be the greatest giver of alms to its people. Not in a religious sense, but as a moral obligation to make sure even the most vulnerable can stand upright on the day of victory." },
+        { "teks": "Our constitution moves with the same moral logic. Article 28H of the 1945 Constitution guarantees everyone the right to a place to live and to a good and healthy environment. That right is not a privilege, nor a gift from a generous leader. It is an obligation born of the most basic contract between citizens and their state. Yet a gap still stretches between the text of the constitution and reality on the ground. That gap is filled with long procedures, slowly absorbed budgets, unverified data, and officials away on business out of town while their citizens hold a peaceful protest outside their office." },
+        { "teks": "Every day of delay is not just a line in an administrative report. It is a fresh cut on a wound already wide open. This is not simply a technical failure, but a failure of moral imagination: the state's inability to feel how heavy it is to celebrate a holiday when there is no home to go to." },
+        { "teks": "Imagine if the policymakers had ever spent a single night in an evacuation tent. Without protocol staff preparing everything, without a working visit followed by cameras. Actually sleeping there, eating from the public kitchen, and hearing a child cry because they do not understand why Eid is different this time. Perhaps the figure “60 per cent progress on temporary housing” would no longer be read out as an achievement." },
+        { "teks": "Demanding certainty" },
+        { "teks": "The survivors are not asking for much. What they demand is certainty. Certainty about housing fit to live in. Certainty that the promised DTH will actually reach the hands that need it. Certainty that the place they will be relocated to is safe." },
+        { "teks": "Certainty is the precondition for everything we call celebration. A person cannot truly celebrate if they do not know whether they will still have shelter tomorrow. A child cannot truly enjoy their ketupat and new clothes if they know their mother cried last night, because she still does not know when they can go home to a place worthy of being called a home." },
+        { "teks": "That is why the peaceful protest in Bireuen deserves a careful reading. It is a sign that the survivors still believe in the state, believe in it enough to say: we are here, we are still waiting, please do not forget us." },
+        { "teks": "That is the most moving paradox. People who have given up completely no longer take to the streets. They fall silent, leave, or sink into a grief that can no longer be spoken. Those who protest are the ones still convinced their voices will be heard, who still believe that, however slowly, however negligently, the state will in the end take responsibility." },
+        { "teks": "That demand must be answered with certainty. Return to the constitutional mandate of protection, and at the very least make sure every citizen has a decent place to live. Return to the promises already made and not yet kept. Because only then can the word “return” in Eid al-Fitr find its home again." },
+        { "teks": "The night before Eid will pass, as it does every year. Morning will come with greetings and handshakes. And among the tents in Aceh and Sumatra, thousands of fellow citizens still hold one question nobody has answered: “This Eid, where will we celebrate?”" }
+      ],
+      "sumber": [
+        "Essay written on the eve of Eid al-Fitr 1447 H (March 2026). Figures on temporary housing, evacuation and ready-to-use funds refer to conditions at that time.",
+        "Statement by M Amin, representative of the displaced in Bireuen, at a peaceful protest at the regent's office before Eid al-Fitr 1447 H.",
+        "Article 28H paragraph (1) of the 1945 Constitution of Indonesia."
+      ]
+    },
+    "nama-yang-dipanggil-dua-kali": {
+      "judul": "The Name Called Twice",
+      "penulis": "The Drying Memory team",
+      "ringkas": "Two toddlers, one name, two floods. One was never found; the other came home with mud in his lungs. Between them stands a state that did not come.",
+      "sampul": {
+        "alt": "Aerial photo of a valley with rice fields and a village buried in flood mud.",
+        "keterangan": "Mud buries the rice fields and the village in the valley."
+      },
+      "isi": [
+        { "teks": "There is a name that has been called twice in Aceh over the past year, and twice no one answered." },
+        { "teks": "The name is Abizar." },
+        { "teks": "He is not one person. He is two small children from two regencies hours apart, who never knew each other and will never have the chance to. They share only three things: the same name, an age too young to understand what a flood is, and a way of leaving that could, in both cases, have been prevented." },
+        { "teks": "A night in Lawe Penanggalan" },
+        { "teks": "The first Abizar was three years old. He lived in Lawe Penanggalan, Southeast Aceh." },
+        { "teks": "The flash flood came in the middle of the night, in November 2025. The water did not come alone. It brought logs, huge trunks believed to come from illegal logging upstream. They smashed into his family's house, like a forest felled in secret and then returned in the cruellest possible way." },
+        { "teks": "Morning came, and Abizar was gone. His body was never found." },
+        { "teks": "Of the whole family, only one person survived: his older sister, Maulida. In a single night she lost her home, and with it, her entire family. Maulida once dreamed of becoming a policewoman. Now, according to Humansight, her future stands on ground as unsteady as the ground the flood left behind." },
+        { "teks": "There is a kind of grief that has no grave to visit. Maulida's grief is of that kind." },
+        { "teks": "A day on the roof" },
+        { "teks": "The second Abizar's full name was Muhammad Abizar. He was eighteen months old. He lived in Pidie Jaya." },
+        { "teks": "When the flood submerged his village, Muhammad Abizar and his mother climbed onto the roof of their house. They held out there for almost a whole day. Imagine a mother holding her baby on the roof tiles, under a sky that had not finished raining, while water thick with mud kept rising and no boat came." },
+        { "teks": "In that emergency, Muhammad Abizar's small body was exposed to floodwater dense with mud. When he was finally evacuated, doctors found mud in his lungs." },
+        { "teks": "He received intensive care at Pidie Jaya regional hospital for a month and a half. A month and a half out of a life that had lasted only eighteen months. His condition kept getting worse. Then he died." },
+        { "teks": "The flood had long since receded when he stopped breathing. But the mud never truly left his chest." },
+        { "teks": "After the funeral" },
+        { "teks": "The death of a child should be the brightest point, where attention gathers. What happened was the opposite." },
+        { "teks": "Muhammad Abizar's family lost their home. They live without enough of the basics. A few days after their child was buried, the help that came was judged not to reach what they actually needed: long-term recovery, not just first aid." },
+        { "teks": "“We see that the victim's family is still waiting for real support, not just promises,” Humansight wrote in a statement." },
+        { "teks": "Through its humanitarian post in Pidie Jaya, Humansight delivered Rp500,000 in support and a package of prayer supplies. A small amount, and they know it. That is also why they invite the public to help make sure the family's rights are met. Because what this family needs is not a moment of pity, but someone who keeps asking: have their rights been fulfilled?" },
+        {
+          "alt": "Volunteers deliver a clean water tank by rubber boat.",
+          "keterangan": "Volunteers deliver a clean water tank by rubber boat."
+        },
+        { "teks": "Numbers too big to see" },
+        { "teks": "Humansight recorded the figures for Pidie Jaya: more than 41,000 displaced, 17,754 houses damaged, 15 lives lost, and infrastructure losses running into billions of rupiah." },
+        { "teks": "Numbers that large have a bad habit. The bigger they get, the more easily the faces inside them disappear. Forty-one thousand people become one line in a report. Fifteen lives become a single figure at a press conference. And an eighteen-month-old baby with mud in his lungs does not appear on any slide." },
+        { "teks": "Faced with those numbers, according to Humansight, the response of Prabowo Subianto's government felt absent, slow and ceremonial. Safrizal ZA, head of the central disaster response task force, was seen far more often in press conference rooms in Jakarta than in the mud of Pidie Jaya or the ruins of Lawe Penanggalan." },
+        { "teks": "Humansight then asked a simple question, and for that very reason a hard one to answer. Where was the Regent of Southeast Aceh when Maulida was weeping for her brother? Where was the Regent of Pidie Jaya when Muhammad Abizar was fighting the mud in his lungs?" },
+        { "teks": "The task force that was set up, they said, became nothing more than a lifeless bureaucratic machine. The state was absent precisely when its people needed it most." },
+        { "teks": "Present" },
+        { "teks": "But there is one sentence from Humansight that does not stop at accusation. It turns around and points at us." },
+        { "teks": "If the government has proved to be absent, citizens who still have a conscience must not be absent too." },
+        { "teks": "“Today, all of us are called to be present,” Humansight insisted, “to make sure Maulida's dream does not die with her little brother, Abizar. We are called to be present for the family of Muhammad Abizar, who are still living without a home, without certainty, without the state's recognition of their grief. We must be present to make sure there are no more Abizars who are overlooked, neglected and forgotten. Abizar is gone. But our responsibility, as the living, is far from over!”" },
+        { "teks": "Two Abizars teach us something we always want to forget: a disaster does not stop when the water recedes. It continues in a hospital bed, in a house that no longer exists, in the dream of a girl who no longer knows where to stand. It continues for as long as no one comes." },
+        { "teks": "The name has been called twice. The question now is no longer whether there will be a third Abizar, but:" },
+        { "teks": "When the next name is called, will anyone still answer?", "sumber": "The Name Called Twice" }
+      ],
+      "sumber": [
+        "First published on Dialeksis.com as “Dua Abizar dan Potret Kegagalan Perlindungan Korban Banjir” (Two Abizars and a Portrait of the Failure to Protect Flood Victims), 8 February 2026. All facts, figures and quotes come from that article, which drew on statements by the Indonesian Humanitarian Perspective Foundation (Humansight)."
+      ]
+    },
+    "satu-tahun-setelah-26-november": {
+      "judul": "One year after 26 November",
+      "penulis": "The Drying Memory team",
+      "ringkas": "Homes, land, work, memory and a sense of safety do not always return when the water recedes.",
+      "sampul": {
+        "alt": "A riverbank collapsed right up to the edge of a family's yard.",
+        "keterangan": "The riverbank collapsed right up to the edge of a family's yard."
+      },
+      "isi": [
+        { "teks": "A year after the ecological flood that struck Sumatra on 26 November 2025, many residents are still facing lives that have not recovered. Homes, land, work, memory and a sense of safety do not always return when the water recedes." },
+        { "teks": "As public attention slowly moves on, questions of recovery and justice are left behind." },
+        { "teks": "The water came again" },
+        { "teks": "In November 2026, floods came to Aceh again. The memory of the earlier disaster became wet once more, revealing that something in our relationship with nature, with our villages and with life itself has been damaged far more deeply." },
+        { "teks": "Not the history of those who won the narrative, but the history of those still living with its consequences.", "sumber": "From the film's statement" },
+        { "teks": "What does not make the statistics" },
+        { "teks": "Through personal archives, interviews, participation and co-creation, The Drying Memory does not try to lock the disaster into a single conclusion. It makes room for stories that may never appear in official reports, never enter the statistics, and are not always present in the nation's collective memory." },
+        {
+          "alt": "Residents cross what is left of a bridge, carrying their belongings.",
+          "keterangan": "Residents cross what is left of the bridge, carrying whatever they can still take."
+        }
+      ],
+      "sumber": ["Synopsis of the film The Drying Memory (Ketika Ingatan Mengering), 2026."]
+    },
+    "bukan-saksi-dari-kejauhan": {
+      "judul": "Not witnesses from afar",
+      "penulis": "The Drying Memory team",
+      "ringkas": "The film begins from the memories of Muhammad Habibi, Shafira Maulizar and Arifa Safura. They took part, organised, cared, investigated, helped and lived through it.",
+      "sampul": {
+        "alt": "Volunteers deliver a clean water tank by rubber boat.",
+        "keterangan": "Volunteers deliver a clean water tank by rubber boat."
+      },
+      "isi": [
+        { "teks": "The film begins from the memories of three people: Muhammad Habibi, Shafira Maulizar and Arifa Safura. They are not simply witnesses standing outside the events. They took part, organised, cared, investigated, helped and lived through it." },
+        { "teks": "Weaving a shared record" },
+        { "teks": "From the solidarity work of #WargaBantuWarga (citizens helping citizens), to voices speaking of the ecological wounds of their home villages, to the research and art-making of Menunda Karam, the film weaves personal experience into a shared record." }
+      ],
+      "sumber": ["Synopsis of the film The Drying Memory (Ketika Ingatan Mengering), 2026."]
+    },
+    "ingatan-dirawat-bersama": {
+      "judul": "Memory only survives when we keep it together",
+      "penulis": "The Drying Memory team",
+      "ringkas": "This film is only a small portrait. Beyond its frame, many people's lives have still not recovered, and their stories have not yet been recorded.",
+      "sampul": {
+        "alt": "A family walks home among the logs the flood carried in.",
+        "keterangan": "A family walks home among the logs the flood carried in."
+      },
+      "isi": [
+        { "teks": "This film is only a small portrait. Beyond its frame, many people's lives have still not recovered, and their stories have not yet been recorded." },
+        { "teks": "This website is an archive that keeps growing. Send a short video about those around you who have not yet recovered: homes that have not come back, fields that still cannot be planted, daily lives that are still a struggle. Every submission becomes part of the citizen archive." }
+      ],
+      "sumber": []
+    }
+  }
+}

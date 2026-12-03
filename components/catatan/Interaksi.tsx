@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import type { Bahasa } from "@/lib/i18n";
 
 /** Garis tipis clay di atas layar: seberapa jauh tulisan sudah dibaca. */
 export function BilahBaca() {
@@ -22,13 +23,14 @@ export function BilahBaca() {
 }
 
 /** Salin tautan dan bagikan ke WhatsApp. */
-export function Bagikan({ judul }: { judul: string }) {
+export function Bagikan({ judul, bahasa = "id" }: { judul: string; bahasa?: Bahasa }) {
+  const en = bahasa === "en";
   const [tersalin, setTersalin] = useState(false);
   const [url, setUrl] = useState("");
   useEffect(() => setUrl(window.location.href.split("#")[0]), []);
   return (
     <div className="ct-bagi">
-      <p className="label">Bagikan</p>
+      <p className="label">{en ? "Share" : "Bagikan"}</p>
       <div className="ct-bagi__tombol">
         <button
           type="button"
@@ -41,7 +43,7 @@ export function Bagikan({ judul }: { judul: string }) {
             } catch { /* papan klip tidak tersedia */ }
           }}
         >
-          <span aria-live="polite">{tersalin ? "Tautan tersalin" : "Salin tautan"}</span>
+          <span aria-live="polite">{tersalin ? (en ? "Link copied" : "Tautan tersalin") : (en ? "Copy link" : "Salin tautan")}</span>
         </button>
         <a className="btn ct-bagi__btn" href={`https://wa.me/?text=${encodeURIComponent(`${judul} ${url}`)}`} target="_blank" rel="noopener">
           WhatsApp

@@ -1,23 +1,49 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Ikon } from "./Ikon";
+import { jalur, jalurDasar, type Bahasa } from "@/lib/i18n";
 
-const TAUTAN = [
-  ["/#teaser", "Teaser"],
-  ["/#tentang", "Tentang"],
-  ["/#tim", "Tim"],
-  ["/#bergerak", "Ikut bergerak"],
-  ["/#tonton", "Tonton"],
-  ["/catatan", "Catatan"],
-  ["/press-kit", "Press kit"],
-] as const;
+const TAUTAN: Record<Bahasa, [string, string][]> = {
+  en: [
+    ["/#teaser", "Teaser"],
+    ["/#tentang", "About"],
+    ["/#tim", "Team"],
+    ["/#bergerak", "Take part"],
+    ["/#tonton", "Screenings"],
+    ["/catatan", "Notes"],
+    ["/press-kit", "Press kit"],
+  ],
+  id: [
+    ["/#teaser", "Teaser"],
+    ["/#tentang", "Tentang"],
+    ["/#tim", "Tim"],
+    ["/#bergerak", "Ikut bergerak"],
+    ["/#tonton", "Tonton"],
+    ["/catatan", "Catatan"],
+    ["/press-kit", "Press kit"],
+  ],
+};
+
+/** Pilihan bahasa: EN / ID. Menuju halaman yang sama di bahasa lain. */
+function PilihBahasa({ bahasa, kelas = "" }: { bahasa: Bahasa; kelas?: string }) {
+  const dasar = jalurDasar(usePathname() || "/");
+  return (
+    <p className={`bahasa mono ${kelas}`} role="group" aria-label={bahasa === "en" ? "Language" : "Bahasa"}>
+      <a href={jalur("en", dasar)} hrefLang="en" lang="en" aria-current={bahasa === "en" ? "true" : undefined} aria-label="English">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href={jalur("id", dasar)} hrefLang="id" lang="id" aria-current={bahasa === "id" ? "true" : undefined} aria-label="Bahasa Indonesia">ID</a>
+    </p>
+  );
+}
 
 /** Navigasi melayang: simbol di kiri atas, daftar tautan bertumpuk di kanan atas.
  *  Di layar sempit daftar itu menjadi tombol "Menu" yang membuka panel layar penuh.
  *  mix-blend-mode membuatnya tetap terbaca di atas kertas terang maupun video gelap. */
-export function Header({ aktif, catatan = false }: { aktif?: string; catatan?: boolean } = {}) {
+export function Header({ bahasa, aktif, catatan = false }: { bahasa: Bahasa; aktif?: string; catatan?: boolean }) {
   // "Catatan" baru muncul di menu setelah ada tulisan yang terbit.
-  const tautan = TAUTAN.filter(([href]) => catatan || href !== "/catatan");
+  const en = bahasa === "en";
+  const tautan = TAUTAN[bahasa].filter(([href]) => catatan || href !== "/catatan").map(([href, label]) => [jalur(bahasa, href), label, href] as const);
   const [buka, setBuka] = useState(false);
   const tombol = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -63,14 +89,17 @@ export function Header({ aktif, catatan = false }: { aktif?: string; catatan?: b
   return (
     <>
       <header className={`header${gaya ? ` header--${gaya}` : ""}`} onFocus={() => setGaya((g) => (g === "sembunyi" ? "latar" : g))}>
-        <a href="/#top" className="header__logo" aria-label="Ketika Ingatan Mengering, ke beranda">
+        <a href={jalur(bahasa, "/#top")} className="header__logo" aria-label={en ? "The Drying Memory, home" : "Ketika Ingatan Mengering, ke beranda"}>
           <img src="/assets/brand/ikon-paper.svg" alt="" width={40} height={40} />
         </a>
-        <nav className="nav" aria-label="Navigasi utama">
-          {tautan.map(([href, label]) => (
-            <a key={href} href={href} aria-current={aktif === href ? "page" : undefined}>{label}</a>
+        <nav className="nav" aria-label={en ? "Main navigation" : "Navigasi utama"}>
+          {tautan.map(([href, label, dasar]) => (
+            <a key={href} href={href} aria-current={aktif === dasar ? "page" : undefined}>{label}</a>
           ))}
+          <PilihBahasa bahasa={bahasa} />
         </nav>
+        <div className="header__kanan">
+        <PilihBahasa bahasa={bahasa} kelas="bahasa--ponsel" />
         <button
           ref={tombol}
           type="button"
@@ -81,6 +110,7 @@ export function Header({ aktif, catatan = false }: { aktif?: string; catatan?: b
         >
           Menu <Ikon nama="menu" ukuran={20} />
         </button>
+        </div>
       </header>
 
       <div
@@ -93,9 +123,9 @@ export function Header({ aktif, catatan = false }: { aktif?: string; catatan?: b
         hidden={!buka}
       >
         <button type="button" className="menu__tutup mono" onClick={() => { setBuka(false); tombol.current?.focus(); }}>
-          Tutup <Ikon nama="close" ukuran={20} />
+          {en ? "Close" : "Tutup"} <Ikon nama="close" ukuran={20} />
         </button>
-        <nav aria-label="Navigasi ponsel">
+        <nav aria-label={en ? "Mobile navigation" : "Navigasi ponsel"}>
           <ol className="menu__list">
             {tautan.map(([href, label], i) => (
               <li key={href} style={{ "--i": i } as React.CSSProperties}>
@@ -107,7 +137,8 @@ export function Header({ aktif, catatan = false }: { aktif?: string; catatan?: b
             ))}
           </ol>
         </nav>
-        <p className="menu__kaki mono">Arsip warga untuk merawat ingatan</p>
+        <PilihBahasa bahasa={bahasa} kelas="bahasa--menu" />
+        <p className="menu__kaki mono">{en ? "A citizen archive for keeping memory alive" : "Arsip warga untuk merawat ingatan"}</p>
       </div>
     </>
   );

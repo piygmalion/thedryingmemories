@@ -1,0 +1,131 @@
+{
+  "_catatan": "English text for the site. Only text fields live here; everything else (partners, photos, video, links) comes from situs.json. Arrays are matched by position, so when a crew row or statement is added to situs.json, add its English text at the same position here.",
+  "judul": "The Drying Memory",
+  "labelGerakan": "A citizen archive for keeping memory alive",
+  "tagline": "The water has receded. Memory must not dry up. Attention must not recede.",
+  "info": "Documentary, 45 minutes, Aceh",
+  "teaser": {
+    "keterangan": "Official teaser. Full trailer coming soon."
+  },
+  "pitaBerjalan": "A disaster does not end when it stops making the news, but when people stop thinking about it",
+  "tentang": {
+    "judul": "The water has receded. Life has not recovered.",
+    "judulBaris": ["The water has", "receded. Life has", "not recovered."],
+    "paragraf": [
+      "A year after the ecological flood that struck Sumatra on 26 November 2025, many residents are still facing lives that have not recovered. Homes, land, work, memory and a sense of safety do not always return when the water recedes. As public attention slowly moves on, questions of recovery and justice are left behind.",
+      "In November 2026, floods came to Aceh again. The memory of the earlier disaster became wet once more, revealing that something in our relationship with nature, with our villages and with life itself has been damaged far more deeply.",
+      "The film begins from the memories of three people: Muhammad Habibi, Shafira Maulizar and Arifa Safura. They are not simply witnesses standing outside the events. They took part, organised, cared, investigated, helped and lived through it.",
+      "From the solidarity work of #WargaBantuWarga (citizens helping citizens), to voices speaking of the ecological wounds of their home villages, to the research and art-making of Menunda Karam, the film weaves personal experience into a shared record.",
+      "Through personal archives, interviews, participation and co-creation, The Drying Memory does not try to lock the disaster into a single conclusion. It makes room for stories that may never appear in official reports, never enter the statistics, and are not always present in the nation's collective memory."
+    ],
+    "benang": ["#WargaBantuWarga", "The ecological wounds of home", "Menunda Karam"]
+  },
+  "pernyataan": {
+    "kutipan": [
+      {
+        "teks": "Numbers must be turned back into people. Data on the displaced, on damaged homes, buried wells and affected villages must not end as a table.",
+        "sumber": "Producers' statement"
+      },
+      {
+        "teks": "What allows us to believe that something is over, when for some people it has never been over at all?",
+        "sumber": "Director's statement"
+      }
+    ],
+    "pembuka": "We want this film to be an alternative archive.",
+    "penutup": "Not the history of those who won the narrative, but the history of those still living with its consequences.",
+    "catatan": "A record of humanity, inequality, ecological wounds and a justice that is not yet done."
+  },
+  "proses": "We made this film through networks of friendship and solidarity, committed to keep working together in social and economic conditions that are far from easy.",
+  "tim": [
+    { "peran": "Written & directed by" },
+    { "peran": "Producers", "keterangan": "Produced, and guided morally and ideologically" },
+    {
+      "peran": "Co-creation",
+      "keterangan": "Three citizens whose memories are the backbone of the film.",
+      "orang": [
+        { "baris": "A lecturer who came home." },
+        { "baris": "A psychologist and guide organising on her own." },
+        { "baris": "A cultural worker who refuses not to care." }
+      ]
+    }
+  ],
+  "galeri": {
+    "label": "From the field",
+    "judul": "What the water left behind.",
+    "foto": [
+      { "keterangan": "The brown current broke the bridge. Only its frame remains, stranded in the middle of the river." },
+      { "keterangan": "Mud and logs cover the valley, right between the houses and the still-green rice fields." },
+      { "keterangan": "The riverbank collapsed right up to the edge of a family's yard." },
+      { "keterangan": "Residents cross what is left of the bridge, carrying whatever they can still take." },
+      { "keterangan": "Volunteers deliver a clean water tank by rubber boat." },
+      { "keterangan": "A family walks home among the logs the flood carried in." }
+    ]
+  },
+  "ikutBergerak": {
+    "judul": "Memory only survives when we keep it together.",
+    "ajakan": "We invite you to build an archive of how we have not yet recovered from the last ecological disaster. Send a short video (up to 3 minutes) or a piece of writing about the situation around you, or about what should be the priority. Curated writing is published in Notes."
+  },
+  "penutup": "The water will recede again. We decide whether memory dries up with it.",
+  "timUtama": [
+    { "peran": "Writer and director" },
+    { "peran": "Co-creator" },
+    { "peran": "Co-creator" },
+    { "peran": "Co-creator" }
+  ],
+  "kru": [
+    { "peran": "Writer and director" },
+    { "peran": "Assistant director" },
+    { "peran": "Producers" },
+    { "peran": "Associate producers" },
+    { "peran": "Line producer" },
+    { "peran": "Field producers" },
+    { "peran": "Co-creators" },
+    { "peran": "Cinematography" },
+    { "peran": "Field documentation (Jakarta)" },
+    { "peran": "Editor" },
+    { "peran": "Assistant editor and colourist" },
+    { "peran": "Location sound" },
+    { "peran": "Sound design, mixing and mastering" },
+    { "peran": "Visual identity" }
+  ],
+  "pendukung": {
+    "label": "Supporters",
+    "judul": ["Initiated", "and supported", "by"]
+  },
+  "kutipanKundera": {
+    "teks": "The struggle of man against power is the struggle of memory against forgetting.",
+    "sumber": "Milan Kundera"
+  },
+  "pernyataanTim": [
+    {
+      "judul": "Director's statement",
+      "teks": "What allows us to believe that something is over, when for some people it has never been over at all?",
+      "foto": { "keterangan": "A family walks home among the logs the flood carried in." },
+      "lengkap": [
+        "I have always been suspicious of the one sentence that sounds most reassuring after a disaster: “everything is back to normal.” The problem is not that the sentence is false. The problem is that it may well be true, in a very specific sense: true for the system, for the statistics, for the administration, for the news that has already moved on to another headline. But it is never true for those still living with the consequences.",
+        "This is where the paradox begins. A disaster never really ends. It only changes form: from event into routine, from crisis into “everyday life”, from attention into forgetting. What we call recovery is often the subtlest process of erasure.",
+        "This film starts from the moment that erasure was under way. Six months after the great flood in Pidie Jaya, the water had receded, but something else was drying up: collective memory. Not the memory of the survivors, who do not have the luxury of forgetting, but the memory of the public, of the media, of the state, even our moral memory as viewers. And like every ideology that works effectively, it does not arrive as a lie, but as a reality too “normal” to be questioned.",
+        "We do not live in denial of the disaster. We live in a more sophisticated form of denial: we acknowledge that the disaster happened, then carry on as if that acknowledgement were enough. At this point, “normal” is not a natural condition. It is the most successful ideological construction of all, because it makes the abnormal look like part of life.",
+        "This film does not try to “show suffering”. Suffering has been turned into spectacle far too often, and in the process it has lost its power to accuse. What I am looking for is something more unsettling: the moment when suffering is no longer seen as an event, but as a background one can live inside.",
+        "Muhammad Habibi is the way into this contradiction. He is not merely a link between the camera and the residents. He is a divided subject: between a life that has become institutionally stable again, and a home village whose stability is still only a promise. Here the film works not as documentation of “what happened”, but as a small disturbance to a reality that looks far too tidy.",
+        "Aesthetically, the film does not seek silence. Quite the opposite: it moves through the noise of conversations, interviews, overlapping stories and explanations that are never quite finished. Because perhaps what is most frightening is not silence, but too many words that never change anything.",
+        "The expository and participatory approach of this film is not a stylistic choice but a political consequence. The camera does not stand outside reality as a neutral observer. It enters the conversations, the confusion, the residents' efforts to explain something that even the system no longer knows how to listen to.",
+        "Flood archives, viral videos and social media documentation do not appear as the past. They appear as proof that attention once existed, and precisely because of that, the loss of attention becomes all the more brutal. In the logic of this film, the most dangerous thing is not the disaster itself, but the process by which a disaster becomes something “already talked about”. And perhaps that is the film's ethical position: not to bring tragedy back as spectacle, but to disturb the comfortable idea that we have cared enough.",
+        "If there is one question I keep deliberately open in this film, it is not “what happened after the flood”, but: what allows us to believe that something is over, when for some people it has never been over at all?",
+        "In other words, this film is about how reality becomes stable precisely through a forgetting we do not notice. And perhaps, like every ideology that works well, it does not need to shout. It only needs to feel “ordinary”. Everyday, yet deadly; sweeping us away without our noticing."
+      ]
+    },
+    {
+      "judul": "Producers' statement",
+      "teks": "Numbers must be turned back into people. Data on the displaced, on damaged homes, buried wells and affected villages must not end as a table.",
+      "foto": { "keterangan": "Volunteers deliver a clean water tank by rubber boat." },
+      "lengkap": [
+        "This film was born of a painful unease: nothing had changed six months after the disaster. Survivors went through it without respite, losing what they had worked for and the places they lived. The receding current was replaced by dust from the hardened mud. Life for them is not yet all right; too many things have not truly changed. The suffering is not over, and the beautiful stories exist only on paper.",
+        "This is not a documentation of a disaster as an event that has ended. It is a reminder, portraying the face of a disaster that the algorithm does not show. The film is a timeline of survivors unsure where they will return to, when, and whether returning is even possible.",
+        "This film exists to insist that numbers must be turned back into people. Data on the displaced, on damaged homes, buried wells and affected villages must not end as a table. Behind them are mothers still cooking in evacuation shelters, fathers who have lost a safe space for their children, elderly residents waiting for a decent bed, and families living between promises and the dust of recovery.",
+        "That is why this film is not merely a record of grief. It is an invitation to keep looking. To remember that care must not appear only on the first day of a disaster, but also in the sixth month, when the survivors' uncertainty becomes all the more real.",
+        "We hope this film becomes a quiet space where their voices can be heard again. Not to exploit their wounds, but to make sure those wounds are not buried by our habit of forgetting. For as long as there are still people living without certainty, as long as there is still no home to return to, the disaster has not truly passed."
+      ]
+    }
+  ]
+}
