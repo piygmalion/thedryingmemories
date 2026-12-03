@@ -31,7 +31,7 @@
       "pulih."
     ],
     "paragraf": [
-      "Hampir satu tahun sejak banjir ekologis melanda Sumatra pada 26 November 2025, banyak warga masih berhadapan dengan kehidupan yang belum pulih. Rumah, tanah, pekerjaan, ingatan, dan rasa aman tidak selalu kembali bersama surutnya air. Sementara perhatian publik perlahan berpindah, pertanyaan tentang pemulihan dan keadilan masih tertinggal.",
+      "Setelah setahun berlalu sejak banjir ekologis melanda Sumatra pada 26 November 2025, banyak warga masih berhadapan dengan kehidupan yang belum pulih. Rumah, tanah, pekerjaan, ingatan, dan rasa aman tidak selalu kembali bersama surutnya air. Sementara perhatian publik perlahan berpindah, pertanyaan tentang pemulihan dan keadilan masih tertinggal.",
       "Pada November 2026, banjir kembali datang ke Aceh. Ingatan tentang bencana sebelumnya seakan kembali basah, memperlihatkan bahwa sesuatu dalam hubungan kita dengan alam, kampung, dan kehidupan telah mengalami kerusakan yang lebih dalam.",
       "Film ini berangkat dari ingatan tiga karakter: Muhammad Habibi, Shafira Maulizar, dan Arifa Safura. Mereka bukan sekadar saksi yang berada di luar peristiwa. Mereka terlibat, bergerak, merawat, menyelidiki, membantu, dan mengalami.",
       "Dari kerja-kerja solidaritas #WargaBantuWarga, suara tentang luka ekologis kampung halaman, hingga penyelidikan dan praktik penciptaan seni Menunda Karam, film ini merajut pengalaman personal menjadi catatan bersama.",
@@ -380,6 +380,11 @@
         "nama": "OTKA Films",
         "gaya": "display",
         "logo": "/assets/mitra/otka-films.png"
+      },
+      {
+        "nama": "Kabin Mante",
+        "gaya": "display",
+        "logo": "/assets/mitra/kabin-mante.png"
       }
     ]
   },

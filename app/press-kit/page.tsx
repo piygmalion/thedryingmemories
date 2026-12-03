@@ -19,7 +19,7 @@ const PDF = `${PK}/press-kit-ketika-ingatan-mengering.pdf`;
 const ZIP = `${PK}/press-kit-ketika-ingatan-mengering.zip`;
 
 const LOGLINE =
-  "Hampir satu tahun setelah banjir ekologis 26 November 2025, tiga orang yang terlibat langsung dalam kerja-kerja solidaritas merajut ingatan mereka menjadi arsip alternatif tentang bencana yang belum selesai.";
+  "Setelah setahun berlalu sejak banjir ekologis 26 November 2025, tiga orang yang terlibat langsung dalam kerja-kerja solidaritas merajut ingatan mereka menjadi arsip alternatif tentang bencana yang belum selesai.";
 
 const FAKTA: [string, string][] = [
   ["Jenis", "Film dokumenter"],
@@ -33,11 +33,11 @@ const FAKTA: [string, string][] = [
 ];
 
 const SINGKAT =
-  "Hampir satu tahun sejak banjir ekologis melanda Sumatra pada 26 November 2025, banyak warga masih berhadapan dengan kehidupan yang belum pulih. Ketika banjir kembali datang ke Aceh pada November 2026, ingatan tentang bencana sebelumnya seakan kembali basah. Film ini berangkat dari ingatan tiga orang, Muhammad Habibi, Shafira Maulizar, dan Arifa Safura, yang tidak sekadar menyaksikan, tetapi terlibat, bergerak, merawat, menyelidiki, membantu, dan mengalami.";
+  "Setelah setahun berlalu sejak banjir ekologis melanda Sumatra pada 26 November 2025, banyak warga masih berhadapan dengan kehidupan yang belum pulih. Ketika banjir kembali datang ke Aceh pada November 2026, ingatan tentang bencana sebelumnya seakan kembali basah. Film ini berangkat dari ingatan tiga orang, Muhammad Habibi, Shafira Maulizar, dan Arifa Safura, yang tidak sekadar menyaksikan, tetapi terlibat, bergerak, merawat, menyelidiki, membantu, dan mengalami.";
 
 const INGGRIS = [
-  "Almost a year after the ecological flood of 26 November 2025, three people who were directly involved in solidarity work weave their memories into an alternative archive of a disaster that is not yet over.",
-  "Almost a year after an ecological flood struck Sumatra on 26 November 2025, many residents still face lives that have not recovered. Homes, land, work, memory and a sense of safety do not always return when the water recedes. When floods returned to Aceh in November 2026, the memory of the earlier disaster became wet again.",
+  "A year after the ecological flood of 26 November 2025, three people who were directly involved in solidarity work weave their memories into an alternative archive of a disaster that is not yet over.",
+  "A year after an ecological flood struck Sumatra on 26 November 2025, many residents still face lives that have not recovered. Homes, land, work, memory and a sense of safety do not always return when the water recedes. When floods returned to Aceh in November 2026, the memory of the earlier disaster became wet again.",
   "The film follows the memories of Muhammad Habibi, Shafira Maulizar and Arifa Safura, who did not simply witness the disaster: they took part, organised, cared, investigated, helped and lived through it. Built from personal archives, interviews, participation and co-creation, The Drying Memory makes room for stories that never made it into official reports or statistics.",
 ];
 
