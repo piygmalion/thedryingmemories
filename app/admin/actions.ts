@@ -294,6 +294,53 @@ export async function segarkanPressKit() {
   revalidatePath("/admin/press-kit");
 }
 
+const TIPE_PK: Record<string, string> = {
+  pdf: "application/pdf", zip: "application/zip", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png",
+  webp: "image/webp", svg: "image/svg+xml", md: "text/markdown; charset=utf-8", txt: "text/plain; charset=utf-8",
+};
+
+/**
+ * Susun ulang bucket dari ZIP press kit yang ada di bucket: ekstrak di server, unggah setiap file
+ * ke path aslinya (menimpa), lalu hapus file yang tidak ada di ZIP. Satu klik setelah ZIP baru diunggah.
+ */
+export async function imporZipPressKit(): Promise<{ ok: boolean; pesan: string }> {
+  await wajibAdmin();
+  const { unzipSync } = await import("fflate");
+  const st = supabaseAdmin().storage.from(BUCKET_PRESS_KIT);
+  const { data: blob, error } = await st.download(ZIP);
+  if (error || !blob) return { ok: false, pesan: `ZIP tidak ditemukan di bucket (${error?.message ?? "kosong"}). Unggah ZIP dulu.` };
+  let isi: Record<string, Uint8Array>;
+  try {
+    isi = unzipSync(new Uint8Array(await blob.arrayBuffer()));
+  } catch {
+    return { ok: false, pesan: "File ZIP rusak atau tidak bisa dibaca." };
+  }
+  let nama = Object.keys(isi).filter((n) => !n.endsWith("/") && !/(^|\/)(__MACOSX|\.DS_Store|Thumbs\.db)/.test(n) && !n.split("/").pop()!.startsWith("."));
+  // ZIP yang dibungkus satu folder induk: buang folder induknya.
+  const induk = nama[0]?.split("/")[0];
+  const awalan = induk && nama.every((n) => n.startsWith(`${induk}/`)) ? `${induk}/` : "";
+  const simpan: string[] = [];
+  const galat: string[] = [];
+  for (let i = 0; i < nama.length; i += 8) {
+    await Promise.all(
+      nama.slice(i, i + 8).map(async (n) => {
+        const path = n.slice(awalan.length);
+        if (!PATH_PK.test(path) || path === ZIP) return;
+        const ext = path.split(".").pop()!.toLowerCase();
+        const { error: e } = await st.upload(path, isi[n], { upsert: true, contentType: TIPE_PK[ext] ?? "application/octet-stream", cacheControl: "300" });
+        if (e) galat.push(`${path}: ${e.message}`);
+        else simpan.push(path);
+      }),
+    );
+  }
+  if (galat.length) {
+    revalidatePath("/press-kit");
+    return { ok: false, pesan: `${simpan.length} file tersusun, ${galat.length} gagal: ${galat.slice(0, 5).join("; ")}` };
+  }
+  const dihapus = await rapikanPressKit(simpan);
+  return { ok: true, pesan: `${simpan.length} file dari ZIP tersusun ulang${dihapus ? `, ${dihapus} file lama dihapus` : ""}. Halaman /press-kit sudah diperbarui.` };
+}
+
 /** Hapus semua file di bucket yang tidak ada di daftar `simpan` (setelah unggah folder utuh). PDF dan ZIP utama selalu disimpan. */
 export async function rapikanPressKit(simpan: string[]): Promise<number> {
   await wajibAdmin();
