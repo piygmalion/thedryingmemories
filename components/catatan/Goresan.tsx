@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { hariSejakBanjir } from "@/lib/hari";
+import type { Bahasa } from "@/lib/i18n";
 
 /** Jeda antargoresan dan jeda awal, dalam milidetik. Harus sama dengan catatan.css. */
 const JEDA = 16;
@@ -30,7 +31,8 @@ function lintang(i: number) {
 /** Hitungan hari sejak banjir: satu goresan per hari, berkelompok lima.
  *  Goresan turun satu per satu saat laman dibuka (CSS, tetap jalan tanpa JavaScript),
  *  dan angka hari ikut menghitung. Goresan hari ini berwarna clay. */
-export function Goresan({ hari: awal }: { hari: number }) {
+export function Goresan({ hari: awal, bahasa = "id" }: { hari: number; bahasa?: Bahasa }) {
+  const en = bahasa === "en";
   const [hari, setHari] = useState(awal);
   const [hitung, setHitung] = useState(awal);
   const bidang = useRef<HTMLDivElement>(null);
@@ -59,7 +61,7 @@ export function Goresan({ hari: awal }: { hari: number }) {
 
   return (
     <figure className="goresan">
-      <div ref={bidang} className="goresan__bidang" role="img" aria-label={`${total} goresan, satu untuk tiap hari sejak 26 November 2025.`}>
+      <div ref={bidang} className="goresan__bidang" role="img" aria-label={en ? `${total} strokes, one for each day since 26 November 2025.` : `${total} goresan, satu untuk tiap hari sejak 26 November 2025.`}>
         {Array.from({ length: kelompok }, (_, k) => {
           const isi = Math.min(5, total - k * 5);
           return (
@@ -82,7 +84,7 @@ export function Goresan({ hari: awal }: { hari: number }) {
         })}
       </div>
       <figcaption className="label goresan__ket">
-        Satu goresan untuk tiap hari sejak air datang, 26 November 2025. Hari ini hari ke-<span className="goresan__angka" aria-hidden="true">{hitung}</span><span className="sr-only">{hari}</span>.
+        {en ? "One stroke for each day since the water came, 26 November 2025. Today is day " : "Satu goresan untuk tiap hari sejak air datang, 26 November 2025. Hari ini hari ke-"}<span className="goresan__angka" aria-hidden="true">{hitung}</span><span className="sr-only">{hari}</span>.
       </figcaption>
     </figure>
   );

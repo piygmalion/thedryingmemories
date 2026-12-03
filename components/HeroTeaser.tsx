@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { TeaserPlayer, type TeaserInfo } from "./Teaser";
 import { Ikon } from "./Ikon";
+import type { Bahasa } from "@/lib/i18n";
 
 type Kredit = { peran: string; nama: string[] };
 
@@ -11,7 +12,12 @@ type Kredit = { peran: string; nama: string[] };
  * Tanpa JavaScript atau dengan "kurangi gerak", hero tampil diam dan teaser
  * muncul sebagai pemutar biasa di bawahnya.
  */
-export function HeroTeaser({ pengantar, tagline, kredit, teaser }: {
+export function HeroTeaser({ bahasa, judul, tigaBaris = true, pengantar, tagline, kredit, teaser }: {
+  bahasa: Bahasa;
+  /** Di ponsel, pecah baris pertama jadi dua baris. Judul Inggris memakai dua baris saja karena "THE" terlalu pendek untuk satu baris penuh. */
+  tigaBaris?: boolean;
+  /** Judul dalam tiga kata: dua di baris pertama (teaser terbuka di antaranya), satu di baris kedua. */
+  judul: [string, string, string];
   pengantar: React.ReactNode;
   tagline: string;
   kredit: Kredit[];
@@ -21,6 +27,8 @@ export function HeroTeaser({ pengantar, tagline, kredit, teaser }: {
   const [hidup, setHidup] = useState(false);
   const [layar, setLayar] = useState(false);
   const adaVideo = Boolean(teaser.mp4 || teaser.webm);
+  const en = bahasa === "en";
+  const [kataA, kataB, kataC] = judul;
 
   // Paskan tiap baris judul ke lebar kolom.
   useEffect(() => {
@@ -32,7 +40,7 @@ export function HeroTeaser({ pengantar, tagline, kredit, teaser }: {
       const lebar = judul.clientWidth;
       // Ponsel dan tablet tegak: tiga baris (KETIKA + oval / INGATAN / MENGERING). Layar lebar: dua baris.
       // Tablet tegak juga memakai tiga baris agar judul mengisi tinggi layar.
-      const sempit = window.matchMedia("(max-width: 700px), (max-width: 1024px) and (max-aspect-ratio: 4/5)").matches;
+      const sempit = tigaBaris && window.matchMedia("(max-width: 700px), (max-width: 1024px) and (max-aspect-ratio: 4/5)").matches;
       judul.dataset.baris = sempit ? "3" : "2";
       const target = sempit
         ? semua.filter((b) => b.classList.contains("hx__line"))
@@ -41,6 +49,17 @@ export function HeroTeaser({ pengantar, tagline, kredit, teaser }: {
       for (const b of target) {
         b.style.fontSize = "100px";
         b.style.fontSize = `${(100 * lebar) / b.scrollWidth}px`;
+      }
+      // Kata yang pendek membuat judul terlalu tinggi. Kecilkan semua baris bersama
+      // bila judul tidak muat di layar bersama kredit dan pengantar.
+      const stage = el.querySelector<HTMLElement>(".hx__stage")!;
+      const gaya = getComputedStyle(stage);
+      const lain = Array.from(stage.children).filter((c): c is HTMLElement => c instanceof HTMLElement && c !== judul && getComputedStyle(c).position !== "absolute");
+      const jarak = parseFloat(gaya.rowGap) || 0;
+      const muat = window.innerHeight - parseFloat(gaya.paddingTop) - parseFloat(gaya.paddingBottom) - lain.reduce((n, c) => n + c.offsetHeight + jarak, 0);
+      if (muat > 120 && judul.offsetHeight > muat) {
+        const f = muat / judul.offsetHeight;
+        for (const b of target) b.style.fontSize = `${parseFloat(b.style.fontSize) * f}px`;
       }
     };
     pas();
@@ -135,14 +154,14 @@ export function HeroTeaser({ pengantar, tagline, kredit, teaser }: {
         <div className="hx__cracks" aria-hidden="true" />
         <p className="hx__kicker">{pengantar}</p>
 
-        <h1 className="hx__title" aria-label="Ketika Ingatan Mengering">
+        <h1 className="hx__title" aria-label={judul.join(" ")} data-kata={judul.join(" ")}>
           <span className="hx__row" aria-hidden="true">
-            <span className="hx__line hx__w hx__w--a">Ketika</span>
+            <span className="hx__line hx__w hx__w--a">{kataA}</span>
             <span className="hx__line hx__w hx__w--b">
-              Ingatan
+              {kataB}
             </span>
           </span>
-          <span className="hx__line hx__line--2" aria-hidden="true">Mengering</span>
+          <span className="hx__line hx__line--2" aria-hidden="true">{kataC}</span>
         </h1>
 
         <div className="hx__credits">
@@ -169,7 +188,7 @@ export function HeroTeaser({ pengantar, tagline, kredit, teaser }: {
             <div className="hx__end">
               <p className="judul hx__tagline">{tagline}</p>
               <button type="button" className="btn btn--solid" onClick={() => setLayar(true)}>
-                <Ikon nama="play" ukuran={16} /> Putar teaser {adaVideo ? "dengan suara" : ""}
+                <Ikon nama="play" ukuran={16} /> {en ? `Play teaser${adaVideo ? " with sound" : ""}` : `Putar teaser${adaVideo ? " dengan suara" : ""}`}
               </button>
             </div>
           </div>
@@ -180,17 +199,17 @@ export function HeroTeaser({ pengantar, tagline, kredit, teaser }: {
       <span id="teaser" className="hx__anchor" />
       <div className="hx__fallback">
         <div className="teaser__frame" style={teaser.poster ? { backgroundImage: `url(${teaser.poster})` } : undefined}>
-          <TeaserPlayer t={teaser} />
+          <TeaserPlayer t={teaser} bahasa={bahasa} />
         </div>
         <p className="label" style={{ margin: 0 }}>{teaser.keterangan}</p>
       </div>
 
       {layar && (
-        <div className="hx__player" role="dialog" aria-modal="true" aria-label="Teaser Ketika Ingatan Mengering">
-          <button type="button" className="hx__close" aria-label="Tutup teaser" onClick={() => setLayar(false)}>
+        <div className="hx__player" role="dialog" aria-modal="true" aria-label={en ? "The Drying Memory teaser" : "Teaser Ketika Ingatan Mengering"}>
+          <button type="button" className="hx__close" aria-label={en ? "Close teaser" : "Tutup teaser"} onClick={() => setLayar(false)}>
             <Ikon nama="close" ukuran={24} />
           </button>
-          <div className="hx__player-in"><TeaserPlayer t={teaser} autoPlay /></div>
+          <div className="hx__player-in"><TeaserPlayer t={teaser} autoPlay bahasa={bahasa} /></div>
         </div>
       )}
     </section>

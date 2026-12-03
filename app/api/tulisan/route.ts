@@ -17,18 +17,19 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ error: "Data tidak valid." }, { status: 400 });
   }
-  if (b.situs) return NextResponse.json({ error: "Ditolak." }, { status: 400 }); // bot
+  const L = (en: string, id: string) => (b.bahasa === "en" ? en : id);
+  if (b.situs) return NextResponse.json({ error: L("Rejected.", "Ditolak.") }, { status: 400 }); // bot
   const nama = teks(b.nama, 120);
   const kontak = teks(b.kontak, 160);
   const judul = teks(b.judul, 160);
   const isi = typeof b.isi === "string" ? b.isi.replace(/\r\n/g, "\n").trim() : "";
-  if (!nama || !kontak) return NextResponse.json({ error: "Nama dan kontak wajib diisi." }, { status: 400 });
-  if (!judul) return NextResponse.json({ error: "Judul wajib diisi." }, { status: 400 });
+  if (!nama || !kontak) return NextResponse.json({ error: L("Name and contact are required.", "Nama dan kontak wajib diisi.") }, { status: 400 });
+  if (!judul) return NextResponse.json({ error: L("A title is required.", "Judul wajib diisi.") }, { status: 400 });
   if (isi.length < BATAS_TULISAN.min)
-    return NextResponse.json({ error: `Tulisan terlalu pendek. Tulis minimal ${BATAS_TULISAN.min} karakter.` }, { status: 400 });
+    return NextResponse.json({ error: L(`Your writing is too short. Please write at least ${BATAS_TULISAN.min} characters.`, `Tulisan terlalu pendek. Tulis minimal ${BATAS_TULISAN.min} karakter.`) }, { status: 400 });
   if (isi.length > BATAS_TULISAN.maks)
-    return NextResponse.json({ error: `Tulisan terlalu panjang. Maksimal ${BATAS_TULISAN.maks.toLocaleString("id-ID")} karakter.` }, { status: 400 });
-  if (b.persetujuan !== true) return NextResponse.json({ error: "Persetujuan wajib dicentang." }, { status: 400 });
+    return NextResponse.json({ error: L(`Your writing is too long. The maximum is ${BATAS_TULISAN.maks.toLocaleString("en-GB")} characters.`, `Tulisan terlalu panjang. Maksimal ${BATAS_TULISAN.maks.toLocaleString("id-ID")} karakter.`) }, { status: 400 });
+  if (b.persetujuan !== true) return NextResponse.json({ error: L("Please tick the consent box.", "Persetujuan wajib dicentang.") }, { status: 400 });
 
   const { error } = await supabaseAdmin().from("tulisan").insert({
     sumber: "warga",
@@ -42,7 +43,7 @@ export async function POST(req: Request) {
   });
   if (error) {
     console.error("tulisan:", error.message);
-    return NextResponse.json({ error: "Gagal menyimpan tulisan. Coba lagi sebentar lagi." }, { status: 500 });
+    return NextResponse.json({ error: L("Could not save your writing. Please try again shortly.", "Gagal menyimpan tulisan. Coba lagi sebentar lagi.") }, { status: 500 });
   }
   return NextResponse.json({ ok: true });
 }

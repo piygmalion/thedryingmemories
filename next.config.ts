@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     serverActions: { bodySizeLimit: "2mb" },
+    // Dua layout akar (Inggris dan Indonesia) dan satu untuk admin: 404 memakai app/global-not-found.tsx.
+    globalNotFound: true,
   },
 };
 

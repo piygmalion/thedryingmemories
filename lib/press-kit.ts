@@ -49,6 +49,18 @@ const KENAL: Record<string, Pick<Carousel, "judul" | "asal" | "catatan">> = {
 };
 const URUTAN = Object.keys(KENAL);
 
+/** Judul carousel untuk situs Inggris. Slide-nya sendiri tetap berbahasa Indonesia. */
+const KENAL_EN: Record<string, Pick<Carousel, "judul" | "asal" | "catatan">> = {
+  "carousel-daur-ulang-wacana": { judul: "Recycling the Discourse on Disaster", asal: "Producers' statement" },
+  "carousel-ketidaknormalan": { judul: "When the Abnormal Becomes Everyday", asal: "Director's statement" },
+  "carousel-menggugat-kepastian": { judul: "Demanding Certainty", asal: "Essay", catatan: "Figures in this essay reflect conditions on the eve of Eid al-Fitr 1447 H." },
+  "carousel-dua-abizar": { judul: "The Name Called Twice", asal: "Feature, adapted from Dialeksis.com" },
+};
+
+export function carouselInggris(c: Carousel): Carousel {
+  return { ...c, ...(KENAL_EN[c.folder] ?? { asal: c.asal === "Tulisan" ? "Writing" : c.asal }) };
+}
+
 /** Cadangan bila Storage tidak bisa dibaca (mis. tanpa kunci service role di lokal). */
 const CADANGAN: Carousel[] = [
   { folder: "carousel-daur-ulang-wacana", slide: 10, jumlahStory: 0, ...KENAL["carousel-daur-ulang-wacana"] },

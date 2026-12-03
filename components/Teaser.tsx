@@ -1,11 +1,13 @@
 "use client";
 import { useState } from "react";
 import { Ikon } from "./Ikon";
+import type { Bahasa } from "@/lib/i18n";
 
 export type TeaserInfo = { driveId: string; keterangan: string; mp4?: string; webm?: string; poster?: string; loopMp4?: string; loopWebm?: string; loopPoster?: string };
 
 /** Pemutar teaser biasa: video sendiri kalau ada, kalau belum ada pakai pratinjau Google Drive. */
-export function TeaserPlayer({ t, autoPlay = false }: { t: TeaserInfo; autoPlay?: boolean }) {
+export function TeaserPlayer({ t, autoPlay = false, bahasa = "id" }: { t: TeaserInfo; autoPlay?: boolean; bahasa?: Bahasa }) {
+  const en = bahasa === "en";
   const [putar, setPutar] = useState(autoPlay);
   if (t.mp4 || t.webm) {
     return (
@@ -19,7 +21,7 @@ export function TeaserPlayer({ t, autoPlay = false }: { t: TeaserInfo; autoPlay?
     return (
       <iframe
         src={`https://drive.google.com/file/d/${t.driveId}/preview`}
-        title="Teaser Ketika Ingatan Mengering"
+        title={en ? "The Drying Memory teaser" : "Teaser Ketika Ingatan Mengering"}
         allow="autoplay; fullscreen"
         allowFullScreen
       />
@@ -27,10 +29,10 @@ export function TeaserPlayer({ t, autoPlay = false }: { t: TeaserInfo; autoPlay?
   }
   return (
     <>
-      <button type="button" className="teaser__play" aria-label="Putar teaser" onClick={() => setPutar(true)}>
+      <button type="button" className="teaser__play" aria-label={en ? "Play teaser" : "Putar teaser"} onClick={() => setPutar(true)}>
         <Ikon nama="play" ukuran={32} />
       </button>
-      <p className="teaser__label mono">Putar teaser</p>
+      <p className="teaser__label mono">{en ? "Play teaser" : "Putar teaser"}</p>
     </>
   );
 }

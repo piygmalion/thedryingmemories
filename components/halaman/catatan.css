@@ -244,3 +244,6 @@
   .goresan__lima { width: 30px; }
   .goresan__bidang { gap: 10px 9px; }
 }
+
+/* Situs Inggris: catatan yang belum diterjemahkan. */
+.ct-art__asli { margin: 0 0 var(--s-4, 20px); padding: 10px 14px; border-left: 2px solid var(--clay, #b5653f); font-style: italic; max-width: 60ch; }

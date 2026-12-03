@@ -7,28 +7,79 @@ import { KirimArsip } from "@/components/KirimArsip";
 import { Ikon } from "@/components/Ikon";
 import { Reveal } from "@/components/Reveal";
 import { Kaki } from "@/components/Kaki";
-import { ambilArsipWarga, ambilJadwal, situs, tanggalPanjang } from "@/lib/content";
+import type { Metadata } from "next";
+import { ambilArsipWarga, ambilJadwal, situsUntuk, tanggalPanjang } from "@/lib/content";
 import { supabaseAktif } from "@/lib/supabase";
 import { adaCatatan } from "@/lib/catatan";
+import { alternatif, jalur, type Bahasa } from "@/lib/i18n";
 
-// Arsip hidup: data jadwal dan arsip warga diperbarui tiap 10 menit.
-export const revalidate = 600;
+export function metadataBeranda(bahasa: Bahasa): Metadata {
+  return { alternates: alternatif(bahasa, "/") };
+}
 
-export default async function Beranda() {
+const TEKS = {
+  en: {
+    judul: ["The", "Drying", "Memory"] as [string, string, string],
+    inisiatif: "An initiative of",
+    tentang: "About the film",
+    selengkapnya: "Read more",
+    benang: "Three threads",
+    pernyataan: "Statements from the filmmakers",
+    lengkap: "Read the full statement",
+    timLabel: "The film team",
+    timJudul: "Co-creation",
+    kru: "Production team",
+    bergerak: "Take part",
+    jadwal: "See screenings",
+    arsip: "Citizen archive",
+    pemutaran: "Screenings",
+    tonton: "Watch it together.",
+    kosong1: "Screenings will be announced here. We want this film to be shown in the places where these memories live: villages, campuses, communities. Would you like to host a screening? Write to",
+    adakan: "Host a screening",
+    mitra: "Partners & coverage",
+  },
+  id: {
+    judul: ["Ketika", "Ingatan", "Mengering"] as [string, string, string],
+    inisiatif: "Sebuah inisiatif",
+    tentang: "Tentang film",
+    selengkapnya: "Baca selengkapnya",
+    benang: "Tiga benang cerita",
+    pernyataan: "Pernyataan tim film",
+    lengkap: "Baca pernyataan lengkap",
+    timLabel: "Tim film",
+    timJudul: "Ko-kreasi",
+    kru: "Tim produksi",
+    bergerak: "Ikut bergerak",
+    jadwal: "Lihat jadwal pemutaran",
+    arsip: "Arsip warga",
+    pemutaran: "Pemutaran",
+    tonton: "Tonton bersama.",
+    kosong1: "Jadwal pemutaran akan diumumkan di sini. Kami ingin film ini diputar di ruang-ruang tempat ingatan itu hidup: kampung, kampus, komunitas. Ingin mengadakan pemutaran? Tulis ke",
+    adakan: "Adakan pemutaran",
+    mitra: "Mitra & liputan",
+  },
+};
+
+// Arsip hidup: data jadwal dan arsip warga diperbarui tiap 10 menit (revalidate di berkas rute).
+export async function Beranda({ bahasa }: { bahasa: Bahasa }) {
   const [jadwal, arsip] = await Promise.all([ambilJadwal(), ambilArsipWarga()]);
-  const s = situs;
+  const s = situsUntuk(bahasa);
+  const t = TEKS[bahasa];
   const pita = [s.pitaBerjalan, s.labelGerakan];
   const [p1, p2, p3, ...sisa] = s.tentang.paragraf;
 
   return (
     <>
       <Preloader judul={s.judul} label={s.labelGerakan} />
-      <Header catatan={await adaCatatan()} />
+      <Header bahasa={bahasa} catatan={await adaCatatan()} />
       <Reveal />
 
       <main>
         <HeroTeaser
-          pengantar={<>Sebuah inisiatif <a href={s.inisiator.instagram} target="_blank" rel="noopener">{s.inisiator.nama}</a>. {s.info}.</>}
+          bahasa={bahasa}
+          judul={t.judul}
+          tigaBaris={bahasa !== "en"}
+          pengantar={<>{t.inisiatif} <a href={s.inisiator.instagram} target="_blank" rel="noopener">{s.inisiator.nama}</a>. {s.info}.</>}
           tagline={s.tagline}
           kredit={s.tim.map((g) => ({ peran: g.peran, nama: g.orang.map((o) => o.nama) }))}
           teaser={s.teaser}
@@ -45,7 +96,7 @@ export default async function Beranda() {
         <section id="tentang" className="section tentang">
           <div className="wrap tentang__grid">
             <div className="tentang__kiri" data-reveal>
-              <p className="label">Tentang film</p>
+              <p className="label">{t.tentang}</p>
               <div className="tentang__judulwrap">
                 <div className="tentang__bidang" aria-hidden="true" />
                 <h2 className="judul tentang__judul" aria-label={s.tentang.judul}>
@@ -62,14 +113,14 @@ export default async function Beranda() {
                 {p3 && <p>{p3}</p>}
                 {sisa.length > 0 && (
                   <details className="more">
-                    <summary className="btn">Baca selengkapnya <Ikon nama="arrow-down" ukuran={16} /></summary>
+                    <summary className="btn">{t.selengkapnya} <Ikon nama="arrow-down" ukuran={16} /></summary>
                     <div className="prose">{sisa.map((p, i) => <p key={i}>{p}</p>)}</div>
                   </details>
                 )}
               </div>
               <div className="tentang__panel tentang__panel--bawah">
                 <div className="benang">
-                  <p className="label">Tiga benang cerita</p>
+                  <p className="label">{t.benang}</p>
                   <ul>{s.tentang.benang.map((b) => <li key={b}>{b}</li>)}</ul>
                 </div>
               </div>
@@ -77,7 +128,7 @@ export default async function Beranda() {
           </div>
         </section>
 
-        <section id="pernyataan" className="pernyataan on-dark" aria-label="Pernyataan tim film">
+        <section id="pernyataan" className="pernyataan on-dark" aria-label={t.pernyataan}>
           {s.pernyataanTim.map((q, i) => (
             <article className={`pernyataan__blok${i % 2 ? " pernyataan__blok--balik" : ""}`} key={q.judul}>
               <div className="pernyataan__teks">
@@ -86,8 +137,8 @@ export default async function Beranda() {
                 <p className="pernyataan__nama">{q.nama}</p>
                 {q.lengkap && (
                   <details className="pernyataan__lengkap">
-                    <summary className="btn">Baca pernyataan lengkap <Ikon nama="arrow-down" ukuran={16} /></summary>
-                    <div className="pernyataan__isi">{q.lengkap.map((t, j) => <p key={j}>{t}</p>)}<TutupPernyataan /></div>
+                    <summary className="btn">{t.lengkap} <Ikon nama="arrow-down" ukuran={16} /></summary>
+                    <div className="pernyataan__isi">{q.lengkap.map((t, j) => <p key={j}>{t}</p>)}<TutupPernyataan bahasa={bahasa} /></div>
                   </details>
                 )}
               </div>
@@ -100,9 +151,9 @@ export default async function Beranda() {
 
         <section id="tim" className="section tim">
           <div className="wrap">
-            <p className="label tim__label">Tim film</p>
+            <p className="label tim__label">{t.timLabel}</p>
             <div className="tim__kepala">
-              <h2 className="judul tim__judul">Ko-kreasi</h2>
+              <h2 className="judul tim__judul">{t.timJudul}</h2>
               <p className="tim__pengantar">{s.proses}</p>
             </div>
 
@@ -111,7 +162,7 @@ export default async function Beranda() {
             </ul>
 
             <div className="kru">
-              <h3 className="judul kru__judul">Tim produksi</h3>
+              <h3 className="judul kru__judul">{t.kru}</h3>
               <dl className="kru__daftar">
                 {s.kru.map((k) => (
                   <div className="kru__grup" key={k.peran}>
@@ -164,8 +215,8 @@ export default async function Beranda() {
               <p className="judul ingatan__penutup">{s.pernyataan.penutup}</p>
               <p className="ingatan__catatan">{s.pernyataan.catatan}</p>
               <div className="btn-row">
-                <a className="btn btn--solid" href="#bergerak">Ikut bergerak</a>
-                {jadwal.length > 0 && <a className="btn" href="#tonton">Lihat jadwal pemutaran</a>}
+                <a className="btn btn--solid" href="#bergerak">{t.bergerak}</a>
+                {jadwal.length > 0 && <a className="btn" href="#tonton">{t.jadwal}</a>}
               </div>
             </div>
           </div>
@@ -175,16 +226,16 @@ export default async function Beranda() {
           <div className="bergerak__tanah" aria-hidden="true" />
           <div className="wrap bergerak__in">
             <div className="bergerak__kepala tumpuk">
-              <p className="label">Ikut bergerak</p>
+              <p className="label">{t.bergerak}</p>
               <h2 className="display cta__title" data-reveal>{s.ikutBergerak.judul}</h2>
               <p className="bergerak__ajakan">{s.ikutBergerak.ajakan}</p>
             </div>
             <div className="bergerak__isian">
-              <KirimArsip aktif={supabaseAktif()} email={s.email} batasMB={s.ikutBergerak.batasUkuranMB} batasDetik={s.ikutBergerak.batasDurasiDetik} />
+              <KirimArsip bahasa={bahasa} aktif={supabaseAktif()} email={s.email} batasMB={s.ikutBergerak.batasUkuranMB} batasDetik={s.ikutBergerak.batasDurasiDetik} />
             </div>
             {arsip.length > 0 && (
               <div className="archive">
-                <h3 className="judul h3">Arsip warga</h3>
+                <h3 className="judul h3">{t.arsip}</h3>
                 <ul className="gallery">
                   {arsip.map((a, i) => (
                     <li key={a.id ?? i}>
@@ -201,19 +252,18 @@ export default async function Beranda() {
 
         <section id="tonton" className="section tonton">
           <div className="wrap tumpuk">
-            <p className="label">Pemutaran</p>
+            <p className="label">{t.pemutaran}</p>
             <div className="tumpuk tonton__isi" data-reveal>
-              <h2 className="judul h2">Tonton bersama.</h2>
+              <h2 className="judul h2">{t.tonton}</h2>
               {jadwal.length === 0 ? (
                 <p className="empty">
-                  Jadwal pemutaran akan diumumkan di sini. Kami ingin film ini diputar di ruang-ruang tempat ingatan itu hidup: kampung, kampus,
-                  komunitas. Ingin mengadakan pemutaran? Tulis ke <a href={`mailto:${s.email}?subject=Pemutaran`}>{s.email}</a>.
+                  {t.kosong1} <a href={`mailto:${s.email}?subject=Pemutaran`}>{s.email}</a>.
                 </p>
               ) : (
                 <ul className="schedule">
                   {jadwal.map((p, i) => (
                     <li key={p.id ?? i}>
-                      <span className="mono">{tanggalPanjang(p.tanggal)}{p.jam ? `, ${p.jam}` : ""}</span>
+                      <span className="mono">{tanggalPanjang(p.tanggal, bahasa)}{p.jam ? `, ${p.jam}` : ""}</span>
                       <strong>{p.kota}</strong>
                       <span>{p.tempat}{p.penyelenggara ? `, ${p.penyelenggara}` : ""}</span>
                       {p.tautan ? (
@@ -224,7 +274,7 @@ export default async function Beranda() {
                 </ul>
               )}
               <a className="btn btn--start" href={`mailto:${s.email}?subject=Ajukan%20pemutaran`}>
-                Adakan pemutaran <Ikon nama="arrow-right" ukuran={16} />
+                {t.adakan} <Ikon nama="arrow-right" ukuran={16} />
               </a>
             </div>
           </div>
@@ -233,7 +283,7 @@ export default async function Beranda() {
         {(s.mitra.length > 0 || s.pers.length > 0) && (
           <section className="section section--sambung">
             <div className="wrap tumpuk">
-              <p className="label">Mitra & liputan</p>
+              <p className="label">{t.mitra}</p>
               <div className="tumpuk" data-reveal>
                 <ul className="threads">
                   {[...s.mitra, ...s.pers].map((m: { nama: string; tautan?: string }) => (
@@ -246,7 +296,7 @@ export default async function Beranda() {
         )}
       </main>
 
-      <Kaki />
+      <Kaki bahasa={bahasa} />
     </>
   );
 }
