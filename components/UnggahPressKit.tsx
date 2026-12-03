@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { rapikanPressKit, segarkanPressKit, siapkanUnggahPressKit } from "@/app/admin/actions";
+import { imporZipPressKit, rapikanPressKit, segarkanPressKit, siapkanUnggahPressKit } from "@/app/admin/actions";
 
 type Antre = { file: File; path: string };
 
@@ -67,11 +67,27 @@ export function UnggahPressKit({ pdf, zip }: { pdf: string; zip: string }) {
     }
   }
 
-  const satu = (path: string) => (e: React.ChangeEvent<HTMLInputElement>) => {
+  const satu = (path: string) => async (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     e.target.value = "";
-    if (f) jalankan([{ file: f, path }]);
+    if (!f) return;
+    await jalankan([{ file: f, path }]);
+    if (path === zip) await susunDariZip();
   };
+
+  async function susunDariZip() {
+    setSibuk(true);
+    setStatus("Menyusun ulang semua file dari ZIP… (bisa 1–2 menit, jangan tutup halaman)");
+    try {
+      const r = await imporZipPressKit();
+      setStatus(r.pesan);
+      router.refresh();
+    } catch (e) {
+      setStatus(`Gagal: ${e instanceof Error ? e.message : "terjadi kesalahan"}`);
+    } finally {
+      setSibuk(false);
+    }
+  }
 
   function keFolder(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -92,10 +108,11 @@ export function UnggahPressKit({ pdf, zip }: { pdf: string; zip: string }) {
   return (
     <section style={{ display: "grid", gap: 20, gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}>
       <div className="card" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-        <h2 style={{ margin: 0, fontSize: 20 }}>Ganti PDF atau ZIP</h2>
-        <p className="muted" style={{ margin: 0 }}>Nama file di komputer tidak penting; file disimpan sebagai <code>{pdf}</code> atau <code>{zip}</code> sehingga tautan di situs tetap sama.</p>
-        <label className="field"><span className="mono">PDF press kit</span><input type="file" accept="application/pdf" disabled={sibuk} onChange={satu(pdf)} /></label>
-        <label className="field"><span className="mono">ZIP semua materi</span><input type="file" accept=".zip,application/zip" disabled={sibuk} onChange={satu(zip)} /></label>
+        <h2 style={{ margin: 0, fontSize: 20 }}>Perbarui dari ZIP press kit</h2>
+        <p className="muted" style={{ margin: 0 }}>Cara paling mudah: pilih file ZIP press kit terbaru. Setelah terunggah, semua isinya (PDF, poster, carousel, story, logo, foto) otomatis disusun ke folder yang benar dan file lama yang tidak ada di ZIP dihapus.</p>
+        <label className="field"><span className="mono">ZIP press kit</span><input type="file" accept=".zip,application/zip" disabled={sibuk} onChange={satu(zip)} /></label>
+        <button type="button" className="btn btn--sm" disabled={sibuk} onClick={susunDariZip}>Susun ulang dari ZIP yang sudah ada</button>
+        <label className="field"><span className="mono">Hanya ganti PDF</span><input type="file" accept="application/pdf" disabled={sibuk} onChange={satu(pdf)} /></label>
       </div>
 
       <form className="card" onSubmit={keFolder} style={{ display: "flex", flexDirection: "column", gap: 10 }}>

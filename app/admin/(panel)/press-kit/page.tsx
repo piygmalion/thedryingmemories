@@ -1,3 +1,5 @@
+export const maxDuration = 300;
+
 import { CariParam, Pesan, PerluSupabase, fmtWaktu } from "@/lib/admin-ui";
 import { supabaseAktif } from "@/lib/supabase";
 import { BUCKET_PRESS_KIT, PDF, ZIP, pkUrl, semuaBerkas, type BerkasPK as Berkas } from "@/lib/press-kit";
