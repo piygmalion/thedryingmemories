@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { segarkanPressKit, siapkanUnggahPressKit } from "@/app/admin/actions";
+import { rapikanPressKit, segarkanPressKit, siapkanUnggahPressKit } from "@/app/admin/actions";
 
 type Antre = { file: File; path: string };
 
@@ -29,9 +29,10 @@ export function UnggahPressKit({ pdf, zip }: { pdf: string; zip: string }) {
   const router = useRouter();
   const [status, setStatus] = useState<string | null>(null);
   const [sibuk, setSibuk] = useState(false);
+  const [rapikan, setRapikan] = useState(true);
   const folderRef = useRef<HTMLInputElement>(null);
 
-  async function jalankan(antre: Antre[]) {
+  async function jalankan(antre: Antre[], rapikan = false) {
     if (!antre.length) return;
     setSibuk(true);
     const total = antre.reduce((n, a) => n + a.file.size, 0);
@@ -54,8 +55,10 @@ export function UnggahPressKit({ pdf, zip }: { pdf: string; zip: string }) {
           selesai = awal + a.file.size;
         }
       }
+      let dihapus = 0;
+      if (rapikan && !galat.length) dihapus = await rapikanPressKit(antre.map((a) => a.path));
       await segarkanPressKit();
-      setStatus(galat.length ? `Selesai dengan ${galat.length} galat: ${galat.join("; ")}` : `${antre.length} file terunggah. Halaman /press-kit sudah diperbarui.`);
+      setStatus(galat.length ? `Selesai dengan ${galat.length} galat: ${galat.join("; ")}` : `${antre.length} file terunggah${dihapus ? `, ${dihapus} file lama dihapus` : ""}. Halaman /press-kit sudah diperbarui.`);
       router.refresh();
     } catch (e) {
       setStatus(`Gagal: ${e instanceof Error ? e.message : "terjadi kesalahan"}`);
@@ -83,7 +86,7 @@ export function UnggahPressKit({ pdf, zip }: { pdf: string; zip: string }) {
     const files = Array.from(e.target.files ?? []).filter((f) => !f.name.startsWith("."));
     e.target.value = "";
     // webkitRelativePath = "<nama-folder>/sub/file.jpg": buang nama folder teratas.
-    jalankan(files.map((file) => ({ file, path: (file.webkitRelativePath || file.name).split("/").slice(1).join("/") || file.name })));
+    jalankan(files.map((file) => ({ file, path: (file.webkitRelativePath || file.name).split("/").slice(1).join("/") || file.name })), rapikan);
   }
 
   return (
@@ -105,7 +108,11 @@ export function UnggahPressKit({ pdf, zip }: { pdf: string; zip: string }) {
 
       <div className="card" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <h2 style={{ margin: 0, fontSize: 20 }}>Unggah satu folder utuh</h2>
-        <p className="muted" style={{ margin: 0 }}>Ekstrak ZIP press kit, lalu pilih foldernya. Struktur subfolder dipertahankan dan file dengan nama sama ditimpa.</p>
+        <p className="muted" style={{ margin: 0 }}>Ekstrak ZIP press kit, lalu pilih folder hasil ekstraknya. Struktur subfolder dipertahankan dan file dengan nama sama ditimpa. ZIP-nya sendiri diganti lewat kartu "Ganti PDF atau ZIP".</p>
+        <label style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
+          <input type="checkbox" checked={rapikan} onChange={(e) => setRapikan(e.target.checked)} style={{ marginTop: 4 }} />
+          <span>Hapus file di bucket yang tidak ada di folder ini (bucket jadi sama persis dengan folder).</span>
+        </label>
         <input
           ref={(el) => { folderRef.current = el; el?.setAttribute("webkitdirectory", ""); }}
           type="file"

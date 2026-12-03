@@ -108,4 +108,18 @@ export async function ukuranUtama(): Promise<{ pdf?: number; zip?: number }> {
   }
 }
 
+export type BerkasPK = { path: string; ukuran: number; diubah: string | null };
+
+/** Semua file di bucket, rekursif. */
+export async function semuaBerkas(folder = ""): Promise<BerkasPK[]> {
+  const { data } = await supabaseAdmin().storage.from(BUCKET_PRESS_KIT).list(folder, { limit: 1000, sortBy: { column: "name", order: "asc" } });
+  const hasil: BerkasPK[] = [];
+  for (const e of data ?? []) {
+    const path = folder ? `${folder}/${e.name}` : e.name;
+    if (e.id === null) hasil.push(...(await semuaBerkas(path)));
+    else hasil.push({ path, ukuran: (e.metadata as { size?: number } | null)?.size ?? 0, diubah: e.updated_at ?? e.created_at ?? null });
+  }
+  return hasil;
+}
+
 export const mb = (b?: number) => (b ? `${Math.max(1, Math.round(b / 1048576))} MB` : null);

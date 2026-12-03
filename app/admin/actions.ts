@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { buatSesi, cekSandi, hapusSesi, wajibAdmin } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase";
-import { BUCKET_PRESS_KIT } from "@/lib/press-kit";
+import { BUCKET_PRESS_KIT, PDF, ZIP, semuaBerkas } from "@/lib/press-kit";
 import { buatDraf } from "@/lib/agen";
 import { terbitkanPosting } from "@/lib/terbit";
 import type { Kampanye, Pemutaran, Posting, RencanaKonten } from "@/lib/types";
@@ -292,6 +292,17 @@ export async function segarkanPressKit() {
   await wajibAdmin();
   revalidatePath("/press-kit");
   revalidatePath("/admin/press-kit");
+}
+
+/** Hapus semua file di bucket yang tidak ada di daftar `simpan` (setelah unggah folder utuh). PDF dan ZIP utama selalu disimpan. */
+export async function rapikanPressKit(simpan: string[]): Promise<number> {
+  await wajibAdmin();
+  const tetap = new Set([...simpan, PDF, ZIP]);
+  const buang = (await semuaBerkas()).map((b) => b.path).filter((p) => !tetap.has(p));
+  for (let i = 0; i < buang.length; i += 100) await supabaseAdmin().storage.from(BUCKET_PRESS_KIT).remove(buang.slice(i, i + 100));
+  revalidatePath("/press-kit");
+  revalidatePath("/admin/press-kit");
+  return buang.length;
 }
 
 export async function hapusFilePressKit(form: FormData) {

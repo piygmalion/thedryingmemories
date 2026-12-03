@@ -1,28 +1,14 @@
 import { CariParam, Pesan, PerluSupabase, fmtWaktu } from "@/lib/admin-ui";
-import { supabaseAdmin, supabaseAktif } from "@/lib/supabase";
-import { BUCKET_PRESS_KIT, PDF, ZIP, pkUrl } from "@/lib/press-kit";
+import { supabaseAktif } from "@/lib/supabase";
+import { BUCKET_PRESS_KIT, PDF, ZIP, pkUrl, semuaBerkas, type BerkasPK as Berkas } from "@/lib/press-kit";
 import { UnggahPressKit } from "@/components/UnggahPressKit";
 import { hapusFilePressKit } from "../../actions";
-
-type Berkas = { path: string; ukuran: number; diubah: string | null };
-
-async function jelajah(folder = ""): Promise<Berkas[]> {
-  const { data } = await supabaseAdmin().storage.from(BUCKET_PRESS_KIT).list(folder, { limit: 1000, sortBy: { column: "name", order: "asc" } });
-  const hasil: Berkas[] = [];
-  for (const e of data ?? []) {
-    const path = folder ? `${folder}/${e.name}` : e.name;
-    if (e.id === null) hasil.push(...(await jelajah(path)));
-    else if (e.name !== ".emptyFolderPlaceholder")
-      hasil.push({ path, ukuran: (e.metadata as { size?: number } | null)?.size ?? 0, diubah: e.updated_at ?? e.created_at ?? null });
-  }
-  return hasil;
-}
 
 const kb = (b: number) => (b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
 
 export default async function PressKitAdmin({ searchParams }: { searchParams: CariParam }) {
   const { pesan } = await searchParams;
-  const daftar = supabaseAktif() ? await jelajah() : [];
+  const daftar = supabaseAktif() ? await semuaBerkas() : [];
   const grup = new Map<string, Berkas[]>();
   for (const b of daftar) {
     const f = b.path.includes("/") ? b.path.slice(0, b.path.lastIndexOf("/")) : "(akar)";
