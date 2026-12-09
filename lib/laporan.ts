@@ -177,7 +177,7 @@ export async function eksporPublik(): Promise<{ type: "FeatureCollection"; metad
 
     const { data: vid, error: e2 } = await sb
       .from("kiriman")
-      .select("id,created_at,cerita,peta_uraian,peta_kategori,peta_lng,peta_lat,peta_area_id,peta_waktu_kejadian,peta_status_verifikasi,peta_diverifikasi_oleh,video_path")
+      .select("id,created_at,cerita,peta_uraian,peta_kategori,peta_lng,peta_lat,peta_area_id,peta_waktu_kejadian,peta_status_verifikasi,peta_diverifikasi_oleh,video_path,durasi_detik")
       .eq("status", "disetujui")
       .eq("tampil_di_peta", true)
       .not("peta_lng", "is", null)
@@ -203,6 +203,8 @@ export async function eksporPublik(): Promise<{ type: "FeatureCollection"; metad
           sumber: { nama: "The Drying Memories (video warga)", url: `${SITUS}/id#bergerak` },
           ...(k.peta_area_id ? { area_id: k.peta_area_id } : {}),
           ...(k.video_path ? { video: [`${SITUS}/api/kiriman/${k.id}/video`] } : {}),
+          // Durasi (detik) ditampilkan di tombol "Putar video" di peta operasi.
+          ...(k.video_path && Number(k.durasi_detik) > 0 ? { video_durasi: [Math.round(Number(k.durasi_detik))] } : {}),
         },
       });
     }
