@@ -39,6 +39,8 @@ export type Kiriman = {
   peta_area_id?: string | null;
   peta_waktu_kejadian?: string | null;
   peta_uraian?: string | null;
+  peta_status_verifikasi?: "belum_diverifikasi" | "terverifikasi" | "ditolak";
+  peta_diverifikasi_oleh?: string | null;
 };
 
 export type LaporanKondisi = {
