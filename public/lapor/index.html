@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lapor kondisi daerah – The Drying Memories</title>
+<meta name="description" content="Kirim kondisi terkini daerah Anda di Aceh Tengah, Bener Meriah, Gayo Lues, dan Aceh Tenggara. Laporan disaring tim sebelum tampil di peta operasi.">
+<meta name="theme-color" content="#1c1a17">
+<link rel="manifest" href="/lapor/manifest.webmanifest">
+<link rel="icon" href="/lapor/ikon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4efe6;color:#1c1a17}
+main{max-width:560px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:1.4rem;margin:8px 0 4px}
+p{margin:0 0 12px}
+.kecil{font-size:.875rem;color:#5b554c}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend,label.judul{display:block;font-weight:600;margin-bottom:6px}
+.kat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kat label{display:flex;align-items:center;gap:8px;border:2px solid #1c1a17;border-radius:8px;padding:10px;min-height:48px;background:#fff}
+.kat input{width:20px;height:20px;margin:0}
+.kat label:has(input:checked){background:#1c1a17;color:#f4efe6}
+textarea,select,input[type=text],input[type=datetime-local]{width:100%;font:inherit;padding:10px;border:2px solid #1c1a17;border-radius:8px;background:#fff;color:inherit}
+textarea{min-height:120px;resize:vertical}
+button{font:inherit;font-weight:600;border:2px solid #1c1a17;border-radius:8px;padding:12px 16px;min-height:48px;background:#fff;color:#1c1a17;cursor:pointer}
+button.utama{width:100%;background:#1c1a17;color:#f4efe6;font-size:1.05rem}
+button:disabled{opacity:.6}
+.baris{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.setuju{display:flex;gap:10px;align-items:flex-start}
+.setuju input{width:22px;height:22px;margin-top:2px;flex:none}
+.status{border-radius:8px;padding:12px;margin:0 0 16px;background:#fff;border:2px solid #1c1a17}
+.status.ok{border-color:#2f6b3a}
+.status.galat{border-color:#a12a1f;color:#a12a1f}
+.jebakan{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <h1>Lapor kondisi daerah Anda</h1>
+  <p>Untuk daerah yang terdampak hujan deras sejak 7 Desember 2026 di Aceh Tengah, Bener Meriah, Gayo Lues, dan Aceh Tenggara. Dari warga untuk warga.</p>
+  <p class="kecil">Laporan dibaca tim dulu sebelum tampil di <a href="https://piygmalion.github.io/aceh-terisolasi/">peta operasi</a>. Tanpa sinyal pun bisa: laporan disimpan di ponsel dan terkirim sendiri saat sinyal kembali. Dalam keadaan darurat, hubungi BPBD setempat atau 112.</p>
+
+  <div id="status" class="status" role="status" hidden></div>
+
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>Kondisi apa?</legend>
+      <div class="kat">
+        <label><input type="radio" name="kategori" value="akses" required> Jalan atau jembatan</label>
+        <label><input type="radio" name="kategori" value="banjir_longsor"> Banjir atau longsor</label>
+        <label><input type="radio" name="kategori" value="kebutuhan"> Kebutuhan warga</label>
+        <label><input type="radio" name="kategori" value="bangunan"> Bangunan rusak</label>
+        <label><input type="radio" name="kategori" value="kesehatan"> Kesehatan</label>
+        <label><input type="radio" name="kategori" value="lainnya"> Lainnya</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <label class="judul" for="uraian">Ceritakan kondisinya</label>
+      <textarea id="uraian" name="uraian" maxlength="1000" required placeholder="Contoh: Jembatan ke Kampung Bah putus, warga menyeberang sungai dengan tali. Butuh beras dan obat demam."></textarea>
+      <p class="kecil">Jangan tulis nama orang, nomor HP, atau NIK. Teks ini bisa tampil di peta.</p>
+    </fieldset>
+
+    <fieldset>
+      <label class="judul" for="waktu">Kapan terlihat?</label>
+      <input type="datetime-local" id="waktu" name="waktu" required>
+    </fieldset>
+
+    <fieldset>
+      <label class="judul" for="daerah">Di mana?</label>
+      <select id="daerah" name="daerah"><option value="">Memuat daftar desa…</option></select>
+      <div class="baris">
+        <button type="button" id="gps">Pakai lokasi saya</button>
+        <span id="gps-ket" class="kecil"></span>
+      </div>
+      <p class="kecil">Lokasi dari ponsel dibulatkan sekitar 100 meter agar rumah Anda tidak terlihat.</p>
+    </fieldset>
+
+    <fieldset>
+      <label class="judul" for="kontak">Kontak (tidak wajib)</label>
+      <input type="text" id="kontak" name="kontak" maxlength="160" autocomplete="tel" placeholder="Nomor HP atau WA bila tim perlu bertanya">
+      <p class="kecil">Hanya dilihat tim, tidak pernah tampil di peta.</p>
+    </fieldset>
+
+    <div class="jebakan" aria-hidden="true"><label>Situs <input type="text" name="situs" tabindex="-1" autocomplete="off"></label></div>
+
+    <fieldset>
+      <label class="setuju"><input type="checkbox" id="setuju" name="setuju" required> <span>Saya setuju uraian dan lokasi (yang sudah dibulatkan) ditampilkan di peta operasi setelah dibaca tim.</span></label>
+    </fieldset>
+
+    <button class="utama" type="submit" id="kirim">Kirim laporan</button>
+  </form>
+
+  <p class="kecil" style="margin-top:24px">The Drying Memories · <a href="/id">tentang kami</a></p>
+</main>
+<script src="/lapor/antrean.js"></script>
+<script src="/lapor/lapor.js"></script>
+</body>
+</html>
