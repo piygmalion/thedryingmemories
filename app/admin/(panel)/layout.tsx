@@ -11,6 +11,7 @@ const MENU = [
   ["/admin/kampanye", "Strategi kampanye"],
   ["/admin/konten", "Rencana konten"],
   ["/admin/posting", "Agen posting"],
+  ["/admin/laporan", "Laporan kondisi (peta)"],
   ["/admin/kiriman", "Video warga"],
   ["/admin/tulisan", "Tulisan warga"],
   ["/admin/press-kit", "Press kit"],

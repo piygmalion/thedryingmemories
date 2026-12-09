@@ -6,6 +6,7 @@ import { supabaseAdmin } from "@/lib/supabase";
 import { BUCKET_PRESS_KIT, PDF, ZIP, semuaBerkas } from "@/lib/press-kit";
 import { buatDraf } from "@/lib/agen";
 import { terbitkanPosting } from "@/lib/terbit";
+import { adalahKategori, bangunkanPeta, bulat3, cekDataPribadi, daftarDaerah, dalamAceh, idPublikBaru } from "@/lib/laporan";
 import type { Kampanye, Pemutaran, Posting, RencanaKonten } from "@/lib/types";
 
 const t = (f: FormData, k: string) => {
@@ -123,6 +124,97 @@ export async function kurasiKiriman(form: FormData) {
     .eq("id", t(form, "id"));
   revalidatePath("/");
   selesai("/admin/kiriman", status === "disetujui" ? "Kiriman tampil di arsip warga." : "Status kiriman diperbarui.");
+}
+
+/** Titik peta dari isian lng/lat, atau titik daerah yang dipilih bila lng/lat kosong. */
+async function titikDari(form: FormData): Promise<{ lng: number; lat: number; area_id: string | null } | string> {
+  const area_id = t(form, "area_id");
+  const daerah = area_id ? (await daftarDaerah()).find((d) => d.id === area_id) : undefined;
+  if (area_id && !daerah) return "Daerah tidak ada di daftar peta operasi.";
+  const lng = Number(t(form, "lng")), lat = Number(t(form, "lat"));
+  if (t(form, "lng") && t(form, "lat") && Number.isFinite(lng) && Number.isFinite(lat)) {
+    if (!dalamAceh(lng, lat)) return "Koordinat di luar Aceh.";
+    return { lng: bulat3(lng), lat: bulat3(lat), area_id };
+  }
+  if (daerah) return { lng: daerah.lng, lat: daerah.lat, area_id };
+  return "Isi koordinat atau pilih daerah.";
+}
+
+export async function simpanPetaKiriman(form: FormData) {
+  await wajibAdmin();
+  const id = t(form, "id");
+  const tampil = form.get("tampil_di_peta") === "on";
+  const kategori = t(form, "peta_kategori");
+  const uraian = t(form, "peta_uraian");
+  if (uraian && cekDataPribadi(uraian)) selesai("/admin/kiriman", `Gagal: ${cekDataPribadi(uraian)}`);
+  const baris: Record<string, unknown> = { tampil_di_peta: tampil, peta_kategori: adalahKategori(kategori) ? kategori : null, peta_uraian: uraian };
+  const waktu = t(form, "peta_waktu_kejadian");
+  baris.peta_waktu_kejadian = wibKeIso(waktu);
+  if (t(form, "area_id") || t(form, "lng")) {
+    const titik = await titikDari(form);
+    if (typeof titik === "string") selesai("/admin/kiriman", `Gagal: ${titik}`);
+    Object.assign(baris, { peta_lng: titik.lng, peta_lat: titik.lat, peta_area_id: titik.area_id });
+  } else {
+    Object.assign(baris, { peta_lng: null, peta_lat: null, peta_area_id: null });
+  }
+  if (tampil && (!baris.peta_kategori || baris.peta_lng == null)) selesai("/admin/kiriman", "Gagal: untuk tampil di peta, isi kategori dan lokasi.");
+  const { error } = await supabaseAdmin().from("kiriman").update(baris).eq("id", id);
+  if (!error && tampil) await bangunkanPeta();
+  selesai("/admin/kiriman", error ? `Gagal: ${error.message}` : tampil ? "Video akan tampil di peta operasi dalam beberapa menit." : "Data peta video tersimpan.");
+}
+
+// ---------- Laporan kondisi warga (peta operasi) ----------
+export async function kurasiLaporan(form: FormData) {
+  await wajibAdmin();
+  const id = t(form, "id");
+  const aksi = t(form, "aksi"); // simpan | tampil | tolak | antre
+  const sb = supabaseAdmin();
+  const { data: lama } = await sb.from("laporan_kondisi").select("status,id_publik,uraian").eq("id", id).maybeSingle();
+  if (!lama) selesai("/admin/laporan", "Gagal: laporan tidak ditemukan.");
+
+  const kategori = t(form, "kategori");
+  const uraian_publik = t(form, "uraian_publik");
+  const uraianTerbit = uraian_publik ?? lama.uraian;
+  const verifikasi = t(form, "status_verifikasi");
+  const baris: Record<string, unknown> = {
+    uraian_publik,
+    catatan_petugas: t(form, "catatan_petugas"),
+    diverifikasi_oleh: t(form, "diverifikasi_oleh"),
+  };
+  if (adalahKategori(kategori)) baris.kategori = kategori;
+  if (verifikasi === "belum_diverifikasi" || verifikasi === "terverifikasi" || verifikasi === "ditolak") baris.status_verifikasi = verifikasi;
+  const waktu = t(form, "waktu_kejadian");
+  if (waktu) baris.waktu_kejadian = wibKeIso(waktu);
+  const titik = await titikDari(form);
+  if (typeof titik === "string") selesai("/admin/laporan", `Gagal: ${titik}`);
+  Object.assign(baris, titik);
+
+  if (aksi === "tampil") {
+    const pribadi = cekDataPribadi(uraianTerbit);
+    if (pribadi) selesai("/admin/laporan", `Gagal: ${pribadi} Sunting uraian publik dulu.`);
+    baris.status = "tampil";
+    if (!lama.id_publik) {
+      baris.id_publik = await idPublikBaru();
+      baris.ditampilkan_at = new Date().toISOString();
+    }
+  } else if (aksi === "tolak") baris.status = "ditolak";
+  else if (aksi === "antre") baris.status = "menunggu";
+
+  const { error } = await sb.from("laporan_kondisi").update(baris).eq("id", id);
+  const ubahPeta = !error && (aksi === "tampil" || aksi === "tolak" || lama.status === "tampil");
+  if (ubahPeta) await bangunkanPeta();
+  selesai(
+    "/admin/laporan",
+    error ? `Gagal: ${error.message}` : aksi === "tampil" ? "Laporan akan tampil di peta operasi dalam beberapa menit." : aksi === "tolak" ? "Laporan ditolak." : "Laporan tersimpan.",
+  );
+}
+
+export async function tolakDariJaringan(form: FormData) {
+  await wajibAdmin();
+  const hash = t(form, "hash_ip");
+  if (!hash) selesai("/admin/laporan");
+  await supabaseAdmin().from("laporan_kondisi").update({ status: "ditolak" }).eq("hash_ip", hash).eq("status", "menunggu");
+  selesai("/admin/laporan", "Semua laporan menunggu dari jaringan itu ditolak.");
 }
 
 // ---------- Tulisan untuk Catatan ----------

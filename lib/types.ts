@@ -31,6 +31,35 @@ export type Kiriman = {
   tampil_nama: boolean;
   durasi_detik: number | null;
   status: "menunggu" | "disetujui" | "ditolak";
+  // Tampil di peta operasi aceh-terisolasi (migrasi 0004)
+  tampil_di_peta?: boolean;
+  peta_kategori?: string | null;
+  peta_lng?: number | null;
+  peta_lat?: number | null;
+  peta_area_id?: string | null;
+  peta_waktu_kejadian?: string | null;
+  peta_uraian?: string | null;
+};
+
+export type LaporanKondisi = {
+  id: string;
+  id_klien: string;
+  id_publik: string | null;
+  created_at: string;
+  kategori: string;
+  uraian: string;
+  uraian_publik: string | null;
+  waktu_kejadian: string;
+  lng: number;
+  lat: number;
+  area_id: string | null;
+  kontak: string | null;
+  hash_ip: string | null;
+  status: "menunggu" | "tampil" | "ditolak";
+  ditampilkan_at: string | null;
+  status_verifikasi: "belum_diverifikasi" | "terverifikasi" | "ditolak";
+  diverifikasi_oleh: string | null;
+  catatan_petugas: string | null;
 };
 
 export type Kampanye = {

@@ -27,7 +27,8 @@ Butuh `ADMIN_PASSWORD` dan Supabase. Isinya:
 | Strategi kampanye | Tujuan, audiens, pesan kunci, nada, periode. Dibaca agen setiap membuat draf. |
 | Rencana konten | Kalender konten per platform/format/pilar dengan status ide → draf → siap → terbit. |
 | Agen posting | Claude menulis draf caption + saran visual. **Tidak ada yang terbit tanpa persetujuan.** |
-| Video warga | Kurasi kiriman video dari formulir "Ikut bergerak". Hanya yang disetujui tampil. |
+| Laporan kondisi (peta) | Saring laporan dari `/lapor` sebelum tampil di peta operasi daerah terisolasi Aceh. |
+| Video warga | Kurasi kiriman video dari formulir "Ikut bergerak". Hanya yang disetujui tampil. Video yang disetujui bisa diberi titik dan ditampilkan di peta operasi. |
 
 ### Alur posting
 
@@ -37,9 +38,19 @@ Butuh `ADMIN_PASSWORD` dan Supabase. Isinya:
 
 Instagram butuh akun Bisnis/Kreator yang terhubung ke Halaman Facebook, plus `IG_USER_ID` dan `IG_ACCESS_TOKEN` (token jangka panjang dengan izin `instagram_content_publish`).
 
+## Laporan kondisi warga (`/lapor`)
+
+Dari warga untuk warga: warga di Aceh Tengah, Bener Meriah, Gayo Lues, dan Aceh Tenggara mengirim kondisi daerahnya, tim menyaring di `/admin/laporan`, lalu laporan tampil di [peta operasi](https://piygmalion.github.io/aceh-terisolasi/) (repo `piygmalion/aceh-terisolasi`).
+
+- `/lapor` adalah HTML statis di `public/lapor/` (sekitar 6 KB gzip, tanpa React) agar ringan di ponsel murah. Laporan disimpan dulu di ponsel (IndexedDB) dan terkirim sendiri saat sinyal kembali.
+- `POST /api/laporan` menyimpan laporan berstatus `menunggu`. Uraian dengan nomor HP, NIK, atau email ditolak; koordinat dibulatkan ke 3 desimal; maks 5 laporan per jaringan per jam.
+- `GET /api/laporan/publik` mengekspor yang sudah ditampilkan, hanya kolom publik. Workflow "Laporan warga" di aceh-terisolasi menariknya tiap 15 menit.
+- Butuh migrasi `supabase/migrations/0004_laporan_warga.sql`. `GITHUB_DISPATCH_TOKEN` opsional untuk mempercepat.
+- Rancangan lengkap: `docs/rancangan-unggah-laporan-warga.md` di repo aceh-terisolasi.
+
 ## Supabase
 
-Jalankan `supabase/migrations/0001_cms.sql` di proyek Supabase (SQL editor atau `supabase db push`). Semua tabel memakai RLS tanpa policy publik; situs mengaksesnya dari server dengan service role key. Video warga disimpan di bucket privat `kiriman-video` dan diunggah langsung dari browser lewat signed upload URL.
+Jalankan berkas di `supabase/migrations/` secara berurutan (0001 sampai 0004) di proyek Supabase (SQL editor atau `supabase db push`). Semua tabel memakai RLS tanpa policy publik; situs mengaksesnya dari server dengan service role key. Video warga disimpan di bucket privat `kiriman-video` dan diunggah langsung dari browser lewat signed upload URL.
 
 ## Aset
 

@@ -1,12 +1,15 @@
 import { semua } from "@/lib/admin-data";
-import { CariParam, Pesan, PerluSupabase, fmtWaktu } from "@/lib/admin-ui";
+import { CariParam, Pesan, PerluSupabase, PilihDaerah, fmtWaktu, keInputWIB } from "@/lib/admin-ui";
+import { KATEGORI_LAPORAN, daftarDaerah } from "@/lib/laporan";
 import { BUCKET_VIDEO, supabaseAdmin } from "@/lib/supabase";
-import { kurasiKiriman } from "../../actions";
+import { kurasiKiriman, simpanPetaKiriman } from "../../actions";
 import type { Kiriman } from "@/lib/types";
+
+const kotak = { border: "1px solid var(--ink)", padding: 8, background: "transparent", width: "100%" } as const;
 
 export default async function KirimanHalaman({ searchParams }: { searchParams: CariParam }) {
   const { pesan } = await searchParams;
-  const daftar = await semua<Kiriman>("kiriman", "created_at");
+  const [daftar, daerah] = await Promise.all([semua<Kiriman>("kiriman", "created_at"), daftarDaerah()]);
   const urutan = { menunggu: 0, disetujui: 1, ditolak: 2 } as const;
   daftar.sort((a, b) => urutan[a.status] - urutan[b.status]);
   const url = new Map<string, string>();
@@ -41,6 +44,28 @@ export default async function KirimanHalaman({ searchParams }: { searchParams: C
                   {k.status !== "menunggu" && <button className="btn btn--sm" name="status" value="menunggu">Kembalikan ke antrean</button>}
                 </div>
               </form>
+              {k.status === "disetujui" && (
+                <details open={k.tampil_di_peta}>
+                  <summary className="mono">Peta operasi{k.tampil_di_peta ? " · tampil" : ""}</summary>
+                  <form action={simpanPetaKiriman} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10, marginTop: 10 }}>
+                    <input type="hidden" name="id" value={k.id} />
+                    <label className="field"><span className="mono">Kategori</span>
+                      <select name="peta_kategori" defaultValue={k.peta_kategori ?? "akses"} style={kotak}>
+                        {Object.entries(KATEGORI_LAPORAN).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                      </select>
+                    </label>
+                    <label className="field"><span className="mono">Daerah</span><PilihDaerah daerah={daerah} nilai={k.peta_area_id} /></label>
+                    <label className="field"><span className="mono">Bujur (kosong = titik daerah)</span><input name="lng" inputMode="decimal" defaultValue={k.peta_lng ?? ""} style={kotak} /></label>
+                    <label className="field"><span className="mono">Lintang</span><input name="lat" inputMode="decimal" defaultValue={k.peta_lat ?? ""} style={kotak} /></label>
+                    <label className="field"><span className="mono">Waktu direkam (WIB)</span><input type="datetime-local" name="peta_waktu_kejadian" defaultValue={keInputWIB(k.peta_waktu_kejadian ?? null)} style={kotak} /></label>
+                    <label className="field" style={{ gridColumn: "1 / -1" }}><span className="mono">Uraian di peta (kosong = pakai cerita)</span>
+                      <textarea name="peta_uraian" defaultValue={k.peta_uraian ?? ""} maxLength={1000} rows={2} style={kotak} />
+                    </label>
+                    <label style={{ display: "flex", gap: 8, alignItems: "center" }}><input type="checkbox" name="tampil_di_peta" defaultChecked={k.tampil_di_peta} /> Tampilkan di peta operasi</label>
+                    <div className="actions"><button className="btn btn--sm">Simpan data peta</button></div>
+                  </form>
+                </details>
+              )}
             </article>
           );
         })}

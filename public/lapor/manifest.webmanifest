@@ -1,0 +1,11 @@
+{
+  "name": "Lapor kondisi daerah – The Drying Memories",
+  "short_name": "Lapor kondisi",
+  "start_url": "/lapor",
+  "scope": "/lapor",
+  "display": "standalone",
+  "background_color": "#f4efe6",
+  "theme_color": "#1c1a17",
+  "lang": "id",
+  "icons": [{ "src": "/lapor/ikon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
