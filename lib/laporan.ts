@@ -177,7 +177,7 @@ export async function eksporPublik(): Promise<{ type: "FeatureCollection"; metad
 
     const { data: vid, error: e2 } = await sb
       .from("kiriman")
-      .select("id,created_at,cerita,peta_uraian,peta_kategori,peta_lng,peta_lat,peta_area_id,peta_waktu_kejadian,video_path")
+      .select("id,created_at,cerita,peta_uraian,peta_kategori,peta_lng,peta_lat,peta_area_id,peta_waktu_kejadian,peta_status_verifikasi,peta_diverifikasi_oleh,video_path")
       .eq("status", "disetujui")
       .eq("tampil_di_peta", true)
       .not("peta_lng", "is", null)
@@ -198,7 +198,8 @@ export async function eksporPublik(): Promise<{ type: "FeatureCollection"; metad
           uraian,
           waktu_kejadian: k.peta_waktu_kejadian || k.created_at,
           waktu_lapor: k.created_at,
-          status_verifikasi: "belum_diverifikasi",
+          status_verifikasi: k.peta_status_verifikasi || "belum_diverifikasi",
+          ...(k.peta_diverifikasi_oleh ? { diverifikasi_oleh: k.peta_diverifikasi_oleh } : {}),
           sumber: { nama: "The Drying Memories (video warga)", url: `${SITUS}/id#bergerak` },
           ...(k.peta_area_id ? { area_id: k.peta_area_id } : {}),
           ...(k.video_path ? { video: [`${SITUS}/api/kiriman/${k.id}/video`] } : {}),

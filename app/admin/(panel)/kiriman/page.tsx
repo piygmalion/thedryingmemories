@@ -46,7 +46,8 @@ export default async function KirimanHalaman({ searchParams }: { searchParams: C
               </form>
               {k.status === "disetujui" && (
                 <details open={k.tampil_di_peta}>
-                  <summary className="mono">Peta operasi{k.tampil_di_peta ? " · tampil" : ""}</summary>
+                  <summary className="mono">Peta operasi{k.tampil_di_peta ? ` · tampil · ${k.peta_status_verifikasi === "terverifikasi" ? "terverifikasi" : "belum diverifikasi"}` : ""}</summary>
+                  <p className="muted" style={{ margin: "8px 0 0" }}>Tandai terverifikasi bila tim sudah memastikan kondisinya lewat pengirim atau sumber kedua (BPBD, berita, foto lain).</p>
                   <form action={simpanPetaKiriman} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10, marginTop: 10 }}>
                     <input type="hidden" name="id" value={k.id} />
                     <label className="field"><span className="mono">Kategori</span>
@@ -61,6 +62,14 @@ export default async function KirimanHalaman({ searchParams }: { searchParams: C
                     <label className="field" style={{ gridColumn: "1 / -1" }}><span className="mono">Uraian di peta (kosong = pakai cerita)</span>
                       <textarea name="peta_uraian" defaultValue={k.peta_uraian ?? ""} maxLength={1000} rows={2} style={kotak} />
                     </label>
+                    <label className="field"><span className="mono">Verifikasi</span>
+                      <select name="peta_status_verifikasi" defaultValue={k.peta_status_verifikasi ?? "belum_diverifikasi"} style={kotak}>
+                        <option value="belum_diverifikasi">belum diverifikasi (garis putus-putus)</option>
+                        <option value="terverifikasi">terverifikasi (garis penuh)</option>
+                        <option value="ditolak">terbukti keliru (disembunyikan dari peta)</option>
+                      </select>
+                    </label>
+                    <label className="field"><span className="mono">Diverifikasi oleh (nama tim)</span><input name="peta_diverifikasi_oleh" defaultValue={k.peta_diverifikasi_oleh ?? ""} placeholder="Tim The Drying Memories" style={kotak} /></label>
                     <label style={{ display: "flex", gap: 8, alignItems: "center" }}><input type="checkbox" name="tampil_di_peta" defaultChecked={k.tampil_di_peta} /> Tampilkan di peta operasi</label>
                     <div className="actions"><button className="btn btn--sm">Simpan data peta</button></div>
                   </form>

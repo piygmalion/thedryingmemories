@@ -147,7 +147,15 @@ export async function simpanPetaKiriman(form: FormData) {
   const kategori = t(form, "peta_kategori");
   const uraian = t(form, "peta_uraian");
   if (uraian && cekDataPribadi(uraian)) selesai("/admin/kiriman", `Gagal: ${cekDataPribadi(uraian)}`);
-  const baris: Record<string, unknown> = { tampil_di_peta: tampil, peta_kategori: adalahKategori(kategori) ? kategori : null, peta_uraian: uraian };
+  const verifikasi = t(form, "peta_status_verifikasi");
+  const baris: Record<string, unknown> = {
+    tampil_di_peta: tampil,
+    peta_kategori: adalahKategori(kategori) ? kategori : null,
+    peta_uraian: uraian,
+    peta_diverifikasi_oleh: t(form, "peta_diverifikasi_oleh"),
+  };
+  if (verifikasi === "belum_diverifikasi" || verifikasi === "terverifikasi" || verifikasi === "ditolak") baris.peta_status_verifikasi = verifikasi;
+  if (verifikasi === "terverifikasi" && !baris.peta_diverifikasi_oleh) selesai("/admin/kiriman", "Gagal: isi \"Diverifikasi oleh\" dengan nama tim.");
   const waktu = t(form, "peta_waktu_kejadian");
   baris.peta_waktu_kejadian = wibKeIso(waktu);
   if (t(form, "area_id") || t(form, "lng")) {
@@ -159,7 +167,7 @@ export async function simpanPetaKiriman(form: FormData) {
   }
   if (tampil && (!baris.peta_kategori || baris.peta_lng == null)) selesai("/admin/kiriman", "Gagal: untuk tampil di peta, isi kategori dan lokasi.");
   const { error } = await supabaseAdmin().from("kiriman").update(baris).eq("id", id);
-  if (!error && tampil) await bangunkanPeta();
+  if (!error) await bangunkanPeta();
   selesai("/admin/kiriman", error ? `Gagal: ${error.message}` : tampil ? "Video akan tampil di peta operasi dalam beberapa menit." : "Data peta video tersimpan.");
 }
 
