@@ -46,6 +46,11 @@ const KENAL: Record<string, Pick<Carousel, "judul" | "asal" | "catatan">> = {
     judul: "Nama yang Dipanggil Dua Kali",
     asal: "Feature, disadur dari Dialeksis.com",
   },
+  "carousel-peta-operasi-warga": {
+    judul: "Setahun Kemudian, Hujan Datang Lagi",
+    asal: "Peta operasi warga",
+    catatan: "Angka di slide 2 adalah kondisi peta operasi 10 Desember 2026, 01.15 WIB.",
+  },
 };
 const URUTAN = Object.keys(KENAL);
 
@@ -55,6 +60,7 @@ const KENAL_EN: Record<string, Pick<Carousel, "judul" | "asal" | "catatan">> = {
   "carousel-ketidaknormalan": { judul: "When the Abnormal Becomes Everyday", asal: "Director's statement" },
   "carousel-menggugat-kepastian": { judul: "Demanding Certainty", asal: "Essay", catatan: "Figures in this essay reflect conditions on the eve of Eid al-Fitr 1447 H." },
   "carousel-dua-abizar": { judul: "The Name Called Twice", asal: "Feature, adapted from Dialeksis.com" },
+  "carousel-peta-operasi-warga": { judul: "A Year Later, the Rain Came Again", asal: "Citizen operations map", catatan: "Figures on slide 2 reflect the operations map on 10 December 2026, 01:15 WIB." },
 };
 
 export function carouselInggris(c: Carousel): Carousel {
@@ -67,6 +73,7 @@ const CADANGAN: Carousel[] = [
   { folder: "carousel-ketidaknormalan", slide: 10, jumlahStory: 0, ...KENAL["carousel-ketidaknormalan"] },
   { folder: "carousel-menggugat-kepastian", slide: 10, story: "story-menggugat-kepastian", jumlahStory: 5, ...KENAL["carousel-menggugat-kepastian"] },
   { folder: "carousel-dua-abizar", slide: 10, story: "story-dua-abizar", jumlahStory: 5, ...KENAL["carousel-dua-abizar"] },
+  { folder: "carousel-peta-operasi-warga", slide: 10, jumlahStory: 0, ...KENAL["carousel-peta-operasi-warga"] },
 ];
 
 const judulDariSlug = (s: string) => {
