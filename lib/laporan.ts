@@ -25,17 +25,8 @@ export const BATAS_LAJU = { perJam: 5, perHari: 30 };
 /** Alamat data peta operasi (GitHub Pages). */
 export const PETA_URL = process.env.PETA_OPERASI_URL || "https://piygmalion.github.io/aceh-terisolasi";
 
-const POLA_TELP = /(\+?62|\b0)8\d{7,11}\b/;
-const POLA_NIK = /\b\d{16}\b/;
-const POLA_EMAIL = /[^\s@]+@[^\s@]+\.[a-z]{2,}/i;
-
-/** Galat bila teks memuat data pribadi yang tidak boleh terbit. */
-export function cekDataPribadi(teks: string): string | null {
-  if (POLA_TELP.test(teks)) return "Uraian memuat nomor telepon. Hapus dulu; tulis nomor di kolom kontak bila ingin dihubungi.";
-  if (POLA_NIK.test(teks)) return "Uraian memuat angka 16 digit (seperti NIK). Hapus dulu.";
-  if (POLA_EMAIL.test(teks)) return "Uraian memuat alamat email. Hapus dulu; tulis di kolom kontak bila ingin dihubungi.";
-  return null;
-}
+export { cekDataPribadi } from "./data-pribadi";
+import { cekDataPribadi } from "./data-pribadi";
 
 /** Bulatkan koordinat ke 3 desimal (±110 m) agar titik tidak menunjuk rumah. */
 export const bulat3 = (n: number) => Math.round(n * 1000) / 1000;
@@ -144,70 +135,71 @@ type Fitur = {
 const SITUS = "https://thedryingmemories.id";
 
 export async function eksporPublik(): Promise<{ type: "FeatureCollection"; metadata: Record<string, unknown>; features: Fitur[] }> {
+  // Tanpa Supabase lempar galat (route membalas 503), jangan ekspor daftar kosong yang akan
+  // menghapus semua laporan di peta operasi.
+  if (!supabaseAktif()) throw new Error("Supabase belum tersambung");
   const features: Fitur[] = [];
-  if (supabaseAktif()) {
-    const sb = supabaseAdmin();
-    const { data: lap, error: e1 } = await sb
-      .from("laporan_kondisi")
-      .select("id_publik,kategori,uraian,uraian_publik,waktu_kejadian,created_at,lng,lat,area_id,status_verifikasi,diverifikasi_oleh")
-      .eq("status", "tampil")
-      .not("id_publik", "is", null)
-      .order("waktu_kejadian", { ascending: false })
-      .limit(2000);
-    if (e1) throw new Error(e1.message);
-    for (const l of lap ?? []) {
-      const uraian = (l.uraian_publik || l.uraian || "").trim();
-      if (cekDataPribadi(uraian)) continue; // jangan pernah terbitkan; tim harus menyunting dulu
-      features.push({
-        type: "Feature",
-        geometry: { type: "Point", coordinates: [bulat3(l.lng), bulat3(l.lat)] },
-        properties: {
-          id: l.id_publik,
-          kategori: l.kategori,
-          uraian,
-          waktu_kejadian: l.waktu_kejadian,
-          waktu_lapor: l.created_at,
-          status_verifikasi: l.status_verifikasi,
-          sumber: { nama: "The Drying Memories", url: `${SITUS}/lapor` },
-          ...(l.area_id ? { area_id: l.area_id } : {}),
-          ...(l.diverifikasi_oleh ? { diverifikasi_oleh: l.diverifikasi_oleh } : {}),
-        },
-      });
-    }
+  const sb = supabaseAdmin();
+  const { data: lap, error: e1 } = await sb
+    .from("laporan_kondisi")
+    .select("id_publik,kategori,uraian,uraian_publik,waktu_kejadian,created_at,lng,lat,area_id,status_verifikasi,diverifikasi_oleh")
+    .eq("status", "tampil")
+    .not("id_publik", "is", null)
+    .order("waktu_kejadian", { ascending: false })
+    .limit(2000);
+  if (e1) throw new Error(e1.message);
+  for (const l of lap ?? []) {
+    const uraian = (l.uraian_publik || l.uraian || "").trim();
+    if (cekDataPribadi(uraian)) continue; // jangan pernah terbitkan; tim harus menyunting dulu
+    features.push({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [bulat3(l.lng), bulat3(l.lat)] },
+      properties: {
+        id: l.id_publik,
+        kategori: l.kategori,
+        uraian,
+        waktu_kejadian: l.waktu_kejadian,
+        waktu_lapor: l.created_at,
+        status_verifikasi: l.status_verifikasi,
+        sumber: { nama: "The Drying Memories", url: `${SITUS}/lapor` },
+        ...(l.area_id ? { area_id: l.area_id } : {}),
+        ...(l.diverifikasi_oleh ? { diverifikasi_oleh: l.diverifikasi_oleh } : {}),
+      },
+    });
+  }
 
-    const { data: vid, error: e2 } = await sb
-      .from("kiriman")
-      .select("id,created_at,cerita,peta_uraian,peta_kategori,peta_lng,peta_lat,peta_area_id,peta_waktu_kejadian,peta_status_verifikasi,peta_diverifikasi_oleh,video_path,durasi_detik")
-      .eq("status", "disetujui")
-      .eq("tampil_di_peta", true)
-      .not("peta_lng", "is", null)
-      .not("peta_lat", "is", null)
-      .not("peta_kategori", "is", null)
-      .order("created_at", { ascending: false })
-      .limit(500);
-    if (e2) throw new Error(e2.message);
-    for (const k of vid ?? []) {
-      const uraian = (k.peta_uraian || k.cerita || "Video kondisi dari warga.").trim().slice(0, BATAS_URAIAN.maks);
-      if (cekDataPribadi(uraian)) continue;
-      features.push({
-        type: "Feature",
-        geometry: { type: "Point", coordinates: [bulat3(k.peta_lng), bulat3(k.peta_lat)] },
-        properties: {
-          id: `tdm-video-${String(k.id).slice(0, 8)}`,
-          kategori: k.peta_kategori,
-          uraian,
-          waktu_kejadian: k.peta_waktu_kejadian || k.created_at,
-          waktu_lapor: k.created_at,
-          status_verifikasi: k.peta_status_verifikasi || "belum_diverifikasi",
-          ...(k.peta_diverifikasi_oleh ? { diverifikasi_oleh: k.peta_diverifikasi_oleh } : {}),
-          sumber: { nama: "The Drying Memories (video warga)", url: `${SITUS}/id#bergerak` },
-          ...(k.peta_area_id ? { area_id: k.peta_area_id } : {}),
-          ...(k.video_path ? { video: [`${SITUS}/api/kiriman/${k.id}/video`] } : {}),
-          // Durasi (detik) ditampilkan di tombol "Putar video" di peta operasi.
-          ...(k.video_path && Number(k.durasi_detik) > 0 ? { video_durasi: [Math.round(Number(k.durasi_detik))] } : {}),
-        },
-      });
-    }
+  const { data: vid, error: e2 } = await sb
+    .from("kiriman")
+    .select("id,created_at,cerita,peta_uraian,peta_kategori,peta_lng,peta_lat,peta_area_id,peta_waktu_kejadian,peta_status_verifikasi,peta_diverifikasi_oleh,video_path,durasi_detik")
+    .eq("status", "disetujui")
+    .eq("tampil_di_peta", true)
+    .not("peta_lng", "is", null)
+    .not("peta_lat", "is", null)
+    .not("peta_kategori", "is", null)
+    .order("created_at", { ascending: false })
+    .limit(500);
+  if (e2) throw new Error(e2.message);
+  for (const k of vid ?? []) {
+    const uraian = (k.peta_uraian || k.cerita || "Video kondisi dari warga.").trim().slice(0, BATAS_URAIAN.maks);
+    if (cekDataPribadi(uraian)) continue;
+    features.push({
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [bulat3(k.peta_lng), bulat3(k.peta_lat)] },
+      properties: {
+        id: `tdm-video-${String(k.id).slice(0, 8)}`,
+        kategori: k.peta_kategori,
+        uraian,
+        waktu_kejadian: k.peta_waktu_kejadian || k.created_at,
+        waktu_lapor: k.created_at,
+        status_verifikasi: k.peta_status_verifikasi || "belum_diverifikasi",
+        ...(k.peta_diverifikasi_oleh ? { diverifikasi_oleh: k.peta_diverifikasi_oleh } : {}),
+        sumber: { nama: "The Drying Memories (video warga)", url: `${SITUS}/id#bergerak` },
+        ...(k.peta_area_id ? { area_id: k.peta_area_id } : {}),
+        ...(k.video_path ? { video: [`${SITUS}/api/kiriman/${k.id}/video`] } : {}),
+        // Durasi (detik) ditampilkan di tombol "Putar video" di peta operasi.
+        ...(k.video_path && Number(k.durasi_detik) > 0 ? { video_durasi: [Math.round(Number(k.durasi_detik))] } : {}),
+      },
+    });
   }
   return {
     type: "FeatureCollection",

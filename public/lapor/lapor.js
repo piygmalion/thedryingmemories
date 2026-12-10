@@ -83,8 +83,10 @@
     if (!kat) return "Pilih jenis kondisi.";
     var u = f.uraian.value.trim();
     if (u.length < 5) return "Ceritakan kondisinya, minimal satu kalimat pendek.";
-    if (POLA_TELP.test(u)) return "Hapus nomor telepon dari uraian. Tulis di kolom kontak bila ingin dihubungi.";
-    if (POLA_NIK.test(u)) return "Hapus angka 16 digit (seperti NIK) dari uraian.";
+    // Rapatkan angka berspasi/bertitik/berstrip ("0812 3456-7890") sebelum diuji; sama dengan lib/data-pribadi.ts.
+    var rapat = u.replace(/(\d)[\s.\-]+(?=\d)/g, "$1");
+    if (POLA_TELP.test(rapat)) return "Hapus nomor telepon dari uraian. Tulis di kolom kontak bila ingin dihubungi.";
+    if (POLA_NIK.test(rapat)) return "Hapus angka 16 digit (seperti NIK) dari uraian.";
     if (POLA_EMAIL.test(u)) return "Hapus alamat email dari uraian.";
     if (!f.waktu.value) return "Isi kapan kondisi itu terlihat.";
     var d = pilihDaerah.value;

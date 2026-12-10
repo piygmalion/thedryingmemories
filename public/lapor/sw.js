@@ -1,7 +1,7 @@
 // Service worker /lapor: formulir tetap terbuka tanpa sinyal, laporan terkirim saat sinyal kembali.
 importScripts("/lapor/antrean.js");
 
-var VERSI = "lapor-v1";
+var VERSI = "lapor-v2";
 var KERANGKA = ["/lapor", "/lapor/lapor.js", "/lapor/antrean.js", "/lapor/manifest.webmanifest", "/lapor/ikon.svg"];
 
 self.addEventListener("install", function (e) {

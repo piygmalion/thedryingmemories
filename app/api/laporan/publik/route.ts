@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { eksporPublik } from "@/lib/laporan";
+import { supabaseAktif } from "@/lib/supabase";
 
 /**
  * GeoJSON laporan warga yang sudah disaring, untuk peta operasi aceh-terisolasi.
@@ -8,6 +9,8 @@ import { eksporPublik } from "@/lib/laporan";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  // Tanpa Supabase jangan kirim daftar kosong: peta akan mengira semua laporan sudah diturunkan.
+  if (!supabaseAktif()) return NextResponse.json({ error: "Data laporan belum tersambung." }, { status: 503 });
   try {
     const fc = await eksporPublik();
     return NextResponse.json(fc, {
