@@ -58,7 +58,7 @@ export async function CatatanArtikel({ bahasa, params }: PropsArtikel & { bahasa
       <Header bahasa={bahasa} aktif="/catatan" catatan />
       <BilahBaca />
 
-      <main className="ct">
+      <main className="ct" id="isi" tabIndex={-1}>
         <article>
           <header className="wrap ct-art__kepala">
             <nav className="ct-remah" aria-label={k.remah}>

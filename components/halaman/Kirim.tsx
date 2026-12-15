@@ -60,7 +60,7 @@ export async function Kirim({ bahasa }: { bahasa: Bahasa }) {
     <>
       <Header bahasa={bahasa} aktif="/kirim" catatan={await adaCatatan()} />
 
-      <main className="ct">
+      <main className="ct" id="isi" tabIndex={-1}>
         <div className="wrap ct-kirim">
           <div className="ct-kirim__kiri">
             <p className="label">{s.labelGerakan}</p>

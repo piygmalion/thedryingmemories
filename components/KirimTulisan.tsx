@@ -75,7 +75,7 @@ export function KirimTulisan({ bahasa, aktif, email }: { bahasa: Bahasa; aktif: 
         <input name="kontak" required maxLength={160} />
       </label>
       <label className="field full">
-        <span className="lbl">{L("Location (village / district / regency)", "Lokasi (desa / kecamatan / kabupaten)")}</span>
+        <span className="lbl">{L("Location (village / district / regency)", "Lokasi (desa / kecamatan / kabupaten)")} <span className="lbl__ops">{L("(optional)", "(opsional)")}</span></span>
         <input name="lokasi" maxLength={160} />
       </label>
       <label className="field full">

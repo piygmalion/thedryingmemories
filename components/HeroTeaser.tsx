@@ -140,13 +140,38 @@ export function HeroTeaser({ bahasa, judul, tigaBaris = true, pengantar, tagline
     return () => { batal = true; bersih(); };
   }, []);
 
-  // Esc menutup pemutar layar penuh.
+  // Pemutar layar penuh: fokus pindah ke tombol tutup, Tab tetap di dalam dialog,
+  // Esc menutup (didengar di fase capture supaya kontrol video tidak menelannya),
+  // lalu fokus kembali ke tombol yang membukanya.
+  const tombolPutar = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!layar) return;
-    const k = (e: KeyboardEvent) => e.key === "Escape" && setLayar(false);
-    window.addEventListener("keydown", k);
-    return () => window.removeEventListener("keydown", k);
+    const asal = (document.activeElement as HTMLElement | null) ?? tombolPutar.current;
+    dialog.current?.querySelector<HTMLButtonElement>(".hx__close")?.focus();
+    const k = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { e.preventDefault(); setLayar(false); return; }
+      if (e.key !== "Tab" || !dialog.current) return;
+      const el = Array.from(dialog.current.querySelectorAll<HTMLElement>("button, a[href], video[controls], iframe"));
+      if (!el.length) return;
+      const [awal, akhir] = [el[0], el[el.length - 1]];
+      if (!dialog.current.contains(document.activeElement)) { e.preventDefault(); awal.focus(); }
+      else if (e.shiftKey && document.activeElement === awal) { e.preventDefault(); akhir.focus(); }
+      else if (!e.shiftKey && document.activeElement === akhir) { e.preventDefault(); awal.focus(); }
+    };
+    window.addEventListener("keydown", k, true);
+    return () => { window.removeEventListener("keydown", k, true); asal?.focus({ preventScroll: true }); };
   }, [layar]);
+
+  // Video latar dan pita teks berjalan terus; tombol jeda menghentikan keduanya (WCAG 2.2.2: gerak lebih dari 5 detik harus bisa dihentikan).
+  const videoLatar = useRef<HTMLVideoElement>(null);
+  const [jeda, setJeda] = useState(false);
+  const alihJeda = () => {
+    const v = videoLatar.current;
+    if (!v) return;
+    // Status tombol mengikuti event play/pause video, jadi tetap benar bila autoplay diblokir browser.
+    if (v.paused) v.play().catch(() => {}); else v.pause();
+  };
 
   return (
     <section id="top" ref={root} className={`hx${hidup ? " hx--hidup" : ""}`}>
@@ -173,12 +198,24 @@ export function HeroTeaser({ bahasa, judul, tigaBaris = true, pengantar, tagline
           ))}
         </div>
 
+        {hidup && adaVideo && (
+          <button
+            type="button"
+            className="hx__jeda"
+            aria-pressed={jeda}
+            aria-label={en ? "Pause background motion" : "Jeda gerak latar"}
+            onClick={alihJeda}
+          >
+            <Ikon nama={jeda ? "play" : "pause"} ukuran={16} />
+          </button>
+        )}
+
         {hidup && (
           <div className="hx__media on-dark">
             {adaVideo ? (
               // Latar hero memakai potongan loop ringan tanpa suara dan tanpa subtitle;
               // teaser penuh baru dimuat saat tombol "Putar" ditekan.
-              <video autoPlay muted loop playsInline preload="auto" poster={teaser.loopPoster || teaser.poster || undefined}>
+              <video ref={videoLatar} autoPlay muted loop playsInline preload="auto" aria-hidden="true" onPlay={() => { setJeda(false); document.documentElement.removeAttribute("data-diam"); }} onPause={() => { setJeda(true); document.documentElement.setAttribute("data-diam", ""); }} poster={teaser.loopPoster || teaser.poster || undefined}>
                 {teaser.loopWebm && <source src={teaser.loopWebm} type="video/webm" />}
                 {(teaser.loopMp4 || teaser.mp4) && <source src={teaser.loopMp4 || teaser.mp4} type="video/mp4" />}
               </video>
@@ -187,7 +224,7 @@ export function HeroTeaser({ bahasa, judul, tigaBaris = true, pengantar, tagline
             )}
             <div className="hx__end">
               <p className="judul hx__tagline">{tagline}</p>
-              <button type="button" className="btn btn--solid" onClick={() => setLayar(true)}>
+              <button ref={tombolPutar} type="button" className="btn btn--solid" onClick={() => setLayar(true)}>
                 <Ikon nama="play" ukuran={16} /> {en ? `Play teaser${adaVideo ? " with sound" : ""}` : `Putar teaser${adaVideo ? " dengan suara" : ""}`}
               </button>
             </div>
@@ -205,7 +242,7 @@ export function HeroTeaser({ bahasa, judul, tigaBaris = true, pengantar, tagline
       </div>
 
       {layar && (
-        <div className="hx__player" role="dialog" aria-modal="true" aria-label={en ? "The Drying Memory teaser" : "Teaser Ketika Ingatan Mengering"}>
+        <div ref={dialog} className="hx__player" role="dialog" aria-modal="true" aria-label={en ? "The Drying Memory teaser" : "Teaser Ketika Ingatan Mengering"}>
           <button type="button" className="hx__close" aria-label={en ? "Close teaser" : "Tutup teaser"} onClick={() => setLayar(false)}>
             <Ikon nama="close" ukuran={24} />
           </button>

@@ -105,15 +105,15 @@ export function KirimVideo({ bahasa, aktif, email, batasMB, batasDetik }: { baha
         <input name="kontak" required maxLength={160} />
       </label>
       <label className="field">
-        <span className="lbl">{L("Location (village / district / regency)", "Lokasi (desa / kecamatan / kabupaten)")}</span>
+        <span className="lbl">{L("Location (village / district / regency)", "Lokasi (desa / kecamatan / kabupaten)")} <span className="lbl__ops">{L("(optional)", "(opsional)")}</span></span>
         <input name="lokasi" maxLength={160} />
       </label>
       <label className="field">
-        <span className="lbl">{L("Who is this video about?", "Tentang siapa video ini?")}</span>
+        <span className="lbl">{L("Who is this video about?", "Tentang siapa video ini?")} <span className="lbl__ops">{L("(optional)", "(opsional)")}</span></span>
         <input name="tentang" maxLength={160} placeholder={L("e.g. a neighbour, family, yourself", "mis. tetangga, keluarga, diri sendiri")} />
       </label>
       <label className="field full">
-        <span className="lbl">{L("Tell us briefly", "Ceritakan singkat")}</span>
+        <span className="lbl">{L("Tell us briefly", "Ceritakan singkat")} <span className="lbl__ops">{L("(optional)", "(opsional)")}</span></span>
         <textarea name="cerita" maxLength={2000} placeholder={L("What has not recovered since the flood?", "Apa yang belum pulih sejak banjir?")} />
       </label>
       <label className="field full">
