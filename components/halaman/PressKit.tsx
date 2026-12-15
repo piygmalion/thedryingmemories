@@ -247,7 +247,7 @@ const rasioKe = (r: string) => {
 function Kartu({ b, bahasa }: { b: Berkas; bahasa: Bahasa }) {
   return (
     <a className="pk-item" href={pkUrl(b.file)} target="_blank" rel="noopener">
-      <Image src={pkUrl(b.file)} alt={b.judul[bahasa]} {...rasioKe(b.rasio)} sizes="(max-width: 600px) 50vw, 240px" style={{ aspectRatio: b.rasio, height: "auto" }} />
+      <Image src={pkUrl(b.file)} alt="" {...rasioKe(b.rasio)} sizes="(max-width: 600px) 50vw, 240px" style={{ aspectRatio: b.rasio, height: "auto" }} />
       <span className="pk-item__judul">{b.judul[bahasa]}</span>
       <span className="pk-item__meta mono">{b.ukuran[bahasa]}</span>
     </a>
@@ -272,7 +272,7 @@ export async function PressKit({ bahasa }: { bahasa: Bahasa }) {
     <>
       <Header bahasa={bahasa} aktif="/press-kit" catatan={await adaCatatan()} />
 
-      <main className="pk">
+      <main className="pk" id="isi" tabIndex={-1}>
         <header className="section pk-hero">
           <div className="wrap pk-hero__grid">
             <figure className="pk-hero__poster">
@@ -391,7 +391,7 @@ export async function PressKit({ bahasa }: { bahasa: Bahasa }) {
                   <div><dt className="label">{t.inisiatif}</dt><dd className="judul">{s.inisiator.nama}</dd></div>
                   <div><dt className="label">{sutradara.peran}</dt><dd className="judul">{sutradara.orang.map((o) => o.nama).join("\n")}</dd></div>
                   <div><dt className="label">{ko.peran}</dt><dd className="judul">{ko.orang.map((o) => o.nama).join("\n")}</dd></div>
-                  <div><dt className="label">{produser.peran}</dt><dd className="judul">{produser.orang.map((o) => o.nama).join("\n")}</dd>{produser.keterangan && <p className="muted pk-kecil">{produser.keterangan}.</p>}</div>
+                  <div><dt className="label">{produser.peran}</dt><dd className="judul">{produser.orang.map((o) => o.nama).join("\n")}</dd>{produser.keterangan && <dd className="muted pk-kecil">{produser.keterangan}.</dd>}</div>
                 </dl>
                 <p className="pk-catatan">{t.caraKredit}</p>
               </div>
@@ -438,7 +438,7 @@ export async function PressKit({ bahasa }: { bahasa: Bahasa }) {
                   <div className="pk-logo">
                     {LOGO.map((l) => (
                       <a key={l.file} className={`pk-logo__item${l.gelap ? " pk-logo__item--gelap" : ""}`} href={pkUrl(`logo/${l.file}.svg`)} target="_blank" rel="noopener">
-                        <span className="pk-logo__bidang"><img src={pkUrl(`logo/${l.file}.svg`)} alt={l.judul[bahasa]} loading="lazy" /></span>
+                        <span className="pk-logo__bidang"><img src={pkUrl(`logo/${l.file}.svg`)} alt="" loading="lazy" /></span>
                         <span className="pk-item__meta mono">{l.judul[bahasa]}</span>
                       </a>
                     ))}
@@ -450,7 +450,7 @@ export async function PressKit({ bahasa }: { bahasa: Bahasa }) {
                   <div className="pk-grid pk-grid--foto">
                     {FOTO.map((f) => (
                       <a key={f.file} className="pk-item" href={pkUrl(`foto-tim/${f.file}.jpg`)} target="_blank" rel="noopener">
-                        <Image src={pkUrl(`foto-tim/${f.file}.jpg`)} alt={f.nama} width={320} height={320} sizes="(max-width: 600px) 50vw, 200px" style={{ aspectRatio: "1", height: "auto" }} />
+                        <Image src={pkUrl(`foto-tim/${f.file}.jpg`)} alt="" width={320} height={320} sizes="(max-width: 600px) 50vw, 200px" style={{ aspectRatio: "1", height: "auto" }} />
                         <span className="pk-item__judul">{f.nama}</span>
                         <span className="pk-item__meta mono">{f.peran[bahasa]}</span>
                       </a>

@@ -74,7 +74,7 @@ export async function Beranda({ bahasa }: { bahasa: Bahasa }) {
       <Header bahasa={bahasa} catatan={await adaCatatan()} />
       <Reveal />
 
-      <main>
+      <main id="isi" tabIndex={-1}>
         <HeroTeaser
           bahasa={bahasa}
           judul={t.judul}

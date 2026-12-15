@@ -44,7 +44,7 @@ export function TimKartu({ o }: { o: Orang }) {
       onPointerUp={o.video ? ketuk : undefined}
     >
       <div className="tim__foto">
-        <img src={o.foto} alt={o.nama} loading="lazy" width={400} height={500} />
+        <img src={o.foto} alt="" loading="lazy" width={400} height={500} />
         {o.video && (
           <video ref={v} className="tim__video" src={o.video} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
         )}
