@@ -59,8 +59,9 @@ export default async function KirimanHalaman({ searchParams }: { searchParams: C
                     <label className="field"><span className="mono">Bujur (kosong = titik daerah)</span><input name="lng" inputMode="decimal" defaultValue={k.peta_lng ?? ""} style={kotak} /></label>
                     <label className="field"><span className="mono">Lintang</span><input name="lat" inputMode="decimal" defaultValue={k.peta_lat ?? ""} style={kotak} /></label>
                     <label className="field"><span className="mono">Waktu direkam (WIB)</span><input type="datetime-local" name="peta_waktu_kejadian" defaultValue={keInputWIB(k.peta_waktu_kejadian ?? null)} style={kotak} /></label>
-                    <label className="field" style={{ gridColumn: "1 / -1" }}><span className="mono">Uraian di peta (kosong = pakai cerita)</span>
-                      <textarea name="peta_uraian" defaultValue={k.peta_uraian ?? ""} maxLength={1000} rows={2} style={kotak} />
+                    <label className="field" style={{ gridColumn: "1 / -1" }}><span className="mono">Uraian di peta: kejadiannya, lalu apa yang terlihat dan terdengar di video (kosong = pakai cerita)</span>
+                      <textarea name="peta_uraian" defaultValue={k.peta_uraian ?? ""} maxLength={1000} rows={3} style={kotak}
+                        placeholder="Contoh: Jembatan ke desa putus. Di video: air sungai cokelat deras menutup jalan, pengirim bercerita warga menyeberang lewat kabel." />
                     </label>
                     <label className="field"><span className="mono">Verifikasi</span>
                       <select name="peta_status_verifikasi" defaultValue={k.peta_status_verifikasi ?? "belum_diverifikasi"} style={kotak}>
