@@ -25,7 +25,7 @@ export const BATAS_LAJU = { perJam: 5, perHari: 30 };
 /** Alamat data peta operasi (GitHub Pages). */
 export const PETA_URL = process.env.PETA_OPERASI_URL || "https://piygmalion.github.io/aceh-terisolasi";
 
-export { cekDataPribadi } from "./data-pribadi";
+export { cekCatatanInternal, cekDataPribadi } from "./data-pribadi";
 import { cekDataPribadi } from "./data-pribadi";
 
 /** Bulatkan koordinat ke 3 desimal (±110 m) agar titik tidak menunjuk rumah. */

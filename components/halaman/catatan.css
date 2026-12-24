@@ -247,3 +247,9 @@
 
 /* Situs Inggris: catatan yang belum diterjemahkan. */
 .ct-art__asli { margin: 0 0 var(--s-4, 20px); padding: 10px 14px; border-left: 2px solid var(--clay, #b5653f); font-style: italic; max-width: 60ch; }
+
+/* Arsip warga: semua video */
+.ct-arsipwarga { padding-top: clamp(112px, 12vw, 176px); padding-bottom: var(--sec); display: flex; flex-direction: column; gap: var(--s-5); }
+.ct-arsipwarga__kepala { display: flex; flex-direction: column; gap: var(--s-4); margin-bottom: var(--s-5); }
+.ct-arsipwarga__judul { font-size: clamp(44px, 6vw, 88px); line-height: 1; }
+@media (min-width: 1025px) { .ct-arsipwarga__kepala { max-width: 60%; } }

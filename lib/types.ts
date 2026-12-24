@@ -16,6 +16,7 @@ export type ArsipWarga = {
   lokasi?: string | null;
   cerita?: string | null;
   video: string; // URL yang bisa diputar
+  poster?: string | null; // gambar sampul
 };
 
 export type Kiriman = {
@@ -25,7 +26,9 @@ export type Kiriman = {
   kontak: string;
   lokasi: string | null;
   tentang: string | null;
-  cerita: string | null;
+  cerita: string | null; // publik
+  catatan_verifikasi?: string | null; // internal
+  poster_url?: string | null;
   video_path: string | null;
   persetujuan: boolean;
   tampil_nama: boolean;

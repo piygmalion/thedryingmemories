@@ -3,6 +3,7 @@ import { TimKartu } from "@/components/TimKartu";
 import { HeroTeaser } from "@/components/HeroTeaser";
 import { Preloader } from "@/components/Preloader";
 import { TutupPernyataan } from "@/components/TutupPernyataan";
+import { ArsipDaftar } from "@/components/ArsipDaftar";
 import { KirimArsip } from "@/components/KirimArsip";
 import { Ikon } from "@/components/Ikon";
 import { Reveal } from "@/components/Reveal";
@@ -32,6 +33,7 @@ const TEKS = {
     bergerak: "Take part",
     jadwal: "See screenings",
     arsip: "Citizen archive",
+    semuaArsip: (n: number) => `See the full citizen archive (${n} videos)`,
     pemutaran: "Screenings",
     tonton: "Watch it together.",
     kosong1: "Screenings will be announced here. We want this film to be shown in the places where these memories live: villages, campuses, communities. Would you like to host a screening? Write to",
@@ -52,6 +54,7 @@ const TEKS = {
     bergerak: "Ikut bergerak",
     jadwal: "Lihat jadwal pemutaran",
     arsip: "Arsip warga",
+    semuaArsip: (n: number) => `Lihat semua arsip warga (${n} video)`,
     pemutaran: "Pemutaran",
     tonton: "Tonton bersama.",
     kosong1: "Jadwal pemutaran akan diumumkan di sini. Kami ingin film ini diputar di ruang-ruang tempat ingatan itu hidup: kampung, kampus, komunitas. Ingin mengadakan pemutaran? Tulis ke",
@@ -59,6 +62,9 @@ const TEKS = {
     mitra: "Mitra & liputan",
   },
 };
+
+/** Jumlah video terbaru di beranda; sisanya di /arsip. */
+const ARSIP_BERANDA = 6;
 
 // Arsip hidup: data jadwal dan arsip warga diperbarui tiap 10 menit (revalidate di berkas rute).
 export async function Beranda({ bahasa }: { bahasa: Bahasa }) {
@@ -236,15 +242,10 @@ export async function Beranda({ bahasa }: { bahasa: Bahasa }) {
             {arsip.length > 0 && (
               <div className="archive">
                 <h3 className="judul h3">{t.arsip}</h3>
-                <ul className="gallery">
-                  {arsip.map((a, i) => (
-                    <li key={a.id ?? i}>
-                      <video src={a.video} controls preload="metadata" playsInline />
-                      <p><strong>{a.nama}</strong>{a.lokasi ? `, ${a.lokasi}` : ""}</p>
-                      {a.cerita && <p className="muted">{a.cerita}</p>}
-                    </li>
-                  ))}
-                </ul>
+                <ArsipDaftar arsip={arsip.slice(0, ARSIP_BERANDA)} bahasa={bahasa} />
+                {arsip.length > ARSIP_BERANDA && (
+                  <div className="btn-row"><a className="btn" href={jalur(bahasa, "/arsip")}>{t.semuaArsip(arsip.length)}</a></div>
+                )}
               </div>
             )}
           </div>

@@ -8,7 +8,7 @@ Situs ini adalah arsip hidup. Konten bisa ditambah dengan dua cara:
    - `jadwal.json`: daftar pemutaran, mis.
      `{ "tanggal": "2026-12-20", "jam": "19.30 WIB", "kota": "Banda Aceh", "tempat": "…", "penyelenggara": "…", "tautan": "https://…" }`
    - `arsip-warga.json`: video warga yang sudah dikurasi, mis.
-     `{ "nama": "…", "lokasi": "…", "cerita": "…", "video": "https://…" }`
+     `{ "nama": "…", "lokasi": "…", "cerita": "…", "video": "https://…", "poster": "/assets/arsip/….jpg" }`
 
 Jika Supabase aktif, jadwal dan arsip warga dibaca dari database; `situs.json` tetap dipakai untuk teks halaman.
 

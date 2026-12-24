@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const halaman: { p: string; lastModified?: string; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; priority: number }[] = [
     { p: "/", changeFrequency: "weekly", priority: 1 },
     { p: "/press-kit", changeFrequency: "monthly", priority: 0.6 },
+    { p: "/arsip", changeFrequency: "weekly", priority: 0.6 },
     { p: "/kirim", changeFrequency: "monthly", priority: 0.6 },
     ...(daftar.length
       ? [

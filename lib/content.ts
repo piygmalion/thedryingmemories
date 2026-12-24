@@ -48,20 +48,23 @@ export async function ambilArsipWarga(): Promise<ArsipWarga[]> {
   const sb = supabaseAdmin();
   const { data, error } = await sb
     .from("kiriman")
-    .select("id,nama,lokasi,cerita,video_path,tampil_nama")
+    .select("id,nama,lokasi,cerita,video_path,poster_url,tampil_nama")
     .eq("status", "disetujui")
     .order("created_at", { ascending: false })
-    .limit(48);
+    .limit(200);
   if (error || !data) {
     console.error("ambilArsipWarga:", error?.message);
     return dariFile;
   }
   const hasil: ArsipWarga[] = [];
+  const jalurVideo = data.flatMap((k) => (k.video_path ? [k.video_path as string] : []));
+  if (jalurVideo.length === 0) return dariFile;
+  const { data: tautan, error: eTautan } = await sb.storage.from(BUCKET_VIDEO).createSignedUrls(jalurVideo, 60 * 60 * 24);
+  if (eTautan) console.error("ambilArsipWarga:", eTautan.message);
+  const url = new Map((tautan ?? []).map((t) => [t.path, t.signedUrl]));
   for (const k of data) {
-    if (!k.video_path) continue;
-    const { data: url } = await sb.storage.from(BUCKET_VIDEO).createSignedUrl(k.video_path, 60 * 60 * 24);
-    if (url?.signedUrl)
-      hasil.push({ id: k.id, nama: k.tampil_nama ? k.nama : "Warga", lokasi: k.lokasi, cerita: k.cerita, video: url.signedUrl });
+    const video = k.video_path ? url.get(k.video_path) : undefined;
+    if (video) hasil.push({ id: k.id, nama: k.tampil_nama ? k.nama : "Warga", lokasi: k.lokasi, cerita: k.cerita, video, poster: k.poster_url });
   }
   return [...hasil, ...dariFile];
 }

@@ -2,7 +2,7 @@ import { semua } from "@/lib/admin-data";
 import { CariParam, Pesan, PerluSupabase, PilihDaerah, fmtWaktu, keInputWIB } from "@/lib/admin-ui";
 import { KATEGORI_LAPORAN, daftarDaerah } from "@/lib/laporan";
 import { BUCKET_VIDEO, supabaseAdmin } from "@/lib/supabase";
-import { kurasiKiriman, simpanPetaKiriman } from "../../actions";
+import { kurasiKiriman, simpanArsipKiriman, simpanPetaKiriman } from "../../actions";
 import type { Kiriman } from "@/lib/types";
 
 const kotak = { border: "1px solid var(--ink)", padding: 8, background: "transparent", width: "100%" } as const;
@@ -35,6 +35,20 @@ export default async function KirimanHalaman({ searchParams }: { searchParams: C
               <p style={{ margin: 0 }}><b>{k.nama}</b> {k.tampil_nama ? "(nama boleh tampil)" : "(tampil sebagai “Warga”)"} · {k.kontak}</p>
               <p style={{ margin: 0 }}>{[k.lokasi, k.tentang].filter(Boolean).join(" · ")}</p>
               {k.cerita && <p style={{ margin: 0 }} className="muted">{k.cerita}</p>}
+              <details>
+                <summary className="mono">Teks arsip dan catatan verifikasi</summary>
+                <form action={simpanArsipKiriman} style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 10 }}>
+                  <input type="hidden" name="id" value={k.id} />
+                  <label className="field"><span className="mono">Cerita (tampil di situs, satu sampai dua kalimat)</span>
+                    <textarea name="cerita" defaultValue={k.cerita ?? ""} maxLength={2000} rows={3} style={kotak} />
+                  </label>
+                  <label className="field"><span className="mono">Lokasi (tampil di situs, desa dan kecamatan)</span><input name="lokasi" defaultValue={k.lokasi ?? ""} maxLength={160} style={kotak} /></label>
+                  <label className="field"><span className="mono">Catatan verifikasi (internal: sumber, koordinat, nama berkas)</span>
+                    <textarea name="catatan_verifikasi" defaultValue={k.catatan_verifikasi ?? ""} maxLength={4000} rows={4} style={kotak} />
+                  </label>
+                  <div className="actions"><button className="btn btn--sm">Simpan teks arsip</button></div>
+                </form>
+              </details>
               <form action={kurasiKiriman} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 <input type="hidden" name="id" value={k.id} />
                 <input name="catatan_kurator" placeholder="Catatan kurator (internal)" className="field" style={{ border: "1px solid var(--ink)", padding: 8, background: "transparent" }} />
