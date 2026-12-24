@@ -12,7 +12,7 @@ const TEKS = {
     tulis: "Write to us",
     inisiatif: "An initiative of",
     bahasaLain: "Baca dalam Bahasa Indonesia",
-    tautan: [["/#teaser", "Teaser"], ["/#tentang", "About"], ["/#tim", "Team"], ["/#pendukung", "Supporters"], ["/#bergerak", "Take part"], ["/#tonton", "Screenings"], ["/catatan", "Notes"], ["/press-kit", "Press kit"]],
+    tautan: [["/#teaser", "Teaser"], ["/#tentang", "About"], ["/#tim", "Team"], ["/#pendukung", "Supporters"], ["/#bergerak", "Take part"], ["/arsip", "Citizen archive"], ["/#tonton", "Screenings"], ["/catatan", "Notes"], ["/press-kit", "Press kit"]],
   },
   id: {
     unduh: "Press kit: unduh foto, poster, dan logo",
@@ -21,7 +21,7 @@ const TEKS = {
     tulis: "Tulis kepada kami",
     inisiatif: "Sebuah inisiatif",
     bahasaLain: "Read in English",
-    tautan: [["/#teaser", "Teaser"], ["/#tentang", "Tentang"], ["/#tim", "Tim"], ["/#pendukung", "Pendukung"], ["/#bergerak", "Ikut bergerak"], ["/#tonton", "Tonton"], ["/catatan", "Catatan"], ["/press-kit", "Press kit"]],
+    tautan: [["/#teaser", "Teaser"], ["/#tentang", "Tentang"], ["/#tim", "Tim"], ["/#pendukung", "Pendukung"], ["/#bergerak", "Ikut bergerak"], ["/arsip", "Arsip warga"], ["/#tonton", "Tonton"], ["/catatan", "Catatan"], ["/press-kit", "Press kit"]],
   },
 } as const;
 

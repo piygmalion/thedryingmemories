@@ -6,7 +6,7 @@ import { supabaseAdmin } from "@/lib/supabase";
 import { BUCKET_PRESS_KIT, PDF, ZIP, semuaBerkas } from "@/lib/press-kit";
 import { buatDraf } from "@/lib/agen";
 import { terbitkanPosting } from "@/lib/terbit";
-import { adalahKategori, bangunkanPeta, bulat3, cekDataPribadi, daftarDaerah, dalamAceh, idPublikBaru } from "@/lib/laporan";
+import { adalahKategori, bangunkanPeta, bulat3, cekCatatanInternal, cekDataPribadi, daftarDaerah, dalamAceh, idPublikBaru } from "@/lib/laporan";
 import type { Kampanye, Pemutaran, Posting, RencanaKonten } from "@/lib/types";
 
 const t = (f: FormData, k: string) => {
@@ -114,6 +114,25 @@ export async function hapusKonten(form: FormData) {
 }
 
 // ---------- Kiriman video warga ----------
+/** Halaman yang memuat arsip warga, dalam dua bahasa. */
+function segarkanArsip() {
+  for (const p of ["/", "/id", "/arsip", "/id/arsip"]) revalidatePath(p);
+}
+
+/** Teks arsip: cerita dan lokasi tampil di situs, catatan verifikasi hanya di admin. */
+export async function simpanArsipKiriman(form: FormData) {
+  await wajibAdmin();
+  const cerita = t(form, "cerita");
+  const galat = cerita && (cekDataPribadi(cerita) ?? cekCatatanInternal(cerita));
+  if (galat) selesai("/admin/kiriman", `Gagal: ${galat}`);
+  const { error } = await supabaseAdmin()
+    .from("kiriman")
+    .update({ cerita, lokasi: t(form, "lokasi"), catatan_verifikasi: t(form, "catatan_verifikasi") })
+    .eq("id", t(form, "id"));
+  if (!error) segarkanArsip();
+  selesai("/admin/kiriman", error ? `Gagal: ${error.message}` : "Teks arsip tersimpan.");
+}
+
 export async function kurasiKiriman(form: FormData) {
   await wajibAdmin();
   const status = t(form, "status");
@@ -122,7 +141,7 @@ export async function kurasiKiriman(form: FormData) {
     .from("kiriman")
     .update({ status, catatan_kurator: t(form, "catatan_kurator") })
     .eq("id", t(form, "id"));
-  revalidatePath("/");
+  segarkanArsip();
   selesai("/admin/kiriman", status === "disetujui" ? "Kiriman tampil di arsip warga." : "Status kiriman diperbarui.");
 }
 

@@ -521,8 +521,14 @@ details.more[open] summary { display: none; }
 .progress > div { height: 100%; background: var(--ink); transition: width .2s; }
 
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, calc(50% - 12px)), 1fr)); gap: 24px; list-style: none; margin: 0; padding: 0; }
-.gallery video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: var(--charcoal); }
+/* Sampul berukuran 4:5; video tegak maupun mendatar tampil utuh saat diputar. */
+.gallery video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: #14130f; }
 .gallery p { margin: 8px 0 0; }
+/* Beranda menampilkan 6 video: selalu baris penuh. */
+@media (min-width: 701px) { .bergerak .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .bergerak .gallery { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; } }
+.gallery__cerita { color: var(--muted); }
+.on-dark .gallery__cerita { color: var(--sage-light); }
 
 /* Jadwal */
 .schedule { list-style: none; margin: 0; padding: 0; }
