@@ -237,7 +237,7 @@ export async function Beranda({ bahasa }: { bahasa: Bahasa }) {
               <p className="bergerak__ajakan">{s.ikutBergerak.ajakan}</p>
             </div>
             <div className="bergerak__isian">
-              <KirimArsip bahasa={bahasa} aktif={supabaseAktif()} email={s.email} batasMB={s.ikutBergerak.batasUkuranMB} batasDetik={s.ikutBergerak.batasDurasiDetik} />
+              <KirimArsip bahasa={bahasa} aktif={supabaseAktif()} email={s.email} batasMB={s.ikutBergerak.batasUkuranMB} batasDetik={s.ikutBergerak.batasDurasiDetik} cara={jalur(bahasa, "/kirim#cara")} />
             </div>
             {arsip.length > 0 && (
               <div className="archive">

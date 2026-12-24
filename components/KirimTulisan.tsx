@@ -1,16 +1,30 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { BATAS_TULISAN } from "@/lib/batas";
 import type { Bahasa } from "@/lib/i18n";
+import { DrafPulih, KolomKontak, KolomLokasi, pesanGalat, useDraf, usePeringatanKeluar } from "./isian";
+
+const KOLOM_DRAF = ["lokasi", "judul", "isi"] as const;
 
 type Keadaan = { tahap: "isi" } | { tahap: "kirim" } | { tahap: "selesai" } | { tahap: "galat"; pesan: string };
 
 /** Formulir tulisan warga. Tulisan masuk antrean kurasi, lalu yang terpilih terbit di Catatan. */
-export function KirimTulisan({ bahasa, aktif, email }: { bahasa: Bahasa; aktif: boolean; email: string }) {
+export function KirimTulisan({ bahasa, aktif, email, cara }: { bahasa: Bahasa; aktif: boolean; email: string; cara: string }) {
   const en = bahasa === "en";
   const L = (e: string, i: string) => (en ? e : i);
   const [k, setK] = useState<Keadaan>({ tahap: "isi" });
   const [panjang, setPanjang] = useState(0);
+  const [terisi, setTerisi] = useState(false);
+  const form = useRef<HTMLFormElement>(null);
+  const hitung = useCallback(() => setPanjang((form.current?.elements.namedItem("isi") as HTMLTextAreaElement | null)?.value.length ?? 0), []);
+  const draf = useDraf(form, "draf-tulisan", KOLOM_DRAF, hitung);
+  usePeringatanKeluar(k.tahap === "kirim" || (terisi && k.tahap !== "selesai"));
+
+  function hapusDraf() {
+    for (const n of KOLOM_DRAF) (form.current!.elements.namedItem(n) as HTMLInputElement).value = "";
+    draf.buang();
+    hitung();
+  }
 
   if (!aktif) {
     return (
@@ -57,27 +71,25 @@ export function KirimTulisan({ bahasa, aktif, email }: { bahasa: Bahasa; aktif: 
       });
       const json = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok || !json.ok) throw new Error(json.error || L("Could not send your writing.", "Gagal mengirim tulisan."));
+      draf.buang();
+      setPanjang(0);
+      setTerisi(false);
       setK({ tahap: "selesai" });
     } catch (err) {
-      setK({ tahap: "galat", pesan: err instanceof Error ? err.message : L("Something went wrong.", "Terjadi kesalahan.") });
+      setK({ tahap: "galat", pesan: pesanGalat(err, bahasa, email) });
     }
   }
 
   const sibuk = k.tahap === "kirim";
   return (
-    <form className="form" onSubmit={kirim}>
+    <form ref={form} className="form" onSubmit={kirim} onInput={() => { setTerisi(true); draf.jadwalkan(); }}>
+      {draf.pulih && <DrafPulih bahasa={bahasa} onHapus={hapusDraf} />}
       <label className="field">
         <span className="lbl">{L("Your name", "Namamu")}</span>
         <input name="nama" required maxLength={120} autoComplete="name" />
       </label>
-      <label className="field">
-        <span className="lbl">{L("Email or WhatsApp number", "Email atau nomor WhatsApp")}</span>
-        <input name="kontak" required maxLength={160} />
-      </label>
-      <label className="field full">
-        <span className="lbl">{L("Location (village / district / regency)", "Lokasi (desa / kecamatan / kabupaten)")} <span className="lbl__ops">{L("(optional)", "(opsional)")}</span></span>
-        <input name="lokasi" maxLength={160} />
-      </label>
+      <KolomKontak bahasa={bahasa} cara={cara} />
+      <KolomLokasi bahasa={bahasa} lebar />
       <label className="field full">
         <span className="lbl">{L("Title", "Judul tulisan")}</span>
         <input name="judul" required maxLength={160} />
