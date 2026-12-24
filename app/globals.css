@@ -503,6 +503,14 @@ details.more[open] summary { display: none; }
   font-family: var(--f-body); font-size: 15px; cursor: pointer;
 }
 .field textarea { min-height: 120px; resize: vertical; }
+.field ::placeholder { color: var(--muted); opacity: 1; }
+.field__ket { margin: 0; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.field__ket:empty { display: none; }
+.field__ket--err { color: #8a2b1a; }
+.bergerak .field__ket { color: var(--sage-light); }
+.bergerak .field__ket--err { color: #f0c2b5; }
+.draf { margin: 0; font-size: 16px; }
+.draf button { min-height: 32px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 /* Pemilih berkas berbahasa Indonesia: input asli transparan menutupi seluruh kotak supaya tetap bisa diklik dan difokus. */
 .berkas { position: relative; display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 10px; border: 1px solid var(--ink); background: rgba(255,255,255,.28); }
 .berkas__input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
@@ -701,6 +709,7 @@ details.more[open] summary { display: none; }
 
 /* Pilihan kirim video atau tulisan */
 .kirim-arsip { display: flex; flex-direction: column; gap: var(--s-4); }
+.kirim-arsip > [hidden] { display: none; }
 .kirim-arsip__pilih { display: inline-flex; align-self: flex-start; border: 1px solid currentColor; border-radius: 999px; padding: 3px; gap: 2px; }
 .kirim-arsip__pilih button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; font-size: 16px; font-weight: 500; }
 .kirim-arsip__pilih button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }

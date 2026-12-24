@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin, supabaseAktif } from "@/lib/supabase";
 import { BATAS_TULISAN } from "@/lib/batas";
+import { situs } from "@/lib/content";
 
 function teks(v: unknown, maks: number): string | null {
   if (typeof v !== "string") return null;
@@ -10,15 +11,16 @@ function teks(v: unknown, maks: number): string | null {
 
 /** Kiriman tulisan warga. Disimpan dengan status "menunggu" sampai dikurasi di /admin/tulisan. */
 export async function POST(req: Request) {
-  if (!supabaseAktif()) return NextResponse.json({ error: "Pengiriman tulisan belum aktif." }, { status: 503 });
   let b: Record<string, unknown>;
   try {
     b = await req.json();
   } catch {
-    return NextResponse.json({ error: "Data tidak valid." }, { status: 400 });
+    return NextResponse.json({ error: `Formulir tidak terbaca. Muat ulang halaman lalu coba lagi, atau tulis ke ${situs.email}. / We could not read the form. Reload the page and try again, or write to ${situs.email}.` }, { status: 400 });
   }
   const L = (en: string, id: string) => (b.bahasa === "en" ? en : id);
-  if (b.situs) return NextResponse.json({ error: L("Rejected.", "Ditolak.") }, { status: 400 }); // bot
+  if (!supabaseAktif())
+    return NextResponse.json({ error: L(`Writing submissions are closed for now. Please send it to ${situs.email} instead.`, `Pengiriman tulisan sedang ditutup. Kirim lewat ${situs.email} dulu, ya.`) }, { status: 503 });
+  if (b.situs) return NextResponse.json({ error: L(`We could not accept this. Reload the page and try again, or write to ${situs.email}.`, `Kiriman ini tidak bisa kami terima. Muat ulang halaman lalu coba lagi, atau tulis ke ${situs.email}.`) }, { status: 400 }); // bot
   const nama = teks(b.nama, 120);
   const kontak = teks(b.kontak, 160);
   const judul = teks(b.judul, 160);

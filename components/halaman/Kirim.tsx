@@ -83,7 +83,7 @@ export async function Kirim({ bahasa }: { bahasa: Bahasa }) {
 
           <div className="ct-kirim__kanan">
             <h2 className="judul ct-kirim__judul">{t.formulir}</h2>
-            <KirimArsip bahasa={bahasa} aktif={supabaseAktif()} email={s.email} batasMB={s.ikutBergerak.batasUkuranMB} batasDetik={s.ikutBergerak.batasDurasiDetik} />
+            <KirimArsip bahasa={bahasa} aktif={supabaseAktif()} email={s.email} batasMB={s.ikutBergerak.batasUkuranMB} batasDetik={s.ikutBergerak.batasDurasiDetik} cara="#cara" />
           </div>
         </div>
       </main>
