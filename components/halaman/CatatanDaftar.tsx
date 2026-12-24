@@ -82,7 +82,7 @@ export async function CatatanDaftar({ bahasa, searchParams }: PropsDaftar & { ba
     <>
       <Header bahasa={bahasa} aktif="/catatan" catatan={semua.length > 0} />
 
-      <main className="ct">
+      <main className="ct" id="isi" tabIndex={-1}>
         <header className="ct-kepala ct-kepala--foto wrap">
           <figure className="ct-kepala__foto">
             <img

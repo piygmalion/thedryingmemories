@@ -56,6 +56,13 @@ a:hover { color: var(--clay); }
 p a, li a { overflow-wrap: anywhere; }
 [id] { scroll-margin-top: 72px; }
 :focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
+/* Di latar gelap cincin tanah liat hanya 1,8:1; pakai kertas supaya fokus tetap terlihat (WCAG 1.4.11). */
+.on-dark :focus-visible, .menu :focus-visible, .hx__player :focus-visible { outline-color: var(--paper); }
+/* Tautan lewati: tersembunyi sampai difokus dengan Tab. */
+.lewati { position: fixed; top: 12px; left: 12px; z-index: 100; padding: 12px 18px; background: var(--ink); color: var(--paper);
+  font-family: var(--f-mono); font-size: 15px; text-decoration: none; transform: translateY(-200%); }
+.lewati:focus { transform: none; outline-color: var(--paper); outline-offset: 2px; }
+#isi:focus { outline: none; }
 button, input, textarea, select { font: inherit; color: inherit; }
 
 /* Grain halus di atas seluruh halaman */
@@ -69,6 +76,7 @@ body::after {
 .label { font-family: var(--f-body); font-style: italic; font-size: var(--t-label); line-height: 1.35; color: var(--muted); }
 .on-dark .label, .footer .label { color: var(--sage-light); }
 .lbl { font-size: 16px; color: var(--muted); }
+.lbl__ops { font-style: italic; }
 .display { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; line-height: 0.95; margin: 0; }
 .wrap { max-width: var(--max); margin: 0 auto; }
 .section { padding: var(--sec) var(--gutter); }
@@ -248,6 +256,12 @@ html.lenis { scroll-behavior: auto; }
 .hx__tagline { font-size: clamp(32px, 5vw, 76px); line-height: .95; max-width: 14ch; }
 .hx__end .btn--solid { background: var(--paper); color: var(--ink); border-color: var(--paper); display: inline-flex; gap: 10px; align-items: center; }
 .hx--hidup .hx__title { z-index: 3; }
+/* Tombol jeda video latar: selalu terlihat di pojok kanan bawah panggung, di atas judul maupun video. */
+.hx__jeda { position: absolute; z-index: 4; right: var(--gutter); bottom: clamp(28px, 6vh, 64px); width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; }
+.hx__jeda svg { stroke: currentColor; }
+.hx--hidup .hx__credits { padding-right: 60px; }
+.hx--hidup .hx__end { right: calc(var(--gutter) + 60px); }
 html[data-gelap] .header { mix-blend-mode: normal; }
 
 /* Pemutar layar penuh */
@@ -275,6 +289,7 @@ html[data-gelap] .header { mix-blend-mode: normal; }
 .marquee__track img { width: 16px; height: 16px; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
+.marquee:hover .marquee__track, html[data-diam] .marquee__track { animation-play-state: paused; }
 
 /* Teaser */
 .teaser__frame { position: relative; aspect-ratio: 16 / 9; background: #3a3b36 url("/assets/textures/murky-water-sm.webp") center / cover; overflow: hidden; }

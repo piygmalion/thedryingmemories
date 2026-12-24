@@ -30,9 +30,9 @@ function PilihBahasa({ bahasa, kelas = "" }: { bahasa: Bahasa; kelas?: string })
   const dasar = jalurDasar(usePathname() || "/");
   return (
     <p className={`bahasa mono ${kelas}`} role="group" aria-label={bahasa === "en" ? "Language" : "Bahasa"}>
-      <a href={jalur("en", dasar)} hrefLang="en" lang="en" aria-current={bahasa === "en" ? "true" : undefined} aria-label="English">EN</a>
+      <a href={jalur("en", dasar)} hrefLang="en" lang="en" aria-current={bahasa === "en" ? "true" : undefined} aria-label="EN, English">EN</a>
       <span aria-hidden="true">/</span>
-      <a href={jalur("id", dasar)} hrefLang="id" lang="id" aria-current={bahasa === "id" ? "true" : undefined} aria-label="Bahasa Indonesia">ID</a>
+      <a href={jalur("id", dasar)} hrefLang="id" lang="id" aria-current={bahasa === "id" ? "true" : undefined} aria-label="ID, Bahasa Indonesia">ID</a>
     </p>
   );
 }
@@ -88,6 +88,20 @@ export function Header({ bahasa, aktif, catatan = false }: { bahasa: Bahasa; akt
 
   return (
     <>
+      {/* Tautan lewati: muncul saat difokus dengan Tab, langsung ke isi halaman. */}
+      <a
+        href="#isi"
+        className="lewati"
+        onClick={(e) => {
+          const isi = document.getElementById("isi");
+          if (!isi) return;
+          e.preventDefault();
+          isi.focus({ preventScroll: true });
+          isi.scrollIntoView();
+        }}
+      >
+        {en ? "Skip to content" : "Langsung ke isi"}
+      </a>
       <header className={`header${gaya ? ` header--${gaya}` : ""}`} onFocus={() => setGaya((g) => (g === "sembunyi" ? "latar" : g))}>
         <a href={jalur(bahasa, "/#top")} className="header__logo" aria-label={en ? "The Drying Memory, home" : "Ketika Ingatan Mengering, ke beranda"}>
           <img src="/assets/brand/ikon-paper.svg" alt="" width={40} height={40} />
