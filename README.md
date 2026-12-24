@@ -50,7 +50,17 @@ Dari warga untuk warga: warga di Aceh Tengah, Bener Meriah, Gayo Lues, dan Aceh 
 
 ## Supabase
 
-Jalankan berkas di `supabase/migrations/` secara berurutan (0001 sampai 0004) di proyek Supabase (SQL editor atau `supabase db push`). Semua tabel memakai RLS tanpa policy publik; situs mengaksesnya dari server dengan service role key. Video warga disimpan di bucket privat `kiriman-video` dan diunggah langsung dari browser lewat signed upload URL.
+Jalankan berkas di `supabase/migrations/` secara berurutan (0001 sampai 0005) di proyek Supabase (SQL editor atau `supabase db push`):
+
+| Berkas | Fungsi |
+|---|---|
+| `0001_cms.sql` | Tabel `jadwal`, `kampanye`, `rencana_konten`, `kiriman` (video warga), dan `posting`, serta bucket privat `kiriman-video`. |
+| `0002_tulisan_warga.sql` | Tabel `tulisan` untuk tulisan kiriman warga dan tim di laman Catatan. |
+| `0003_press_kit.sql` | Bucket publik `press-kit` untuk materi press kit (maks 50 MB per berkas). |
+| `0004_laporan_warga.sql` | Tabel `laporan_kondisi` untuk laporan dari `/lapor`, plus kolom `tampil_di_peta` dan `peta_*` di `kiriman` agar video warga bisa tampil di peta operasi. |
+| `0005_verifikasi_video_peta.sql` | Kolom `peta_status_verifikasi` dan `peta_diverifikasi_oleh` di `kiriman` untuk verifikasi video warga di peta. |
+
+Semua tabel memakai RLS tanpa policy publik; situs mengaksesnya dari server dengan service role key. Video warga disimpan di bucket privat `kiriman-video` (maks 200 MB per berkas) dan diunggah langsung dari browser lewat signed upload URL. Bucket `press-kit` bersifat publik: siapa pun bisa mengunduh isinya lewat URL publik, tetapi unggahan hanya lewat server.
 
 ## Aset
 
