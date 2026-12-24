@@ -17,7 +17,7 @@ export const KATEGORI_LAPORAN = {
   lainnya: "Lainnya",
 } as const;
 export type KategoriLaporan = keyof typeof KATEGORI_LAPORAN;
-export const adalahKategori = (v: unknown): v is KategoriLaporan => typeof v === "string" && v in KATEGORI_LAPORAN;
+export const adalahKategori = (v: unknown): v is KategoriLaporan => typeof v === "string" && Object.hasOwn(KATEGORI_LAPORAN, v);
 
 export const BATAS_URAIAN = { min: 5, maks: 1000 };
 export const BATAS_LAJU = { perJam: 5, perHari: 30 };
